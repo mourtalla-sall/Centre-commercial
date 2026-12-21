@@ -1,4 +1,91 @@
-# La Forge — template site vitrine (Astro + EmDash)
+# Centre Social Malpassé — site vitrine (template La Forge, Astro + EmDash)
+
+Site vitrine du **Centre Social Malpassé** (quartier de Malpassé, Marseille 13e), réalisé par La Forge à partir du template site vitrine. Ce fichier commence par ce qui est propre au projet ; la documentation complète du template suit, à partir de « Documentation du template ».
+
+## Le projet en bref
+
+| | |
+|---|---|
+| Client | Centre Social Malpassé (association, équipement de proximité) |
+| Interlocutrice projet | Responsable numérique du centre (coordonnées dans le cahier des charges) |
+| Cahier des charges | v1.1 du 10/12/2026, `maquette/Cahier_des_Charges_Centre_Social_Malpasse-v1.1.pdf` |
+| Maquettes | `maquette/*-desktop.png` et `*-mobile.png` : le centre, activités, agenda, partenaires, contact, mentions légales |
+| Dépôt | `mourtalla-sall/Centre-commercial`, branche de travail **`dev`** (remote `sall`) |
+
+Le dossier `maquette/` n'est **pas versionné** : chaque développeur le garde en local. Demander les fichiers à l'équipe.
+
+### Choix techniques retenus
+
+- **Base** : on reste sur ce template **Astro + EmDash**, et non sur le Next.js + Payload écrit dans le cahier des charges. Le client gère son contenu dans `/_emdash/admin`.
+- **Couleurs** : celles du cahier des charges. Bleu marine `#1e3a8a` pour la couleur principale (boutons, liens, titres) et anthracite `#1f2937` pour le texte et le pied de page. Le jaune `#f4c04e` sert au trait sous les titres. Les pastels des maquettes (vert, bleu, rose, jaune) servent aux encadrés. Tout est dans `src/styles/global.css`.
+- **Mise en page** : inspirée des maquettes, avec un en-tête en deux colonnes (texte et photo), des cartes arrondies et des titres soulignés.
+- **Lisibilité** : le texte courant est un peu plus grand (17 px), pour les seniors visés par le cahier des charges.
+- **On ne supprime rien du template.** Les blocs non prévus pour une page restent dans le code, en commentaire. Les modules non vendus s'éteignent avec leur interrupteur (voir « Allumer et éteindre un module »).
+
+### Où en est le site
+
+| Page (cahier des charges § 04) | État |
+|---|---|
+| **Accueil** (`src/pages/index.astro`) | ✅ Fait |
+| Le centre (`/a-propos`) | À faire au design (présentation, équipe, valeurs) |
+| Secteurs, une page par secteur | À faire. Aujourd'hui `/services` liste toutes les activités |
+| Agenda / actualités | À adapter : vue calendrier et filtres par secteur et par date |
+| Contact & accès | À adapter : maquette contact, objet « Partenariat » |
+| Espace partenaires | À faire |
+| Mentions légales, confidentialité, accessibilité | À compléter (déclaration d'accessibilité) |
+
+L'accueil contient, dans l'ordre :
+1. l'en-tête de page ;
+2. la présentation courte du centre ;
+3. les **5 secteurs en onglets** ;
+4. les prochains événements ;
+5. les **deux blocs distincts** « Horaires d'ouverture du centre » et « Permanences d'inscription du secrétariat », avec la mention « Fermé exceptionnellement » quand elle est remplie ;
+6. l'appel à la pré-inscription.
+
+Les autres blocs du template sont gardés en commentaire en bas du fichier.
+
+**Reste à faire, d'après le cahier des charges :**
+- **Arabe** : à ajouter avec affichage de droite à gauche (`pnpm forge langue ar`, puis prévoir `dir="rtl"` dans `Layout.astro`).
+- **Réservations** : le cahier des charges demande une validation manuelle par le secrétariat (statuts en attente, validée, refusée, liste d'attente). Il demande aussi un commentaire et le consentement RGPD dans le formulaire, des activités payantes avec tarif, et le rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement : il faut l'adapter.
+- **Menu** : ne garder que les pages du cahier des charges. Il reste « Devis » et « Blog », qui viennent de modules ; éteindre `devis` si le module n'est pas vendu.
+- **En-tête** : le bouton du cahier des charges, « [bouton CTA / numéro de téléphone cliquable] », est à trancher. Aujourd'hui, c'est le numéro qui s'affiche.
+
+### Les secteurs
+
+Les 5 secteurs (L'enfance, La jeunesse, La famille, Les services, La vie de quartier) sont des **catégories d'activités**. Dans l'admin › **Services**, chaque activité a une « Catégorie » qui porte le nom de son secteur, et le composant `<Services />` crée un onglet par catégorie.
+
+Pour ajouter une activité, il suffit de créer une fiche avec la bonne catégorie. Il faut écrire le nom du secteur exactement de la même façon, sinon un nouvel onglet apparaît.
+
+### Horaires, permanences et fermeture exceptionnelle
+
+Ces champs se trouvent dans l'admin › **Informations de l'entreprise** :
+
+| Champ | Où ça s'affiche |
+|---|---|
+| Horaires d'ouverture du centre (+ note) | Bloc vert de l'accueil, pied de page, données Google |
+| Permanences d'inscription du secrétariat (+ note) | Bloc jaune de l'accueil, pied de page |
+| Fermé exceptionnellement | Bandeau rouge au-dessus des horaires de l'accueil et dans le pied de page. **Vider le champ** quand le centre rouvre |
+
+Composant : `src/components/HorairesCentre.astro`. Champs : `src/modules/infos/seed.json` et `data.ts`.
+
+### Contenu de démo : à remplacer
+
+Le contenu de démo (`src/modules/*/seed.json` et `seed.en.json`) a été adapté au centre social. **Plusieurs valeurs sont provisoires :**
+- le **téléphone** (04 91 21 45 67), l'**adresse** (12 rue Malpassé), les **horaires** et les **permanences** viennent des maquettes. Les vraies valeurs seront transmises par le centre (cahier des charges § 03) ;
+- le **logo** est découpé dans les maquettes, en attendant le logo refait par La Forge ;
+- les **photos** sont découpées dans les maquettes, en attendant les photos du centre ;
+- les **événements** de l'agenda sont des exemples **entre crochets**, à remplacer par les événements initiaux du centre ;
+- les **réseaux sociaux** sont vides, car les comptes sont en cours de création.
+
+L'e-mail du secrétariat, `accueil.secretariat.cs@gmail.com`, est celui du cahier des charges.
+
+Après un changement dans les `seed.json`, il faut relancer `pnpm forge init`. Attention, cette commande **efface la base locale**.
+
+---
+
+# Documentation du template
+
+## Principe du template
 
 Le template contient **tous les composants** de l'offre site vitrine. Pour chaque client, La Forge :
 1. garde les modules vendus,
@@ -72,7 +159,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<Texte texte="a-propos-histoire" />` | Texte mis en forme | Textes de page |
 | `<TexteImage texte="accueil-atelier" imageAGauche />` | Texte + image | Textes de page |
 | `<AppelAction texte="appel-devis" />` | Bandeau avec boutons | Textes de page |
-| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs, saisis en nombres : « À partir de » + 1500, durée 4 à 6 semaines). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) | Services |
+| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs, saisis en nombres : « À partir de » + 1500, durée 4 à 6 semaines). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) ; `lienTout="/services" texteTout="Voir tous les secteurs"` pour le lien du bas | Services |
 | `<Chiffres />` | Chiffres clés | Chiffres clés |
 | `<Temoignages titre="…" />` | Avis clients avec étoiles | Témoignages |
 | `<Faq titre="…" rubrique="services" />` | Questions dépliables + données pour Google | Questions fréquentes |
@@ -82,6 +169,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<Contact />` | Formulaire + coordonnées + itinéraire + carte | Textes de page (`contact-intro`), Informations, Formulaires |
 | `<Carte … />` | Google Maps chargée après consentement | Informations (adresse) |
 | `<Horaires titre="…" />` | Tableau des horaires | Informations |
+| `<HorairesCentre titre="…" />` | Deux blocs distincts : horaires d'ouverture et permanences d'inscription, + bandeau « Fermé exceptionnellement » s'il est rempli | Informations |
 | `<MentionsLegales />` | Mentions légales générées automatiquement | Informations |
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
@@ -372,7 +460,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 
 | Rubrique de l'admin | Le client peut… |
 |---|---|
-| **Informations de l'entreprise** | Changer nom, **logo, favicon**, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
+| **Informations de l'entreprise** | Changer nom, **logo, favicon**, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires d'ouverture, **permanences d'inscription**, **message « Fermé exceptionnellement »**, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
