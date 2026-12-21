@@ -24,6 +24,9 @@ export interface Info {
   zone_intervention?: string;
   horaires?: { "jours": string; "heures": string }[];
   horaires_note?: string;
+  permanences?: { "jours": string; "heures": string }[];
+  permanences_note?: string;
+  fermeture_exceptionnelle?: string;
   reseaux?: { "reseau": "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google"; "url": string }[];
   raison_sociale?: string;
   forme_juridique?: string;

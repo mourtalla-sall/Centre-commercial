@@ -1,7 +1,7 @@
 {
 	"settings": {
-		"title": "Atelier Démo",
-		"tagline": "Menuiserie sur mesure à Lyon et alentours",
+		"title": "Centre Social Malpassé",
+		"tagline": "Un lieu de vie et d'accompagnement pour tous les habitants de Malpassé",
 		"seo": {
 			"titleSeparator": "—"
 		},
@@ -156,12 +156,12 @@
 				},
 				{
 					"type": "custom",
-					"label": "À propos",
+					"label": "Le centre",
 					"url": "/a-propos"
 				},
 				{
 					"type": "custom",
-					"label": "Services",
+					"label": "Nos secteurs",
 					"url": "/services"
 				},
 				{
@@ -425,6 +425,72 @@
 							]
 						}
 					]
+				}
+			},
+			{
+				"id": "accueil-presentation",
+				"slug": "accueil-presentation",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Présentation du centre",
+					"surtitre": "Le centre",
+					"titre": "Un équipement de proximité pour tout le quartier",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le Centre Social Malpassé accueille les habitants de tous les âges autour d'activités sociales, éducatives, culturelles et d'accompagnement."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Il s'organise en cinq secteurs : l'enfance, la jeunesse, la famille, les services et la vie de quartier. L'adhésion est de 2 € par an, valable du 1er septembre au 31 août."
+								}
+							]
+						}
+					],
+					"image": {
+						"$media": {
+							"file": "media/core/presentation-centre.jpg",
+							"alt": "Habitants et partenaires réunis autour d'une table dans le quartier",
+							"filename": "presentation-centre.jpg"
+						}
+					},
+					"bouton_label": "Découvrir le centre",
+					"bouton_url": "/a-propos"
+				}
+			},
+			{
+				"id": "appel-inscription",
+				"slug": "appel-inscription",
+				"status": "published",
+				"data": {
+					"title": "Appel — Pré-inscription",
+					"titre": "Envie de participer à une activité ou une sortie ?",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pré-inscrivez-vous en ligne en quelques clics. Le secrétariat vous recontacte pour confirmer votre inscription."
+								}
+							]
+						}
+					],
+					"bouton_label": "Voir l'agenda et s'inscrire",
+					"bouton_url": "/agenda",
+					"bouton2_label": "Nous contacter",
+					"bouton2_url": "/contact"
 				}
 			}
 		]

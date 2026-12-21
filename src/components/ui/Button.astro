@@ -12,7 +12,8 @@ const { href, label, variante = "primaire", class: className } = Astro.props;
 const styles = {
 	primaire: "bg-primaire text-primaire-texte hover:bg-primaire-fonce",
 	secondaire: "border border-current hover:bg-texte/5",
-	clair: "bg-fond text-texte hover:bg-surface",
+	// Couleurs fixes : reste lisible même posé sur un fond foncé (où --color-texte devient clair)
+		clair: "bg-white text-primaire hover:bg-surface",
 }[variante];
 const external = href ? /^https?:\/\//.test(href) : false;
 // Liens internes : dans la langue de la page (« /contact » → « /en/contact »)

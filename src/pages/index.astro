@@ -1,7 +1,9 @@
 ---
 /**
- * Page d'accueil — composée par La Forge.
- * Ajouter / retirer / réordonner les composants ci-dessous selon le client.
+ * Page d'accueil — Centre Social Malpassé (cahier des charges v1.1, § 04 « Accueil ») :
+ *  présentation courte, aperçu des 5 secteurs en onglets, événements à venir,
+ *  deux blocs distincts « Horaires d'ouverture » / « Permanences d'inscription »,
+ *  mention « fermé exceptionnellement » (admin › Informations), bouton d'action principal.
  * Le contenu de chaque composant est modifiable par le client dans l'admin.
  */
 import { descriptionHero } from "../lib/seo";
@@ -9,35 +11,57 @@ import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Services from "../components/Services.astro";
+import TexteImage from "../components/TexteImage.astro";
+import Agenda from "../components/Agenda.astro";
+import HorairesCentre from "../components/HorairesCentre.astro";
+import AppelAction from "../components/AppelAction.astro";
+// Autres blocs du template, non prévus au cahier des charges pour l'accueil (voir plus bas)
 import Etapes from "../components/Etapes.astro";
 import Chiffres from "../components/Chiffres.astro";
-import TexteImage from "../components/TexteImage.astro";
 import Galerie from "../components/Galerie.astro";
 import Temoignages from "../components/Temoignages.astro";
 import Partenaires from "../components/Partenaires.astro";
 import Faq from "../components/Faq.astro";
-import AppelAction from "../components/AppelAction.astro";
 import DerniersArticles from "../components/DerniersArticles.astro";
 import Reseaux from "../components/Reseaux.astro";
-import Agenda from "../components/Agenda.astro";
 import Newsletter from "../components/Newsletter.astro";
 import CompteARebours from "../components/CompteARebours.astro";
 ---
 
 <Layout description={await descriptionHero("accueil")}>
 	<Hero page="accueil" />
-	<Services section="accueil-services" titre={t("Ce que nous faisons")} intro={t("Du premier croquis à la pose, un seul interlocuteur.")} accueil lienTout="/services" />
-	<CompteARebours section="accueil-offre" />
-	<Etapes section="accueil-etapes" titre={t("Votre projet, étape par étape")} />
-	<Chiffres section="accueil-chiffres" titre="" />
-	<TexteImage texte="accueil-atelier" section="accueil-atelier" />
-	<Galerie section="accueil-realisations" titre={t("Nos réalisations")} intro={t("Quelques projets récents.")} id="realisations" />
-	<Agenda section="accueil-agenda" titre={t("Prochains rendez-vous")} />
-	<Reseaux section="accueil-reseaux" titre={t("En coulisses, en vidéo")} />
-	<Temoignages section="accueil-temoignages" titre={t("Ils nous ont fait confiance")} />
-	<Partenaires section="accueil-partenaires" titre={t("Nos partenaires")} />
-	<DerniersArticles section="accueil-articles" titre={t("Nos derniers articles")} fond="alterne" />
-	<Faq section="accueil-faq" titre={t("Questions fréquentes")} rubrique="general" />
-	<Newsletter section="accueil-newsletter" />
-	<AppelAction texte="appel-devis" section="accueil-appel" />
+	<TexteImage texte="accueil-presentation" section="accueil-presentation" />
+	{/* Les 5 secteurs = les « Catégories » des activités (admin › Services) : un onglet par secteur */}
+	<Services
+		section="accueil-secteurs"
+		titre={t("Nos secteurs d'activité")}
+		intro={t("Choisissez un secteur pour découvrir ses activités.")}
+		accueil
+		prix={false}
+		duree={false}
+		lienTout="/services"
+		texteTout={t("Voir tous les secteurs")}
+		fond="alterne"
+	/>
+	<Agenda section="accueil-agenda" titre={t("Les prochains événements")} intro={t("Sorties, ateliers et fêtes : pré-inscrivez-vous en ligne.")} />
+	<HorairesCentre section="accueil-horaires" titre={t("Quand venir au centre ?")} fond="alterne" />
+	<AppelAction texte="appel-inscription" section="accueil-appel" />
+
+	{
+		/*
+		 * Blocs du template gardés en réserve (non demandés au cahier des charges pour l'accueil).
+		 * Pour en afficher un, le sortir de ce commentaire.
+		 *
+		 * <CompteARebours section="accueil-offre" />
+		 * <Etapes section="accueil-etapes" titre={t("Votre projet, étape par étape")} />
+		 * <Chiffres section="accueil-chiffres" titre="" />
+		 * <Galerie section="accueil-realisations" titre={t("Nos réalisations")} intro={t("Quelques projets récents.")} id="realisations" />
+		 * <Reseaux section="accueil-reseaux" titre={t("En coulisses, en vidéo")} />
+		 * <Temoignages section="accueil-temoignages" titre={t("Ils nous ont fait confiance")} />
+		 * <Partenaires section="accueil-partenaires" titre={t("Nos partenaires")} />
+		 * <DerniersArticles section="accueil-articles" titre={t("Nos derniers articles")} fond="alterne" />
+		 * <Faq section="accueil-faq" titre={t("Questions fréquentes")} rubrique="general" />
+		 * <Newsletter section="accueil-newsletter" />
+		 */
+	}
 </Layout>

@@ -78,6 +78,11 @@ export async function getInfos() {
 		itineraireUrl: adresseComplete ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(adresseComplete)}` : "",
 		horaires: (Array.isArray(d.horaires) ? d.horaires : []) as { jours: string; heures: string }[],
 		horairesNote: str(d.horaires_note),
+		/** Permanences d'inscription du secrétariat (distinctes des horaires d'ouverture) */
+		permanences: (Array.isArray(d.permanences) ? d.permanences : []) as { jours: string; heures: string }[],
+		permanencesNote: str(d.permanences_note),
+		/** Message « fermé exceptionnellement » : vide = centre ouvert normalement */
+		fermetureExceptionnelle: str(d.fermeture_exceptionnelle),
 		reseaux: (Array.isArray(d.reseaux) ? d.reseaux : [])
 			.filter((r: Raw) => r?.url)
 			.map((r: Raw) => ({ reseau: r.reseau as Reseau, url: r.url as string, label: RESEAUX_LABELS[r.reseau as Reseau] ?? r.reseau })),

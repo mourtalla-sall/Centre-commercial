@@ -24,12 +24,13 @@ const isCurrent = (url: string) => {
 
 <header class="sticky top-0 z-40 border-b border-bordure bg-fond/90 backdrop-blur">
 	<div class="conteneur flex h-16 items-center justify-between gap-6 md:h-20">
-		<a href={lien("/")} class="flex items-center gap-3 font-titre text-xl font-semibold">
-			{logo ? <Image image={logo as any} alt={site.title} class="h-10 w-auto object-contain" loading="eager" /> : site.title}
+		<a href={lien("/")} class="flex items-center gap-3 font-titre text-lg leading-tight font-extrabold text-primaire md:text-xl">
+			{logo && <Image image={logo as any} alt="" class="h-10 w-auto object-contain md:h-12" loading="eager" />}
+			<span class="max-w-[9rem] lg:max-w-[11rem]">{site.title}</span>
 		</a>
 
 		<nav aria-label={t("Navigation principale")} class="hidden md:block">
-			<ul class="flex items-center gap-7">
+			<ul class="flex items-center gap-5 lg:gap-6">
 				{
 					site.menu.map((item) => (
 						<li>
@@ -37,7 +38,7 @@ const isCurrent = (url: string) => {
 								href={lien(item.url)}
 								target={item.target}
 								aria-current={isCurrent(lien(item.url)) ? "page" : undefined}
-								class="font-medium text-attenue transition-colors hover:text-texte aria-[current=page]:text-primaire"
+								class="font-medium whitespace-nowrap text-attenue transition-colors hover:text-texte aria-[current=page]:text-primaire aria-[current=page]:underline aria-[current=page]:decoration-secondaire aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
 							>
 								{item.label}
 							</a>
@@ -63,7 +64,7 @@ const isCurrent = (url: string) => {
 			}
 			{
 				telephone && telHref && (
-					<a href={telHref} class="hidden items-center gap-2 rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce lg:inline-flex">
+					<a href={telHref} class="hidden items-center gap-2 rounded-bouton bg-primaire px-5 py-2.5 font-semibold whitespace-nowrap text-primaire-texte hover:bg-primaire-fonce xl:inline-flex">
 						<Icon name="phone" class="size-4" />
 						{telephone}
 					</a>

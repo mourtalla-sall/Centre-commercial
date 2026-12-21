@@ -4,8 +4,8 @@
 			"label": "Main navigation",
 			"items": {
 				"/": "Home",
-				"/a-propos": "About",
-				"/services": "Services",
+				"/a-propos": "The centre",
+				"/services": "Our sectors",
 				"/contact": "Contact"
 			}
 		},
@@ -229,6 +229,56 @@
 							]
 						}
 					]
+				}
+			},
+			"accueil-presentation": {
+				"data": {
+					"title": "Home — About the centre",
+					"surtitre": "The centre",
+					"titre": "A local facility for the whole neighbourhood",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The Centre Social Malpassé welcomes residents of all ages for social, educational, cultural and support activities."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "It is organised into five sectors: childhood, youth, family, services and neighbourhood life. Membership is €2 per year, valid from 1 September to 31 August."
+								}
+							]
+						}
+					],
+					"bouton_label": "Discover the centre"
+				}
+			},
+			"appel-inscription": {
+				"data": {
+					"title": "Call to action — Pre-registration",
+					"titre": "Would you like to join an activity or an outing?",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pre-register online in a few clicks. The reception desk will contact you to confirm your registration."
+								}
+							]
+						}
+					],
+					"bouton_label": "See events and register",
+					"bouton2_label": "Contact us"
 				}
 			}
 		}

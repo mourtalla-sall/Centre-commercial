@@ -102,7 +102,7 @@
 				},
 				{
 					"slug": "horaires",
-					"label": "Horaires",
+					"label": "Horaires d'ouverture du centre",
 					"type": "repeater",
 					"validation": {
 						"maxItems": 14,
@@ -125,6 +125,38 @@
 				{
 					"slug": "horaires_note",
 					"label": "Note sur les horaires (ex. fermeture en août)",
+					"type": "text"
+				},
+				{
+					"slug": "permanences",
+					"label": "Permanences d'inscription du secrétariat",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 14,
+						"subFields": [
+							{
+								"slug": "jours",
+								"label": "Jour(s)",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "heures",
+								"label": "Horaires (ex. 9h–12h)",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "permanences_note",
+					"label": "Note sur les permanences (ex. pièces à apporter, adhésion)",
+					"type": "text"
+				},
+				{
+					"slug": "fermeture_exceptionnelle",
+					"label": "Fermé exceptionnellement : message affiché sur le site (laisser vide quand le centre est ouvert normalement)",
 					"type": "text"
 				},
 				{
@@ -221,63 +253,66 @@
 				"status": "published",
 				"data": {
 					"title": "Coordonnées",
-					"nom_commercial": "Atelier Démo",
+					"nom_commercial": "Centre Social Malpassé",
 					"logo": {
 						"$media": {
-							"file": "media/infos/logo.png",
-							"alt": "Atelier Démo",
-							"filename": "logo.png"
+							"file": "media/infos/logo-malpasse.png",
+							"alt": "Centre Social Malpassé",
+							"filename": "logo-malpasse.png"
 						}
 					},
 					"favicon": {
 						"$media": {
 							"file": "media/infos/favicon.png",
-							"alt": "Atelier Démo",
+							"alt": "Centre Social Malpassé",
 							"filename": "favicon.png"
 						}
 					},
-					"telephone": "04 78 00 00 00",
-					"email": "contact@atelier-demo.fr",
+					"telephone": "04 91 21 45 67",
+					"email": "accueil.secretariat.cs@gmail.com",
 					"whatsapp": "",
-					"adresse": "12 rue des Artisans",
-					"code_postal": "69100",
-					"ville": "Villeurbanne",
-					"zone_intervention": "Lyon et tout le Rhône",
+					"adresse": "12 rue Malpassé",
+					"code_postal": "13013",
+					"ville": "Marseille",
+					"zone_intervention": "Quartier de Malpassé, Marseille 13e",
 					"horaires": [
 						{
 							"jours": "Lundi – Vendredi",
-							"heures": "8h–12h / 13h30–18h"
+							"heures": "8h30–12h30 / 13h30–18h30"
 						},
 						{
-							"jours": "Samedi",
-							"heures": "Sur rendez-vous"
+							"jours": "Samedi (selon agenda)",
+							"heures": "9h–17h"
 						},
 						{
 							"jours": "Dimanche",
 							"heures": "Fermé"
 						}
 					],
-					"horaires_note": "Atelier fermé la première quinzaine d'août.",
-					"reseaux": [
+					"horaires_note": "",
+					"reseaux": [],
+					"raison_sociale": "Centre Social Malpassé",
+					"forme_juridique": "Association loi 1901",
+					"capital": "",
+					"siret": "",
+					"rcs": "",
+					"tva": "",
+					"directeur_publication": "Le Président du Centre Social Malpassé",
+					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis.",
+					"type_activite": "Entreprise locale (général)",
+					"slogan": "Un lieu de vie et d'accompagnement pour tous les habitants de Malpassé",
+					"permanences": [
 						{
-							"reseau": "facebook",
-							"url": "https://www.facebook.com/"
+							"jours": "Mardi et jeudi",
+							"heures": "9h–12h"
 						},
 						{
-							"reseau": "instagram",
-							"url": "https://www.instagram.com/"
+							"jours": "Mercredi",
+							"heures": "14h–17h30"
 						}
 					],
-					"raison_sociale": "Atelier Démo SARL",
-					"forme_juridique": "SARL",
-					"capital": "10 000 €",
-					"siret": "000 000 000 00000",
-					"rcs": "RCS Lyon 000 000 000",
-					"tva": "",
-					"directeur_publication": "Paul Martin",
-					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis.",
-					"type_activite": "Artisan, bâtiment, rénovation",
-					"slogan": "Menuiserie sur mesure à Lyon et alentours"
+					"permanences_note": "Les inscriptions définitives se font au secrétariat. Adhésion : 2 € par an, valable du 1er septembre au 31 août.",
+					"fermeture_exceptionnelle": ""
 				}
 			}
 		]

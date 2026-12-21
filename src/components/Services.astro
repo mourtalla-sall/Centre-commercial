@@ -8,6 +8,7 @@
  *   <Services duree={false} />                          ← ne jamais afficher les durées sur cette page
  *   <Services onglets={false} />                        ← ne jamais faire d'onglets, même avec des catégories
  *   <Services tous="Tous les soins" />                  ← ajoute un onglet qui montre tout
+ *   <Services lienTout="/services" texteTout="Voir tous les secteurs" />  ← lien en bas, texte au choix
  * Onglets : dès que le client remplit au moins 2 « Catégories » différentes (ex. Pour elle / Pour lui),
  * un onglet par catégorie apparaît (composant ui/Onglets, dans l'ordre d'affichage des services).
  */
@@ -28,8 +29,8 @@ import { moduleActif } from "../lib/modules";
 // Module « sections » éteint (forge.config.json › actifs, ou MODULE_SECTIONS=false dans .env) : rien n'est affiché
 if (!moduleActif("sections")) return;
 
-interface Props { titre?: string; intro?: string; accueil?: boolean; prix?: boolean; duree?: boolean; onglets?: boolean; tous?: string | false; lienTout?: string; fond?: string; id?: string; section?: string }
-const { titre, intro, accueil, prix: avecPrix = true, duree: avecDuree = true, onglets: avecOnglets = true, tous = false, lienTout, fond, id, section } = Astro.props;
+interface Props { titre?: string; intro?: string; accueil?: boolean; prix?: boolean; duree?: boolean; onglets?: boolean; tous?: string | false; lienTout?: string; texteTout?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, accueil, prix: avecPrix = true, duree: avecDuree = true, onglets: avecOnglets = true, tous = false, lienTout, texteTout, fond, id, section } = Astro.props;
 const services = await getServices({ accueil });
 const r = await getSection(section);
 // Titre de chaque service : h3 sous le titre de la section, h2 si la section n'a pas de titre
@@ -69,7 +70,7 @@ const categories = avecOnglets ? [...new Set(services.map(categorie).filter(Bool
 				))}
 			</ul>
 			</Onglets>
-			{lienTout && <div class="mt-10"><Button href={lienTout} label={t("Voir tous nos services")} variante="secondaire" /></div>}
+			{lienTout && <div class="mt-10"><Button href={lienTout} label={texteTout ?? t("Voir tous nos services")} variante="secondaire" /></div>}
 		</Section>
 	)
 }

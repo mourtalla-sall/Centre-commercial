@@ -11,8 +11,8 @@
 			"portes-ouvertes": {
 				"slug": "open-house",
 				"data": {
-					"title": "[Workshop open days]",
-					"resume": "[Summary: come and discover the workshop, the machines and our latest projects.]",
+					"title": "[Spring neighbourhood party]",
+					"resume": "[Example: music, games for children and a shared meal in the centre’s courtyard.]",
 					"description": [
 						{
 							"_type": "block",
@@ -23,7 +23,7 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Full description of the event: programme, schedule, who it is for, what to bring…]",
+									"text": "[Full description: programme, times, who it is for, what to bring…]",
 									"marks": []
 								}
 							]
@@ -34,9 +34,9 @@
 			"atelier-initiation": {
 				"slug": "beginners-workshop",
 				"data": {
-					"title": "[Monthly beginners' workshop]",
-					"resume": "[Example of a workshop held every month, with online booking and 8 places per date.]",
-					"lieu": "[Venue name]",
+					"title": "[Parent-child creative workshop]",
+					"resume": "[Example of a monthly workshop, with online pre-registration and 8 places per date.]",
+					"lieu": "[Centre’s main hall]",
 					"description": [
 						{
 							"_type": "block",
@@ -58,9 +58,9 @@
 			"salon-habitat": {
 				"slug": "home-show",
 				"data": {
-					"title": "[Home and living show]",
+					"title": "[Meeting of neighbourhood partners]",
 					"resume": "[Example of a past event: it no longer appears under “Upcoming”.]",
-					"lieu": "[Exhibition centre]",
+					"lieu": "[Centre courtyard]",
 					"description": [
 						{
 							"_type": "block",

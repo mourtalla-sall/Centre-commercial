@@ -4,11 +4,11 @@
 			"accueil": {
 				"data": {
 					"title": "Home",
-					"surtitre": "Joiner in Lyon since 2008",
-					"titre": "Furniture and fittings designed to last",
-					"sous_titre": "Kitchens, wardrobes, bookcases and staircases made in our workshop, installed in your home.",
-					"bouton_label": "Request a quote",
-					"bouton2_label": "Our work"
+					"surtitre": "Community centre · Malpassé, Marseille 13th",
+					"titre": "A place to meet and help each other in the heart of Malpassé",
+					"sous_titre": "Activities for children, young people, families and seniors, help with paperwork, outings: the community centre welcomes everyone in the neighbourhood.",
+					"bouton_label": "Pre-register for an activity",
+					"bouton2_label": "Contact us"
 				}
 			},
 			"a-propos": {
@@ -31,38 +31,79 @@
 		"services": {
 			"service-1": {
 				"data": {
-					"title": "Interior fittings",
-					"description": "Bespoke wardrobes, cupboards, bookcases and storage."
+					"title": "Homework support",
+					"description": "Homework help in small groups, educational games and reading after school.",
+					"categorie": "Childhood"
 				}
 			},
 			"service-2": {
 				"data": {
-					"title": "Kitchens",
-					"description": "Design and making of kitchens in solid or veneered wood."
+					"title": "Holiday club and outings",
+					"description": "Leisure activities on Wednesdays and during the holidays: games, workshops and outings.",
+					"categorie": "Childhood"
 				}
 			},
 			"service-3": {
 				"data": {
-					"title": "Staircases",
-					"description": "Straight, quarter-turn or floating staircases, tailored to your space."
+					"title": "Youth space (12–17)",
+					"description": "A place of their own: projects, debates, outings and support for young people’s ideas.",
+					"categorie": "Youth"
 				}
 			},
 			"service-4": {
 				"data": {
-					"title": "Doors and windows",
-					"description": "Interior and exterior wooden joinery."
+					"title": "Sport and culture",
+					"description": "Neighbourhood tournaments, art workshops and cultural discoveries in Marseille.",
+					"categorie": "Youth"
 				}
 			},
 			"service-5": {
 				"data": {
-					"title": "Shop fittings",
-					"description": "Counters, displays, shop furniture."
+					"title": "Parents’ café",
+					"description": "A time for parents to talk together, with parenting professionals.",
+					"categorie": "Family"
 				}
 			},
 			"service-6": {
 				"data": {
-					"title": "Restoration",
-					"description": "Restoring antique furniture."
+					"title": "Family support",
+					"description": "Long-term support, over several years, to help each family with its plans.",
+					"categorie": "Family"
+				}
+			},
+			"service-7": {
+				"data": {
+					"title": "Help with paperwork",
+					"description": "Help with online procedures (family benefits, health, taxes…) and with your files.",
+					"categorie": "Services"
+				}
+			},
+			"service-8": {
+				"data": {
+					"title": "French classes",
+					"description": "Literacy and French for adults, spoken and written, at your own pace.",
+					"categorie": "Services"
+				}
+			},
+			"service-9": {
+				"data": {
+					"title": "Psychological support",
+					"description": "Listening and support, in complete confidentiality.",
+					"categorie": "Services"
+				}
+			},
+			"service-10": {
+				"data": {
+					"title": "Celebrations and events",
+					"description": "Centre party, shared meals and events open to the whole neighbourhood.",
+					"categorie": "Neighbourhood life"
+				}
+			},
+			"service-11": {
+				"data": {
+					"title": "Activities and outings for seniors",
+					"description": "Friendly workshops and adapted outings for the neighbourhood’s seniors.",
+					"categorie": "Neighbourhood life"
 				}
 			}
 		},

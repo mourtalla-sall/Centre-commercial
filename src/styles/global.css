@@ -9,30 +9,37 @@
 @import "tailwindcss";
 
 @theme {
-	/* Couleurs */
-	--color-fond: #fffdfa;
-	--color-texte: #1c1917;
-	--color-attenue: #57534e;
-	--color-surface: #f5f2ed;
-	--color-bordure: #e7e2da;
-	--color-primaire: #b4471f;
-	--color-primaire-fonce: #8f3616;
+	/* Couleurs — Centre Social Malpassé (cahier des charges v1.1 : navy #1e3a8a / anthracite #1f2937) */
+	--color-fond: #faf8f4;
+	--color-texte: #1f2937;
+	--color-attenue: #4b5563;
+	--color-surface: #f1efe9;
+	--color-bordure: #e5e1d8;
+	--color-primaire: #1e3a8a;
+	--color-primaire-fonce: #172d6b;
 	--color-primaire-texte: #ffffff;
-	--color-secondaire: #d8c3a5; /* décorations, formes, fonds d'accompagnement */
-	--color-secondaire-texte: #1c1917;
+	--color-secondaire: #f4c04e; /* soulignés des titres, décorations */
+	--color-secondaire-texte: #1f2937;
 	--color-carte: #ffffff; /* cartes et encadrés */
-	--color-carte-texte: #1c1917;
-	--color-carte-attenue: #57534e;
-	--color-accent: #1f2a2e;
-	--color-accent-texte: #f5f2ed;
+	--color-carte-texte: #1f2937;
+	--color-carte-attenue: #4b5563;
+	--color-accent: #1f2937;
+	--color-accent-texte: #f8fafc;
 
-	/* Typographie */
+	/* Pastels des secteurs (onglets, pastilles, encadrés horaires) */
+	--color-pastel-vert: #e3efe8;
+	--color-pastel-bleu: #e1e9f7;
+	--color-pastel-rose: #f9e3dc;
+	--color-pastel-jaune: #fcefd2;
+	--color-pastel-violet: #ece6f6;
+
+	/* Typographie : titres en gras, texte courant un peu plus grand (lisibilité seniors) */
 	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--font-titre: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+	--font-titre: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
 	/* Formes */
-	--radius-carte: 0.75rem;
-	--radius-bouton: 999px;
+	--radius-carte: 1.25rem;
+	--radius-bouton: 0.75rem;
 
 	/* Mise en page */
 	--container-site: 72rem;
@@ -41,11 +48,14 @@
 @layer base {
 	html {
 		@apply bg-fond text-texte font-sans antialiased;
+		font-size: 106.25%; /* 17px : plus confortable pour les seniors */
 		scroll-behavior: smooth;
 	}
 	h1, h2, h3, h4 {
-		@apply font-titre text-balance;
+		@apply font-titre text-balance font-extrabold;
 		line-height: 1.15;
+		letter-spacing: -0.015em;
+		color: var(--color-titre, var(--color-primaire));
 	}
 	:focus-visible {
 		@apply outline-2 outline-offset-2 outline-primaire;
@@ -73,6 +83,25 @@
 		--color-texte: var(--color-secondaire-texte);
 		--color-attenue: color-mix(in srgb, var(--color-secondaire-texte) 75%, var(--color-secondaire));
 		--color-bordure: color-mix(in srgb, var(--color-secondaire-texte) 20%, var(--color-secondaire));
+	}
+	/* Sur fond foncé ou libre, les titres prennent la couleur du texte (lisibilité) */
+	.fond-accent, [data-fond="libre"] { --color-titre: currentColor; }
+	/* Petit trait jaune sous les titres de section (design maquettes) */
+	.titre-souligne { position: relative; padding-bottom: 0.6rem; }
+	.titre-souligne::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 4.5rem;
+		height: 0.3rem;
+		border-radius: 999px;
+		background: var(--color-secondaire);
+	}
+	.titre-souligne.text-center::after, .text-center > .titre-souligne::after { left: 50%; transform: translateX(-50%); }
+	/* Fond des en-têtes de page : dégradé doux crème → bleu très clair */
+	.hero-degrade {
+		background: linear-gradient(120deg, #fdf3df 0%, var(--color-fond) 45%, #e8eef8 100%);
 	}
 	.carte {
 		background-color: var(--color-carte);

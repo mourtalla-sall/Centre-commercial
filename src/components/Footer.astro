@@ -62,19 +62,33 @@ const year = new Date().getFullYear();
 		}
 
 		{
-			infos && infos.horaires.length > 0 && (
-				<div>
-					<p class="mb-3 flex items-center gap-2 font-semibold">
-						<Icon name="clock" class="size-5" /> {t("Horaires")}
-					</p>
-					<dl class="space-y-1 opacity-90">
-						{infos.horaires.map((h) => (
-							<div class="flex justify-between gap-4">
-								<dt>{h.jours}</dt>
-								<dd>{h.heures}</dd>
+			infos && (infos.horaires.length > 0 || infos.permanences.length > 0) && (
+				<div class="space-y-6">
+					{infos.fermetureExceptionnelle && (
+						<p class="flex gap-2 rounded-lg bg-white/10 px-3 py-2 font-semibold">
+							<Icon name="alert" class="mt-0.5 size-5 shrink-0" /> {infos.fermetureExceptionnelle}
+						</p>
+					)}
+					{[
+						{ titre: infos.permanences.length ? t("Horaires d'ouverture du centre") : t("Horaires"), lignes: infos.horaires, icone: "clock" as const },
+						{ titre: t("Permanences d'inscription"), lignes: infos.permanences, icone: "edit" as const },
+					]
+						.filter((b) => b.lignes.length > 0)
+						.map((b) => (
+							<div>
+								<p class="mb-3 flex items-center gap-2 font-semibold">
+									<Icon name={b.icone} class="size-5" /> {b.titre}
+								</p>
+								<dl class="space-y-1 opacity-90">
+									{b.lignes.map((h) => (
+										<div class="flex justify-between gap-4">
+											<dt>{h.jours}</dt>
+											<dd class="text-right">{h.heures}</dd>
+										</div>
+									))}
+								</dl>
 							</div>
 						))}
-					</dl>
 				</div>
 			)
 		}

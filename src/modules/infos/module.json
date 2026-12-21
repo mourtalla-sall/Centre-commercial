@@ -8,6 +8,7 @@
 	],
 	"components": [
 		"Horaires.astro",
+		"HorairesCentre.astro",
 		"MentionsLegales.astro",
 		"BoutonAppel.astro",
 		"DonneesEntreprise.astro"

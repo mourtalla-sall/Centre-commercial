@@ -442,20 +442,20 @@
 				"status": "published",
 				"data": {
 					"title": "Accueil",
-					"surtitre": "Menuisier à Lyon depuis 2008",
-					"titre": "Des meubles et agencements pensés pour durer",
-					"sous_titre": "Cuisines, dressings, bibliothèques et escaliers fabriqués dans notre atelier, posés chez vous.",
+					"surtitre": "Centre social · Malpassé, Marseille 13e",
+					"titre": "Un lieu de vie et d'entraide au cœur de Malpassé",
+					"sous_titre": "Activités pour les enfants, les jeunes, les familles et les seniors, aide aux démarches, sorties : le centre social accueille tous les habitants du quartier.",
 					"image": {
 						"$media": {
-							"file": "media/sections/hero.jpg",
-							"alt": "Atelier de menuiserie",
-							"filename": "hero.jpg"
+							"file": "media/sections/hero-centre.jpg",
+							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
+							"filename": "hero-centre.jpg"
 						}
 					},
-					"bouton_label": "Demander un devis",
-					"bouton_url": "/contact",
-					"bouton2_label": "Nos réalisations",
-					"bouton2_url": "/#realisations"
+					"bouton_label": "Se pré-inscrire à une activité",
+					"bouton_url": "/agenda",
+					"bouton2_label": "Nous contacter",
+					"bouton2_url": "/contact"
 				}
 			},
 			{
@@ -487,16 +487,13 @@
 				"slug": "service-1",
 				"status": "published",
 				"data": {
-					"title": "Agencement intérieur",
-					"description": "Dressings, placards, bibliothèques et rangements sur mesure.",
+					"title": "Accompagnement à la scolarité",
+					"description": "Aide aux devoirs en petits groupes, jeux éducatifs et lecture, après l'école.",
+					"categorie": "L'enfance",
 					"accueil": true,
 					"ordre": 1,
-					"icone": "Canapé",
-					"prix_type": "À partir de",
-					"prix_montant": 1500,
-					"duree_valeur": 4,
-					"duree_max": 6,
-					"duree_unite": "semaines"
+					"icone": "Livre",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -504,12 +501,13 @@
 				"slug": "service-2",
 				"status": "published",
 				"data": {
-					"title": "Cuisines",
-					"description": "Conception et fabrication de cuisines en bois massif ou plaqué.",
+					"title": "Centre aéré et sorties",
+					"description": "Accueil de loisirs le mercredi et pendant les vacances : grands jeux, ateliers et sorties.",
+					"categorie": "L'enfance",
 					"accueil": true,
 					"ordre": 2,
-					"icone": "Couverts",
-					"prix_type": "Sur devis"
+					"icone": "Soleil",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -517,16 +515,13 @@
 				"slug": "service-3",
 				"status": "published",
 				"data": {
-					"title": "Escaliers",
-					"description": "Escaliers droits, quart tournant ou suspendus, adaptés à votre espace.",
+					"title": "Espace jeunes (12–17 ans)",
+					"description": "Un lieu à eux : projets, débats, sorties et accompagnement des idées des jeunes.",
+					"categorie": "La jeunesse",
 					"accueil": true,
 					"ordre": 3,
-					"icone": "Maison",
-					"prix_type": "À partir de",
-					"prix_montant": 3000,
-					"duree_valeur": 2,
-					"duree_max": 3,
-					"duree_unite": "semaines"
+					"icone": "Groupe",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -534,11 +529,13 @@
 				"slug": "service-4",
 				"status": "published",
 				"data": {
-					"title": "Portes et fenêtres",
-					"description": "Menuiseries intérieures et extérieures en bois.",
-					"accueil": false,
+					"title": "Sport et culture",
+					"description": "Tournois de quartier, ateliers artistiques et découvertes culturelles à Marseille.",
+					"categorie": "La jeunesse",
+					"accueil": true,
 					"ordre": 4,
-					"icone": "Porte"
+					"icone": "Musique",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -546,11 +543,13 @@
 				"slug": "service-5",
 				"status": "published",
 				"data": {
-					"title": "Aménagement de commerces",
-					"description": "Comptoirs, présentoirs, mobilier de boutique.",
-					"accueil": false,
+					"title": "Café des parents",
+					"description": "Un temps d'échange entre parents, avec des professionnels de la parentalité.",
+					"categorie": "La famille",
+					"accueil": true,
 					"ordre": 5,
-					"icone": "Boutique"
+					"icone": "Café",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -558,11 +557,83 @@
 				"slug": "service-6",
 				"status": "published",
 				"data": {
-					"title": "Restauration",
-					"description": "Remise en état de meubles anciens.",
-					"accueil": false,
+					"title": "Accompagnement des familles",
+					"description": "Un suivi dans la durée, sur plusieurs années, pour soutenir chaque famille dans ses projets.",
+					"categorie": "La famille",
+					"accueil": true,
 					"ordre": 6,
-					"icone": "Pinceau"
+					"icone": "Main et cœur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-7",
+				"slug": "service-7",
+				"status": "published",
+				"data": {
+					"title": "Aide administrative",
+					"description": "Aide aux démarches en ligne (CAF, santé, impôts…) et accompagnement pour vos dossiers.",
+					"categorie": "Les services",
+					"accueil": true,
+					"ordre": 7,
+					"icone": "Ordinateur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-8",
+				"slug": "service-8",
+				"status": "published",
+				"data": {
+					"title": "Cours de français",
+					"description": "Alphabétisation et français pour adultes, à l'oral comme à l'écrit, à votre rythme.",
+					"categorie": "Les services",
+					"accueil": true,
+					"ordre": 8,
+					"icone": "Diplôme",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-9",
+				"slug": "service-9",
+				"status": "published",
+				"data": {
+					"title": "Accompagnement psychologique",
+					"description": "Écoute et soutien, en toute confidentialité.",
+					"categorie": "Les services",
+					"accueil": true,
+					"ordre": 9,
+					"icone": "Cœur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-10",
+				"slug": "service-10",
+				"status": "published",
+				"data": {
+					"title": "Fêtes et temps forts",
+					"description": "Fête du centre, repas partagés et événements ouverts à tout le quartier.",
+					"categorie": "La vie de quartier",
+					"accueil": true,
+					"ordre": 10,
+					"icone": "Étincelles",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-11",
+				"slug": "service-11",
+				"status": "published",
+				"data": {
+					"title": "Ateliers et sorties seniors",
+					"description": "Ateliers conviviaux et sorties adaptées pour les seniors du quartier.",
+					"categorie": "La vie de quartier",
+					"accueil": true,
+					"ordre": 11,
+					"icone": "Sourire",
+					"prix_type": "Pas de prix affiché"
 				}
 			}
 		],

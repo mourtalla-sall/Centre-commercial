@@ -253,16 +253,16 @@
 				"slug": "portes-ouvertes",
 				"status": "published",
 				"data": {
-					"title": "[Portes ouvertes de l'atelier]",
+					"title": "[Fête de quartier du printemps]",
 					"debut": "2027-03-13T09:00:00.000Z",
 					"fin": "2027-03-14T17:00:00.000Z",
 					"journee": false,
-					"resume": "[Résumé : venez découvrir l'atelier, les machines et nos dernières réalisations.]",
+					"resume": "[Exemple : musique, jeux pour les enfants et repas partagé dans la cour du centre.]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-1.jpg",
-							"alt": "Événement 1",
-							"filename": "evenement-1.jpg"
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "L'équipe du centre social dans le quartier",
+							"filename": "evenement-quartier.jpg"
 						}
 					},
 					"lieu": "",
@@ -281,7 +281,7 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description complète de l'événement : programme, déroulé, public concerné, ce qu'il faut apporter…]",
+									"text": "[Description complète : programme, horaires, public concerné, ce qu'il faut apporter…]",
 									"marks": []
 								}
 							]
@@ -298,19 +298,19 @@
 				"slug": "atelier-initiation",
 				"status": "published",
 				"data": {
-					"title": "[Atelier mensuel d'initiation]",
+					"title": "[Atelier créatif parents-enfants]",
 					"debut": "2027-01-09T13:00:00.000Z",
 					"fin": "2027-01-09T16:00:00.000Z",
 					"journee": false,
-					"resume": "[Exemple d'atelier qui revient tous les mois, avec inscription sur le site et 8 places par date.]",
+					"resume": "[Exemple d'atelier qui revient tous les mois, avec pré-inscription sur le site et 8 places par date.]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-2.jpg",
-							"alt": "Événement 2",
-							"filename": "evenement-2.jpg"
+							"file": "media/agenda/evenement-enfants.jpg",
+							"alt": "Enfants et animatrice en atelier de peinture",
+							"filename": "evenement-enfants.jpg"
 						}
 					},
-					"lieu": "[Nom du lieu]",
+					"lieu": "[Salle polyvalente du centre]",
 					"adresse": "[Adresse du lieu]",
 					"en_ligne": false,
 					"lien_inscription": "",
@@ -345,19 +345,19 @@
 				"slug": "salon-habitat",
 				"status": "published",
 				"data": {
-					"title": "[Salon de l'habitat]",
+					"title": "[Rencontre des partenaires du quartier]",
 					"debut": "2026-10-03T08:00:00.000Z",
 					"fin": "2026-10-05T16:00:00.000Z",
 					"journee": true,
 					"resume": "[Exemple d'événement passé : il n'apparaît plus dans « À venir ».]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-3.jpg",
-							"alt": "Événement 3",
-							"filename": "evenement-3.jpg"
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Rencontre autour d'une table avec des associations du quartier",
+							"filename": "evenement-partenaires.jpg"
 						}
 					},
-					"lieu": "[Parc des expositions]",
+					"lieu": "[Cour du centre]",
 					"adresse": "[Adresse du salon]",
 					"en_ligne": false,
 					"lien_inscription": "",

@@ -8,8 +8,8 @@
 		"author": "La Forge"
 	},
 	"settings": {
-		"title": "Atelier Démo",
-		"tagline": "Menuiserie sur mesure à Lyon et alentours",
+		"title": "Centre Social Malpassé",
+		"tagline": "Un lieu de vie et d'accompagnement pour tous les habitants de Malpassé",
 		"seo": {
 			"titleSeparator": "—"
 		},
@@ -253,7 +253,7 @@
 				},
 				{
 					"slug": "horaires",
-					"label": "Horaires",
+					"label": "Horaires d'ouverture du centre",
 					"type": "repeater",
 					"validation": {
 						"maxItems": 14,
@@ -276,6 +276,38 @@
 				{
 					"slug": "horaires_note",
 					"label": "Note sur les horaires (ex. fermeture en août)",
+					"type": "text"
+				},
+				{
+					"slug": "permanences",
+					"label": "Permanences d'inscription du secrétariat",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 14,
+						"subFields": [
+							{
+								"slug": "jours",
+								"label": "Jour(s)",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "heures",
+								"label": "Horaires (ex. 9h–12h)",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "permanences_note",
+					"label": "Note sur les permanences (ex. pièces à apporter, adhésion)",
+					"type": "text"
+				},
+				{
+					"slug": "fermeture_exceptionnelle",
+					"label": "Fermé exceptionnellement : message affiché sur le site (laisser vide quand le centre est ouvert normalement)",
 					"type": "text"
 				},
 				{
@@ -1830,12 +1862,12 @@
 				},
 				{
 					"type": "custom",
-					"label": "À propos",
+					"label": "Le centre",
 					"url": "/a-propos"
 				},
 				{
 					"type": "custom",
-					"label": "Services",
+					"label": "Nos secteurs",
 					"url": "/services"
 				},
 				{
@@ -1889,12 +1921,12 @@
 				},
 				{
 					"type": "custom",
-					"label": "About",
+					"label": "The centre",
 					"url": "/a-propos"
 				},
 				{
 					"type": "custom",
-					"label": "Services",
+					"label": "Our sectors",
 					"url": "/services"
 				},
 				{
@@ -2182,6 +2214,72 @@
 				}
 			},
 			{
+				"id": "accueil-presentation",
+				"slug": "accueil-presentation",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Présentation du centre",
+					"surtitre": "Le centre",
+					"titre": "Un équipement de proximité pour tout le quartier",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le Centre Social Malpassé accueille les habitants de tous les âges autour d'activités sociales, éducatives, culturelles et d'accompagnement."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Il s'organise en cinq secteurs : l'enfance, la jeunesse, la famille, les services et la vie de quartier. L'adhésion est de 2 € par an, valable du 1er septembre au 31 août."
+								}
+							]
+						}
+					],
+					"image": {
+						"$media": {
+							"file": "media/core/presentation-centre.jpg",
+							"alt": "Habitants et partenaires réunis autour d'une table dans le quartier",
+							"filename": "presentation-centre.jpg"
+						}
+					},
+					"bouton_label": "Découvrir le centre",
+					"bouton_url": "/a-propos"
+				}
+			},
+			{
+				"id": "appel-inscription",
+				"slug": "appel-inscription",
+				"status": "published",
+				"data": {
+					"title": "Appel — Pré-inscription",
+					"titre": "Envie de participer à une activité ou une sortie ?",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pré-inscrivez-vous en ligne en quelques clics. Le secrétariat vous recontacte pour confirmer votre inscription."
+								}
+							]
+						}
+					],
+					"bouton_label": "Voir l'agenda et s'inscrire",
+					"bouton_url": "/agenda",
+					"bouton2_label": "Nous contacter",
+					"bouton2_url": "/contact"
+				}
+			},
+			{
 				"id": "accueil-atelier:en",
 				"slug": "accueil-atelier",
 				"status": "published",
@@ -2427,6 +2525,76 @@
 				},
 				"locale": "en",
 				"translationOf": "politique-confidentialite"
+			},
+			{
+				"id": "accueil-presentation:en",
+				"slug": "accueil-presentation",
+				"status": "published",
+				"data": {
+					"title": "Home — About the centre",
+					"surtitre": "The centre",
+					"titre": "A local facility for the whole neighbourhood",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The Centre Social Malpassé welcomes residents of all ages for social, educational, cultural and support activities."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "It is organised into five sectors: childhood, youth, family, services and neighbourhood life. Membership is €2 per year, valid from 1 September to 31 August."
+								}
+							]
+						}
+					],
+					"image": {
+						"$media": {
+							"file": "media/core/presentation-centre.jpg",
+							"alt": "Habitants et partenaires réunis autour d'une table dans le quartier",
+							"filename": "presentation-centre.jpg"
+						}
+					},
+					"bouton_label": "Discover the centre",
+					"bouton_url": "/a-propos"
+				},
+				"locale": "en",
+				"translationOf": "accueil-presentation"
+			},
+			{
+				"id": "appel-inscription:en",
+				"slug": "appel-inscription",
+				"status": "published",
+				"data": {
+					"title": "Call to action — Pre-registration",
+					"titre": "Would you like to join an activity or an outing?",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pre-register online in a few clicks. The reception desk will contact you to confirm your registration."
+								}
+							]
+						}
+					],
+					"bouton_label": "See events and register",
+					"bouton_url": "/agenda",
+					"bouton2_label": "Contact us",
+					"bouton2_url": "/contact"
+				},
+				"locale": "en",
+				"translationOf": "appel-inscription"
 			}
 		],
 		"infos": [
@@ -2436,63 +2604,66 @@
 				"status": "published",
 				"data": {
 					"title": "Coordonnées",
-					"nom_commercial": "Atelier Démo",
+					"nom_commercial": "Centre Social Malpassé",
 					"logo": {
 						"$media": {
-							"file": "media/infos/logo.png",
-							"alt": "Atelier Démo",
-							"filename": "logo.png"
+							"file": "media/infos/logo-malpasse.png",
+							"alt": "Centre Social Malpassé",
+							"filename": "logo-malpasse.png"
 						}
 					},
 					"favicon": {
 						"$media": {
 							"file": "media/infos/favicon.png",
-							"alt": "Atelier Démo",
+							"alt": "Centre Social Malpassé",
 							"filename": "favicon.png"
 						}
 					},
-					"telephone": "04 78 00 00 00",
-					"email": "contact@atelier-demo.fr",
+					"telephone": "04 91 21 45 67",
+					"email": "accueil.secretariat.cs@gmail.com",
 					"whatsapp": "",
-					"adresse": "12 rue des Artisans",
-					"code_postal": "69100",
-					"ville": "Villeurbanne",
-					"zone_intervention": "Lyon et tout le Rhône",
+					"adresse": "12 rue Malpassé",
+					"code_postal": "13013",
+					"ville": "Marseille",
+					"zone_intervention": "Quartier de Malpassé, Marseille 13e",
 					"horaires": [
 						{
 							"jours": "Lundi – Vendredi",
-							"heures": "8h–12h / 13h30–18h"
+							"heures": "8h30–12h30 / 13h30–18h30"
 						},
 						{
-							"jours": "Samedi",
-							"heures": "Sur rendez-vous"
+							"jours": "Samedi (selon agenda)",
+							"heures": "9h–17h"
 						},
 						{
 							"jours": "Dimanche",
 							"heures": "Fermé"
 						}
 					],
-					"horaires_note": "Atelier fermé la première quinzaine d'août.",
-					"reseaux": [
+					"horaires_note": "",
+					"reseaux": [],
+					"raison_sociale": "Centre Social Malpassé",
+					"forme_juridique": "Association loi 1901",
+					"capital": "",
+					"siret": "",
+					"rcs": "",
+					"tva": "",
+					"directeur_publication": "Le Président du Centre Social Malpassé",
+					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis.",
+					"type_activite": "Entreprise locale (général)",
+					"slogan": "Un lieu de vie et d'accompagnement pour tous les habitants de Malpassé",
+					"permanences": [
 						{
-							"reseau": "facebook",
-							"url": "https://www.facebook.com/"
+							"jours": "Mardi et jeudi",
+							"heures": "9h–12h"
 						},
 						{
-							"reseau": "instagram",
-							"url": "https://www.instagram.com/"
+							"jours": "Mercredi",
+							"heures": "14h–17h30"
 						}
 					],
-					"raison_sociale": "Atelier Démo SARL",
-					"forme_juridique": "SARL",
-					"capital": "10 000 €",
-					"siret": "000 000 000 00000",
-					"rcs": "RCS Lyon 000 000 000",
-					"tva": "",
-					"directeur_publication": "Paul Martin",
-					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis.",
-					"type_activite": "Artisan, bâtiment, rénovation",
-					"slogan": "Menuiserie sur mesure à Lyon et alentours"
+					"permanences_note": "Les inscriptions définitives se font au secrétariat. Adhésion : 2 € par an, valable du 1er septembre au 31 août.",
+					"fermeture_exceptionnelle": ""
 				}
 			},
 			{
@@ -2501,63 +2672,66 @@
 				"status": "published",
 				"data": {
 					"title": "Contact details",
-					"nom_commercial": "Atelier Démo",
+					"nom_commercial": "Centre Social Malpassé",
 					"logo": {
 						"$media": {
-							"file": "media/infos/logo.png",
-							"alt": "Atelier Démo",
-							"filename": "logo.png"
+							"file": "media/infos/logo-malpasse.png",
+							"alt": "Centre Social Malpassé",
+							"filename": "logo-malpasse.png"
 						}
 					},
 					"favicon": {
 						"$media": {
 							"file": "media/infos/favicon.png",
-							"alt": "Atelier Démo",
+							"alt": "Centre Social Malpassé",
 							"filename": "favicon.png"
 						}
 					},
-					"telephone": "04 78 00 00 00",
-					"email": "contact@atelier-demo.fr",
+					"telephone": "04 91 21 45 67",
+					"email": "accueil.secretariat.cs@gmail.com",
 					"whatsapp": "",
-					"adresse": "12 rue des Artisans",
-					"code_postal": "69100",
-					"ville": "Villeurbanne",
-					"zone_intervention": "Lyon and the whole Rhône area",
+					"adresse": "12 rue Malpassé",
+					"code_postal": "13013",
+					"ville": "Marseille",
+					"zone_intervention": "Malpassé neighbourhood, Marseille 13th district",
 					"horaires": [
 						{
 							"jours": "Monday – Friday",
-							"heures": "8am–12pm / 1:30pm–6pm"
+							"heures": "8:30am–12:30pm / 1:30pm–6:30pm"
 						},
 						{
-							"jours": "Saturday",
-							"heures": "By appointment"
+							"jours": "Saturday (depending on events)",
+							"heures": "9am–5pm"
 						},
 						{
 							"jours": "Sunday",
 							"heures": "Closed"
 						}
 					],
-					"horaires_note": "Workshop closed for the first two weeks of August.",
-					"reseaux": [
+					"horaires_note": "",
+					"reseaux": [],
+					"raison_sociale": "Centre Social Malpassé",
+					"forme_juridique": "Association loi 1901",
+					"capital": "",
+					"siret": "",
+					"rcs": "",
+					"tva": "",
+					"directeur_publication": "Le Président du Centre Social Malpassé",
+					"hebergeur": "Website hosted by La Forge on behalf of the client, on the infrastructure of Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, United States.",
+					"type_activite": "Entreprise locale (général)",
+					"slogan": "A place to meet, learn and get support for everyone in Malpassé",
+					"permanences": [
 						{
-							"reseau": "facebook",
-							"url": "https://www.facebook.com/"
+							"jours": "Tuesday and Thursday",
+							"heures": "9am–12pm"
 						},
 						{
-							"reseau": "instagram",
-							"url": "https://www.instagram.com/"
+							"jours": "Wednesday",
+							"heures": "2pm–5:30pm"
 						}
 					],
-					"raison_sociale": "Atelier Démo SARL",
-					"forme_juridique": "SARL",
-					"capital": "10 000 €",
-					"siret": "000 000 000 00000",
-					"rcs": "RCS Lyon 000 000 000",
-					"tva": "",
-					"directeur_publication": "Paul Martin",
-					"hebergeur": "Website hosted by La Forge on behalf of the client, on the infrastructure of Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, United States.",
-					"type_activite": "Artisan, bâtiment, rénovation",
-					"slogan": "Bespoke joinery in Lyon and the surrounding area"
+					"permanences_note": "Final registrations are made at the reception desk. Membership: €2 per year, valid from 1 September to 31 August.",
+					"fermeture_exceptionnelle": ""
 				},
 				"locale": "en",
 				"translationOf": "infos-coordonnees"
@@ -2570,20 +2744,20 @@
 				"status": "published",
 				"data": {
 					"title": "Accueil",
-					"surtitre": "Menuisier à Lyon depuis 2008",
-					"titre": "Des meubles et agencements pensés pour durer",
-					"sous_titre": "Cuisines, dressings, bibliothèques et escaliers fabriqués dans notre atelier, posés chez vous.",
+					"surtitre": "Centre social · Malpassé, Marseille 13e",
+					"titre": "Un lieu de vie et d'entraide au cœur de Malpassé",
+					"sous_titre": "Activités pour les enfants, les jeunes, les familles et les seniors, aide aux démarches, sorties : le centre social accueille tous les habitants du quartier.",
 					"image": {
 						"$media": {
-							"file": "media/sections/hero.jpg",
-							"alt": "Atelier de menuiserie",
-							"filename": "hero.jpg"
+							"file": "media/sections/hero-centre.jpg",
+							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
+							"filename": "hero-centre.jpg"
 						}
 					},
-					"bouton_label": "Demander un devis",
-					"bouton_url": "/contact",
-					"bouton2_label": "Nos réalisations",
-					"bouton2_url": "/#realisations"
+					"bouton_label": "Se pré-inscrire à une activité",
+					"bouton_url": "/agenda",
+					"bouton2_label": "Nous contacter",
+					"bouton2_url": "/contact"
 				}
 			},
 			{
@@ -2614,20 +2788,20 @@
 				"status": "published",
 				"data": {
 					"title": "Home",
-					"surtitre": "Joiner in Lyon since 2008",
-					"titre": "Furniture and fittings designed to last",
-					"sous_titre": "Kitchens, wardrobes, bookcases and staircases made in our workshop, installed in your home.",
+					"surtitre": "Community centre · Malpassé, Marseille 13th",
+					"titre": "A place to meet and help each other in the heart of Malpassé",
+					"sous_titre": "Activities for children, young people, families and seniors, help with paperwork, outings: the community centre welcomes everyone in the neighbourhood.",
 					"image": {
 						"$media": {
-							"file": "media/sections/hero.jpg",
-							"alt": "Atelier de menuiserie",
-							"filename": "hero.jpg"
+							"file": "media/sections/hero-centre.jpg",
+							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
+							"filename": "hero-centre.jpg"
 						}
 					},
-					"bouton_label": "Request a quote",
-					"bouton_url": "/contact",
-					"bouton2_label": "Our work",
-					"bouton2_url": "/#realisations"
+					"bouton_label": "Pre-register for an activity",
+					"bouton_url": "/agenda",
+					"bouton2_label": "Contact us",
+					"bouton2_url": "/contact"
 				},
 				"locale": "en",
 				"translationOf": "accueil"
@@ -2665,16 +2839,13 @@
 				"slug": "service-1",
 				"status": "published",
 				"data": {
-					"title": "Agencement intérieur",
-					"description": "Dressings, placards, bibliothèques et rangements sur mesure.",
+					"title": "Accompagnement à la scolarité",
+					"description": "Aide aux devoirs en petits groupes, jeux éducatifs et lecture, après l'école.",
+					"categorie": "L'enfance",
 					"accueil": true,
 					"ordre": 1,
-					"icone": "Canapé",
-					"prix_type": "À partir de",
-					"prix_montant": 1500,
-					"duree_valeur": 4,
-					"duree_max": 6,
-					"duree_unite": "semaines"
+					"icone": "Livre",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -2682,12 +2853,13 @@
 				"slug": "service-2",
 				"status": "published",
 				"data": {
-					"title": "Cuisines",
-					"description": "Conception et fabrication de cuisines en bois massif ou plaqué.",
+					"title": "Centre aéré et sorties",
+					"description": "Accueil de loisirs le mercredi et pendant les vacances : grands jeux, ateliers et sorties.",
+					"categorie": "L'enfance",
 					"accueil": true,
 					"ordre": 2,
-					"icone": "Couverts",
-					"prix_type": "Sur devis"
+					"icone": "Soleil",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -2695,16 +2867,13 @@
 				"slug": "service-3",
 				"status": "published",
 				"data": {
-					"title": "Escaliers",
-					"description": "Escaliers droits, quart tournant ou suspendus, adaptés à votre espace.",
+					"title": "Espace jeunes (12–17 ans)",
+					"description": "Un lieu à eux : projets, débats, sorties et accompagnement des idées des jeunes.",
+					"categorie": "La jeunesse",
 					"accueil": true,
 					"ordre": 3,
-					"icone": "Maison",
-					"prix_type": "À partir de",
-					"prix_montant": 3000,
-					"duree_valeur": 2,
-					"duree_max": 3,
-					"duree_unite": "semaines"
+					"icone": "Groupe",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -2712,11 +2881,13 @@
 				"slug": "service-4",
 				"status": "published",
 				"data": {
-					"title": "Portes et fenêtres",
-					"description": "Menuiseries intérieures et extérieures en bois.",
-					"accueil": false,
+					"title": "Sport et culture",
+					"description": "Tournois de quartier, ateliers artistiques et découvertes culturelles à Marseille.",
+					"categorie": "La jeunesse",
+					"accueil": true,
 					"ordre": 4,
-					"icone": "Porte"
+					"icone": "Musique",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -2724,11 +2895,13 @@
 				"slug": "service-5",
 				"status": "published",
 				"data": {
-					"title": "Aménagement de commerces",
-					"description": "Comptoirs, présentoirs, mobilier de boutique.",
-					"accueil": false,
+					"title": "Café des parents",
+					"description": "Un temps d'échange entre parents, avec des professionnels de la parentalité.",
+					"categorie": "La famille",
+					"accueil": true,
 					"ordre": 5,
-					"icone": "Boutique"
+					"icone": "Café",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -2736,11 +2909,83 @@
 				"slug": "service-6",
 				"status": "published",
 				"data": {
-					"title": "Restauration",
-					"description": "Remise en état de meubles anciens.",
-					"accueil": false,
+					"title": "Accompagnement des familles",
+					"description": "Un suivi dans la durée, sur plusieurs années, pour soutenir chaque famille dans ses projets.",
+					"categorie": "La famille",
+					"accueil": true,
 					"ordre": 6,
-					"icone": "Pinceau"
+					"icone": "Main et cœur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-7",
+				"slug": "service-7",
+				"status": "published",
+				"data": {
+					"title": "Aide administrative",
+					"description": "Aide aux démarches en ligne (CAF, santé, impôts…) et accompagnement pour vos dossiers.",
+					"categorie": "Les services",
+					"accueil": true,
+					"ordre": 7,
+					"icone": "Ordinateur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-8",
+				"slug": "service-8",
+				"status": "published",
+				"data": {
+					"title": "Cours de français",
+					"description": "Alphabétisation et français pour adultes, à l'oral comme à l'écrit, à votre rythme.",
+					"categorie": "Les services",
+					"accueil": true,
+					"ordre": 8,
+					"icone": "Diplôme",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-9",
+				"slug": "service-9",
+				"status": "published",
+				"data": {
+					"title": "Accompagnement psychologique",
+					"description": "Écoute et soutien, en toute confidentialité.",
+					"categorie": "Les services",
+					"accueil": true,
+					"ordre": 9,
+					"icone": "Cœur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-10",
+				"slug": "service-10",
+				"status": "published",
+				"data": {
+					"title": "Fêtes et temps forts",
+					"description": "Fête du centre, repas partagés et événements ouverts à tout le quartier.",
+					"categorie": "La vie de quartier",
+					"accueil": true,
+					"ordre": 10,
+					"icone": "Étincelles",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-11",
+				"slug": "service-11",
+				"status": "published",
+				"data": {
+					"title": "Ateliers et sorties seniors",
+					"description": "Ateliers conviviaux et sorties adaptées pour les seniors du quartier.",
+					"categorie": "La vie de quartier",
+					"accueil": true,
+					"ordre": 11,
+					"icone": "Sourire",
+					"prix_type": "Pas de prix affiché"
 				}
 			},
 			{
@@ -2748,16 +2993,13 @@
 				"slug": "service-1",
 				"status": "published",
 				"data": {
-					"title": "Interior fittings",
-					"description": "Bespoke wardrobes, cupboards, bookcases and storage.",
+					"title": "Homework support",
+					"description": "Homework help in small groups, educational games and reading after school.",
+					"categorie": "Childhood",
 					"accueil": true,
 					"ordre": 1,
-					"icone": "Canapé",
-					"prix_type": "À partir de",
-					"prix_montant": 1500,
-					"duree_valeur": 4,
-					"duree_max": 6,
-					"duree_unite": "semaines"
+					"icone": "Livre",
+					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
 				"translationOf": "service-1"
@@ -2767,12 +3009,13 @@
 				"slug": "service-2",
 				"status": "published",
 				"data": {
-					"title": "Kitchens",
-					"description": "Design and making of kitchens in solid or veneered wood.",
+					"title": "Holiday club and outings",
+					"description": "Leisure activities on Wednesdays and during the holidays: games, workshops and outings.",
+					"categorie": "Childhood",
 					"accueil": true,
 					"ordre": 2,
-					"icone": "Couverts",
-					"prix_type": "Sur devis"
+					"icone": "Soleil",
+					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
 				"translationOf": "service-2"
@@ -2782,16 +3025,13 @@
 				"slug": "service-3",
 				"status": "published",
 				"data": {
-					"title": "Staircases",
-					"description": "Straight, quarter-turn or floating staircases, tailored to your space.",
+					"title": "Youth space (12–17)",
+					"description": "A place of their own: projects, debates, outings and support for young people’s ideas.",
+					"categorie": "Youth",
 					"accueil": true,
 					"ordre": 3,
-					"icone": "Maison",
-					"prix_type": "À partir de",
-					"prix_montant": 3000,
-					"duree_valeur": 2,
-					"duree_max": 3,
-					"duree_unite": "semaines"
+					"icone": "Groupe",
+					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
 				"translationOf": "service-3"
@@ -2801,11 +3041,13 @@
 				"slug": "service-4",
 				"status": "published",
 				"data": {
-					"title": "Doors and windows",
-					"description": "Interior and exterior wooden joinery.",
-					"accueil": false,
+					"title": "Sport and culture",
+					"description": "Neighbourhood tournaments, art workshops and cultural discoveries in Marseille.",
+					"categorie": "Youth",
+					"accueil": true,
 					"ordre": 4,
-					"icone": "Porte"
+					"icone": "Musique",
+					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
 				"translationOf": "service-4"
@@ -2815,11 +3057,13 @@
 				"slug": "service-5",
 				"status": "published",
 				"data": {
-					"title": "Shop fittings",
-					"description": "Counters, displays, shop furniture.",
-					"accueil": false,
+					"title": "Parents’ café",
+					"description": "A time for parents to talk together, with parenting professionals.",
+					"categorie": "Family",
+					"accueil": true,
 					"ordre": 5,
-					"icone": "Boutique"
+					"icone": "Café",
+					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
 				"translationOf": "service-5"
@@ -2829,14 +3073,96 @@
 				"slug": "service-6",
 				"status": "published",
 				"data": {
-					"title": "Restoration",
-					"description": "Restoring antique furniture.",
-					"accueil": false,
+					"title": "Family support",
+					"description": "Long-term support, over several years, to help each family with its plans.",
+					"categorie": "Family",
+					"accueil": true,
 					"ordre": 6,
-					"icone": "Pinceau"
+					"icone": "Main et cœur",
+					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
 				"translationOf": "service-6"
+			},
+			{
+				"id": "service-7:en",
+				"slug": "service-7",
+				"status": "published",
+				"data": {
+					"title": "Help with paperwork",
+					"description": "Help with online procedures (family benefits, health, taxes…) and with your files.",
+					"categorie": "Services",
+					"accueil": true,
+					"ordre": 7,
+					"icone": "Ordinateur",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-7"
+			},
+			{
+				"id": "service-8:en",
+				"slug": "service-8",
+				"status": "published",
+				"data": {
+					"title": "French classes",
+					"description": "Literacy and French for adults, spoken and written, at your own pace.",
+					"categorie": "Services",
+					"accueil": true,
+					"ordre": 8,
+					"icone": "Diplôme",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-8"
+			},
+			{
+				"id": "service-9:en",
+				"slug": "service-9",
+				"status": "published",
+				"data": {
+					"title": "Psychological support",
+					"description": "Listening and support, in complete confidentiality.",
+					"categorie": "Services",
+					"accueil": true,
+					"ordre": 9,
+					"icone": "Cœur",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-9"
+			},
+			{
+				"id": "service-10:en",
+				"slug": "service-10",
+				"status": "published",
+				"data": {
+					"title": "Celebrations and events",
+					"description": "Centre party, shared meals and events open to the whole neighbourhood.",
+					"categorie": "Neighbourhood life",
+					"accueil": true,
+					"ordre": 10,
+					"icone": "Étincelles",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-10"
+			},
+			{
+				"id": "service-11:en",
+				"slug": "service-11",
+				"status": "published",
+				"data": {
+					"title": "Activities and outings for seniors",
+					"description": "Friendly workshops and adapted outings for the neighbourhood’s seniors.",
+					"categorie": "Neighbourhood life",
+					"accueil": true,
+					"ordre": 11,
+					"icone": "Sourire",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-11"
 			}
 		],
 		"chiffres": [
@@ -4409,16 +4735,16 @@
 				"slug": "portes-ouvertes",
 				"status": "published",
 				"data": {
-					"title": "[Portes ouvertes de l'atelier]",
+					"title": "[Fête de quartier du printemps]",
 					"debut": "2027-03-13T09:00:00.000Z",
 					"fin": "2027-03-14T17:00:00.000Z",
 					"journee": false,
-					"resume": "[Résumé : venez découvrir l'atelier, les machines et nos dernières réalisations.]",
+					"resume": "[Exemple : musique, jeux pour les enfants et repas partagé dans la cour du centre.]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-1.jpg",
-							"alt": "Événement 1",
-							"filename": "evenement-1.jpg"
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "L'équipe du centre social dans le quartier",
+							"filename": "evenement-quartier.jpg"
 						}
 					},
 					"lieu": "",
@@ -4437,7 +4763,7 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description complète de l'événement : programme, déroulé, public concerné, ce qu'il faut apporter…]",
+									"text": "[Description complète : programme, horaires, public concerné, ce qu'il faut apporter…]",
 									"marks": []
 								}
 							]
@@ -4454,19 +4780,19 @@
 				"slug": "atelier-initiation",
 				"status": "published",
 				"data": {
-					"title": "[Atelier mensuel d'initiation]",
+					"title": "[Atelier créatif parents-enfants]",
 					"debut": "2027-01-09T13:00:00.000Z",
 					"fin": "2027-01-09T16:00:00.000Z",
 					"journee": false,
-					"resume": "[Exemple d'atelier qui revient tous les mois, avec inscription sur le site et 8 places par date.]",
+					"resume": "[Exemple d'atelier qui revient tous les mois, avec pré-inscription sur le site et 8 places par date.]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-2.jpg",
-							"alt": "Événement 2",
-							"filename": "evenement-2.jpg"
+							"file": "media/agenda/evenement-enfants.jpg",
+							"alt": "Enfants et animatrice en atelier de peinture",
+							"filename": "evenement-enfants.jpg"
 						}
 					},
-					"lieu": "[Nom du lieu]",
+					"lieu": "[Salle polyvalente du centre]",
 					"adresse": "[Adresse du lieu]",
 					"en_ligne": false,
 					"lien_inscription": "",
@@ -4501,19 +4827,19 @@
 				"slug": "salon-habitat",
 				"status": "published",
 				"data": {
-					"title": "[Salon de l'habitat]",
+					"title": "[Rencontre des partenaires du quartier]",
 					"debut": "2026-10-03T08:00:00.000Z",
 					"fin": "2026-10-05T16:00:00.000Z",
 					"journee": true,
 					"resume": "[Exemple d'événement passé : il n'apparaît plus dans « À venir ».]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-3.jpg",
-							"alt": "Événement 3",
-							"filename": "evenement-3.jpg"
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Rencontre autour d'une table avec des associations du quartier",
+							"filename": "evenement-partenaires.jpg"
 						}
 					},
-					"lieu": "[Parc des expositions]",
+					"lieu": "[Cour du centre]",
 					"adresse": "[Adresse du salon]",
 					"en_ligne": false,
 					"lien_inscription": "",
@@ -4545,16 +4871,16 @@
 				"slug": "open-house",
 				"status": "published",
 				"data": {
-					"title": "[Workshop open days]",
+					"title": "[Spring neighbourhood party]",
 					"debut": "2027-03-13T09:00:00.000Z",
 					"fin": "2027-03-14T17:00:00.000Z",
 					"journee": false,
-					"resume": "[Summary: come and discover the workshop, the machines and our latest projects.]",
+					"resume": "[Example: music, games for children and a shared meal in the centre’s courtyard.]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-1.jpg",
-							"alt": "Événement 1",
-							"filename": "evenement-1.jpg"
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "L'équipe du centre social dans le quartier",
+							"filename": "evenement-quartier.jpg"
 						}
 					},
 					"lieu": "",
@@ -4573,7 +4899,7 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Full description of the event: programme, schedule, who it is for, what to bring…]",
+									"text": "[Full description: programme, times, who it is for, what to bring…]",
 									"marks": []
 								}
 							]
@@ -4592,19 +4918,19 @@
 				"slug": "beginners-workshop",
 				"status": "published",
 				"data": {
-					"title": "[Monthly beginners' workshop]",
+					"title": "[Parent-child creative workshop]",
 					"debut": "2027-01-09T13:00:00.000Z",
 					"fin": "2027-01-09T16:00:00.000Z",
 					"journee": false,
-					"resume": "[Example of a workshop held every month, with online booking and 8 places per date.]",
+					"resume": "[Example of a monthly workshop, with online pre-registration and 8 places per date.]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-2.jpg",
-							"alt": "Événement 2",
-							"filename": "evenement-2.jpg"
+							"file": "media/agenda/evenement-enfants.jpg",
+							"alt": "Enfants et animatrice en atelier de peinture",
+							"filename": "evenement-enfants.jpg"
 						}
 					},
-					"lieu": "[Venue name]",
+					"lieu": "[Centre’s main hall]",
 					"adresse": "[Adresse du lieu]",
 					"en_ligne": false,
 					"lien_inscription": "",
@@ -4641,19 +4967,19 @@
 				"slug": "home-show",
 				"status": "published",
 				"data": {
-					"title": "[Home and living show]",
+					"title": "[Meeting of neighbourhood partners]",
 					"debut": "2026-10-03T08:00:00.000Z",
 					"fin": "2026-10-05T16:00:00.000Z",
 					"journee": true,
 					"resume": "[Example of a past event: it no longer appears under “Upcoming”.]",
 					"image": {
 						"$media": {
-							"file": "media/agenda/evenement-3.jpg",
-							"alt": "Événement 3",
-							"filename": "evenement-3.jpg"
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Rencontre autour d'une table avec des associations du quartier",
+							"filename": "evenement-partenaires.jpg"
 						}
 					},
-					"lieu": "[Exhibition centre]",
+					"lieu": "[Centre courtyard]",
 					"adresse": "[Adresse du salon]",
 					"en_ligne": false,
 					"lien_inscription": "",
@@ -4855,11 +5181,67 @@
 				}
 			},
 			{
-				"id": "section-accueil-services",
-				"slug": "accueil-services",
+				"id": "section-accueil-presentation",
+				"slug": "accueil-presentation",
 				"status": "published",
 				"data": {
-					"title": "Accueil — Ce que nous faisons",
+					"title": "Accueil — Texte + image (accueil-presentation)",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-accueil-secteurs",
+				"slug": "accueil-secteurs",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Nos secteurs d'activité",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-accueil-agenda",
+				"slug": "accueil-agenda",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Les prochains événements",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-accueil-horaires",
+				"slug": "accueil-horaires",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Quand venir au centre ?",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-accueil-appel",
+				"slug": "accueil-appel",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Appel à l'action (appel-inscription)",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -4911,39 +5293,11 @@
 				}
 			},
 			{
-				"id": "section-accueil-atelier",
-				"slug": "accueil-atelier",
-				"status": "published",
-				"data": {
-					"title": "Accueil — Texte + image (accueil-atelier)",
-					"afficher": true,
-					"surtitre": "",
-					"titre": "",
-					"intro": "",
-					"fond": "Couleur prévue par le design",
-					"couleur_fond": "#ffffff"
-				}
-			},
-			{
 				"id": "section-accueil-realisations",
 				"slug": "accueil-realisations",
 				"status": "published",
 				"data": {
 					"title": "Accueil — Nos réalisations",
-					"afficher": true,
-					"surtitre": "",
-					"titre": "",
-					"intro": "",
-					"fond": "Couleur prévue par le design",
-					"couleur_fond": "#ffffff"
-				}
-			},
-			{
-				"id": "section-accueil-agenda",
-				"slug": "accueil-agenda",
-				"status": "published",
-				"data": {
-					"title": "Accueil — Prochains rendez-vous",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5028,20 +5382,6 @@
 				"status": "published",
 				"data": {
 					"title": "Accueil — Newsletter",
-					"afficher": true,
-					"surtitre": "",
-					"titre": "",
-					"intro": "",
-					"fond": "Couleur prévue par le design",
-					"couleur_fond": "#ffffff"
-				}
-			},
-			{
-				"id": "section-accueil-appel",
-				"slug": "accueil-appel",
-				"status": "published",
-				"data": {
-					"title": "Accueil — Appel à l'action (appel-devis)",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",

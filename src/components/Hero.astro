@@ -3,7 +3,7 @@
  * En-tête de page (titre principal en <h1>).
  * Contenu : admin › En-têtes de page › fiche `page`.
  *   <Hero page="accueil" />
- * Avec image : image en fond. Sans image : en-tête simple sur fond clair.
+ * Fond dégradé clair ; avec image : texte à gauche, photo arrondie à droite (en dessous sur mobile).
  */
 import { Image } from "emdash/ui";
 import { toParagraphs } from "../lib/text";
@@ -20,36 +20,24 @@ const h = await getHero(page);
 ---
 
 {
-	h &&
-		(h.image ? (
-			<section id={id} class="relative isolate overflow-hidden bg-accent text-white">
-				<Image image={h.image} class="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager" fetchpriority="high" />
-				<div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/50 to-black/20" />
-				<div class="conteneur flex min-h-[70vh] flex-col justify-center py-24">
-					<div class="max-w-2xl">
-						{h.surtitre && <p class="mb-4 text-sm font-semibold tracking-wider uppercase opacity-90">{h.surtitre}</p>}
-						<h1 class="text-4xl md:text-6xl">{h.titre}</h1>
-						{toParagraphs(h.sous_titre).map((p) => <p class="mt-6 text-lg opacity-90 md:text-xl">{p}</p>)}
-						<div class="mt-10 flex flex-wrap gap-4">
-							<Button href={h.bouton_url} label={h.bouton_label} />
-							<Button href={h.bouton2_url} label={h.bouton2_label} variante="secondaire" />
-						</div>
-					</div>
-				</div>
-			</section>
-		) : (
-			<section id={id} class="border-b border-bordure bg-surface py-16 md:py-24">
-				<div class="conteneur max-w-3xl">
-					{h.surtitre && <p class="mb-4 text-sm font-semibold tracking-wider text-primaire uppercase">{h.surtitre}</p>}
-					<h1 class="text-4xl md:text-5xl">{h.titre}</h1>
-					{toParagraphs(h.sous_titre).map((p) => <p class="mt-6 text-lg text-attenue">{p}</p>)}
+	h && (
+		<section id={id} class="hero-degrade border-b border-bordure">
+			<div class:list={["conteneur grid items-center gap-10 py-14 md:py-20", h.image && "lg:grid-cols-[1.05fr_1fr] lg:gap-14"]}>
+				<div class:list={[!h.image && "max-w-3xl"]}>
+					{h.surtitre && <p class="mb-4 inline-block rounded-full bg-pastel-bleu px-4 py-1.5 text-sm font-bold text-primaire">{h.surtitre}</p>}
+					<h1 class="text-4xl md:text-5xl lg:text-[3.4rem]">{h.titre}</h1>
+					{toParagraphs(h.sous_titre).map((p) => <p class="mt-6 max-w-xl text-lg text-attenue md:text-xl">{p}</p>)}
 					{(h.bouton_label || h.bouton2_label) && (
-						<div class="mt-10 flex flex-wrap gap-4">
-							<Button href={h.bouton_url} label={h.bouton_label} />
-							<Button href={h.bouton2_url} label={h.bouton2_label} variante="secondaire" />
+						<div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+							<Button href={h.bouton_url} label={h.bouton_label} class="shadow-md" />
+							<Button href={h.bouton2_url} label={h.bouton2_label} variante="clair" class="border border-bordure shadow-sm" />
 						</div>
 					)}
 				</div>
-			</section>
-		))
+				{h.image && (
+					<Image image={h.image} class="aspect-[16/10] w-full rounded-[1.75rem] object-cover shadow-xl" loading="eager" fetchpriority="high" />
+				)}
+			</div>
+		</section>
+	)
 }
