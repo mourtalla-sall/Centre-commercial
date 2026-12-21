@@ -74,8 +74,7 @@ if (forge.modules.includes("maintenance")) {
 	plugins.push({
 		id: "forge-maintenance",
 		version: "1.0.0",
-		entrypoint: fileURLToPath(new URL("./src/modules/maintenance/plugin.ts", import.meta.url)),
-		options: { email: forge.maintenance?.email ?? "" },
+		entrypoint: fileURLToPath(new URL("./src/modules/maintenance/plugin.ts", import.meta.url)).replace(/\\/g, "/"),		options: { email: forge.maintenance?.email ?? "" },
 		capabilities: ["email:send"],
 		adminPages: [{ path: "/", label: "Demander une maintenance", icon: "inbox" }],
 		adminWidgets: [{ id: "maintenance", size: "third", title: "Besoin d'aide ?" }],
