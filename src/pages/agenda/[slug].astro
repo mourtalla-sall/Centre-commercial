@@ -171,7 +171,7 @@ const jsonLd = datesLd.map((o) => ({
 			<div class="mt-10 border-t border-bordure pt-8">
 				<Partage titre={e.titre} />
 			</div>
-			<p class="mt-10"><a href={lien(AGENDA_URL)} class="font-semibold text-primaire">← {t("Retour à l'agenda")}</a></p>
+			<p class="mt-10"><a href={lien(AGENDA_URL)} class="font-semibold text-primaire"><Icon name="arrow-left" class="fleche-retour mr-1 inline size-[1.1em] align-[-0.2em]" />{t("Retour à l'agenda")}</a></p>
 		</div>
 	</article>
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

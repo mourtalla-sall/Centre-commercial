@@ -7,6 +7,7 @@ import { langue, t } from "../../lib/langue";
 import Layout from "../../layouts/Layout.astro";
 import { getEvenement, quandTexte } from "../../modules/agenda/data";
 import { annuler, trouverInscription, STATUTS } from "../../modules/agenda/inscriptions";
+import Icon from "../../components/ui/Icon.astro";
 
 export const prerender = false;
 
@@ -47,6 +48,6 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
 				</div>
 			)
 		}
-		{evenement && <p class="mt-8"><a href={evenement.url} class="font-semibold text-primaire">← {t("Voir l'événement")}</a></p>}
+		{evenement && <p class="mt-8"><a href={evenement.url} class="font-semibold text-primaire"><Icon name="arrow-left" class="fleche-retour mr-1 inline size-[1.1em] align-[-0.2em]" />{t("Voir l'événement")}</a></p>}
 	</section>
 </Layout>

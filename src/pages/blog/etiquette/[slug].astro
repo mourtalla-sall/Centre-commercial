@@ -9,6 +9,7 @@ import Layout from "../../../layouts/Layout.astro";
 import TitrePage from "../../../components/TitrePage.astro";
 import ListeArticles from "../../../components/ListeArticles.astro";
 import { getArticles, getEtiquette, BLOG_URL } from "../../../modules/blog/data";
+import Icon from "../../../components/ui/Icon.astro";
 
 const INDEXER_ETIQUETTES = false;
 
@@ -22,7 +23,7 @@ const { articles, suite: suivant } = await getArticles({ etiquette: slug, suite 
 <Layout title={`#${terme.label} — Blog`} robots={INDEXER_ETIQUETTES && !suite ? undefined : "noindex, follow"}>
 	<TitrePage titre={`#${terme.label}`} intro={t("Articles avec cette étiquette.")} />
 	<section class="conteneur py-10 md:py-14">
-		<p class="mb-8"><a href={lien(BLOG_URL)} class="font-semibold text-primaire">← {t("Tous les articles")}</a></p>
+		<p class="mb-8"><a href={lien(BLOG_URL)} class="font-semibold text-primaire"><Icon name="arrow-left" class="fleche-retour mr-1 inline size-[1.1em] align-[-0.2em]" />{t("Tous les articles")}</a></p>
 		<ListeArticles articles={articles} suite={suivant} vide="Aucun article avec cette étiquette pour le moment." />
 	</section>
 </Layout>

@@ -7,6 +7,7 @@
 import { langue, lien, t } from "../../lib/langue";
 import Layout from "../../layouts/Layout.astro";
 import { desinscrire, trouverParCode, STATUTS } from "../../modules/newsletter/data";
+import Icon from "../../components/ui/Icon.astro";
 
 export const prerender = false;
 const abonne = await trouverParCode(Astro.url.searchParams.get("code") ?? "");
@@ -33,6 +34,6 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
 				</form>
 			)
 		}
-		<p class="mt-10"><a href={lien("/")} class="font-semibold text-primaire">← {t("Retour à l'accueil")}</a></p>
+		<p class="mt-10"><a href={lien("/")} class="font-semibold text-primaire"><Icon name="arrow-left" class="fleche-retour mr-1 inline size-[1.1em] align-[-0.2em]" />{t("Retour à l'accueil")}</a></p>
 	</section>
 </Layout>

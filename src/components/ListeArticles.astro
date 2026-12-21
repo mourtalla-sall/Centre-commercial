@@ -7,6 +7,7 @@ import { lien, t } from "../lib/langue";
 import type { ArticleResume } from "../modules/blog/data";
 import ArticleCarte from "./ArticleCarte.astro";
 import { moduleActif } from "../lib/modules";
+import Icon from "./ui/Icon.astro";
 
 // Module « blog » éteint (forge.config.json › actifs, ou MODULE_BLOG=false dans .env) : rien n'est affiché
 if (!moduleActif("blog")) return;
@@ -37,8 +38,8 @@ const pageSuivante = (cursor: string) => {
 {
 	(suite || enPagination) && (
 		<nav class="mt-12 flex flex-wrap justify-between gap-4" aria-label={t("Pagination des articles")}>
-			{enPagination ? <a href={lien(Astro.url.pathname)} class="font-semibold text-primaire">← {t("Articles les plus récents")}</a> : <span />}
-			{suite && <a href={lien(pageSuivante(suite))} class="font-semibold text-primaire">{t("Articles plus anciens")} →</a>}
+			{enPagination ? <a href={lien(Astro.url.pathname)} class="font-semibold text-primaire"><Icon name="arrow-left" class="fleche-retour mr-1 inline size-[1.1em] align-[-0.2em]" />{t("Articles les plus récents")}</a> : <span />}
+			{suite && <a href={lien(pageSuivante(suite))} class="font-semibold text-primaire">{t("Articles plus anciens")}<Icon name="arrow" class="fleche ml-1 inline size-[1.1em] align-[-0.2em]" /></a>}
 		</nav>
 	)
 }

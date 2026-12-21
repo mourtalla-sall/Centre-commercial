@@ -11,6 +11,7 @@ import Partage from "../../components/Partage.astro";
 import { getArticle, formatDate, BLOG_URL } from "../../modules/blog/data";
 import { signalerTraductions } from "../../lib/contenus";
 import { mediaUrl } from "../../lib/media";
+import Icon from "../../components/ui/Icon.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -70,7 +71,7 @@ const imageUrl = mediaUrl(a.image);
 			<div class="mt-10 border-t border-bordure pt-8">
 				<Partage titre={a.titre} />
 			</div>
-			<p class="mt-10"><a href={lien(BLOG_URL)} class="font-semibold text-primaire">← {t("Retour au blog")}</a></p>
+			<p class="mt-10"><a href={lien(BLOG_URL)} class="font-semibold text-primaire"><Icon name="arrow-left" class="fleche-retour mr-1 inline size-[1.1em] align-[-0.2em]" />{t("Retour au blog")}</a></p>
 		</div>
 	</article>
 </Layout>

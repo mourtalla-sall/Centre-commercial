@@ -19,8 +19,8 @@ const r = await getSection(section);
 {
 	t && (
 		<Section fond={fond} anchor={id} reglage={r}>
-			<div class:list={["grid items-center gap-12", t.image && "md:grid-cols-2"]}>
-				<div class:list={[imageAGauche && "md:order-2"]}>
+			<div class:list={["grid items-center gap-10 lg:gap-12", t.image && "lg:grid-cols-2"]}>
+				<div class:list={[imageAGauche && "lg:order-2"]}>
 					{t.surtitre && <p class="mb-3 text-sm font-semibold tracking-wider text-primaire uppercase">{t.surtitre}</p>}
 					{(r.titre ?? t.titre) && <h2 class="text-3xl md:text-4xl">{r.titre ?? t.titre}</h2>}
 					{t.contenu && <div class="prose-forge mt-6"><PortableText value={t.contenu} /></div>}

@@ -29,7 +29,7 @@ const isCurrent = (url: string) => {
 			<span class="max-w-[9rem] lg:max-w-[11rem]">{site.title}</span>
 		</a>
 
-		<nav aria-label={t("Navigation principale")} class="hidden md:block">
+		<nav aria-label={t("Navigation principale")} class="hidden lg:block">
 			<ul class="flex items-center gap-5 lg:gap-6">
 				{
 					site.menu.map((item) => (
@@ -51,7 +51,7 @@ const isCurrent = (url: string) => {
 		<div class="flex items-center gap-3">
 			{
 				autres.length > 1 && (
-					<ul class="hidden items-center gap-1 text-sm font-semibold md:flex" aria-label={t("Langue du site")}>
+					<ul class="hidden items-center gap-1 text-sm font-semibold lg:flex" aria-label={t("Langue du site")}>
 						{autres.map(([code, url]) => (
 							<li>
 								<a href={url} hreflang={code} lang={code} aria-current={code === ici ? "true" : undefined} title={infoLangue(code).nom} class="rounded px-2 py-1 text-attenue hover:text-texte aria-[current=true]:bg-surface aria-[current=true]:text-texte">
@@ -70,13 +70,13 @@ const isCurrent = (url: string) => {
 					</a>
 				)
 			}
-			<button type="button" class="p-2 md:hidden" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
+			<button type="button" class="p-2 lg:hidden" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
 				<Icon name="menu" class="size-6" label={t("Ouvrir le menu")} />
 			</button>
 		</div>
 	</div>
 
-	<nav id="menu-mobile" aria-label={t("Navigation principale")} class="hidden border-t border-bordure md:hidden" data-menu>
+	<nav id="menu-mobile" aria-label={t("Navigation principale")} class="hidden border-t border-bordure lg:hidden" data-menu>
 		<ul class="conteneur flex flex-col py-4">
 			{
 				site.menu.map((item) => (

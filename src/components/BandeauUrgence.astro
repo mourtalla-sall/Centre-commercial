@@ -12,6 +12,7 @@ import { sanitizeHref } from "emdash";
 import { enStyle } from "../lib/couleurs";
 import { getOffre } from "../modules/bandeau/data";
 import { cheminActif, moduleActif } from "../lib/modules";
+import Icon from "./ui/Icon.astro";
 
 // Module « bandeau » éteint (forge.config.json › actifs, ou MODULE_BANDEAU=false dans .env) : rien n'est affiché
 if (!moduleActif("bandeau")) return;
@@ -43,7 +44,7 @@ const b = o?.bandeauHaut
 				)}
 				{b.texteLien && b.lien && cheminActif(b.lien) && (
 					<a href={lien(sanitizeHref(b.lien))} class="font-semibold underline underline-offset-2 hover:no-underline">
-						{b.texteLien} →
+						{b.texteLien}<Icon name="arrow" class="fleche ml-1 inline size-[1.1em] align-[-0.2em]" />
 					</a>
 				)}
 			</div>

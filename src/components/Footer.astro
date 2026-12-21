@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="fond-accent">
-	<div class="conteneur grid gap-10 py-14 md:grid-cols-3">
+	<div class="conteneur grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-3">
 		<div>
 			<p class="font-titre text-2xl">{infos?.nomCommercial || site.title}</p>
 			{site.tagline && <p class="mt-3 opacity-75">{site.tagline}</p>}
@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
 					{infos.email && (
 						<p class="flex gap-3">
 							<Icon name="mail" class="size-5 shrink-0" />
-							<a href={`mailto:${infos.email}`} class="hover:underline">{infos.email}</a>
+							<a href={`mailto:${infos.email}`} class="break-all hover:underline">{infos.email}</a>
 						</p>
 					)}
 				</address>
@@ -81,9 +81,9 @@ const year = new Date().getFullYear();
 								</p>
 								<dl class="space-y-1 opacity-90">
 									{b.lignes.map((h) => (
-										<div class="flex justify-between gap-4">
+										<div class="flex flex-wrap justify-between gap-x-4">
 											<dt>{h.jours}</dt>
-											<dd class="text-right">{h.heures}</dd>
+											<dd class="text-right whitespace-nowrap">{h.heures}</dd>
 										</div>
 									))}
 								</dl>

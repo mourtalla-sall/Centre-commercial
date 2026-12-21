@@ -33,7 +33,7 @@ const blocs = [
 					<span>{infos.fermetureExceptionnelle}</span>
 				</p>
 			)}
-			<div class:list={["grid gap-6", blocs.length > 1 && "md:grid-cols-2"]}>
+			<div class:list={["grid gap-6", blocs.length > 1 && "lg:grid-cols-2"]}>
 				{blocs.map((b) => (
 					<div class:list={["rounded-carte p-7 text-texte md:p-8", b.couleur]} style="--color-texte: #1f2937; --color-attenue: #374151">
 						<h3 class="flex items-center gap-3 text-xl md:text-2xl">

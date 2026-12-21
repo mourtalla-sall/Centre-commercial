@@ -103,6 +103,11 @@
 	.hero-degrade {
 		background: linear-gradient(120deg, #fdf3df 0%, var(--color-fond) 45%, #e8eef8 100%);
 	}
+	/* Flèches des liens (icône SVG) : glissent légèrement au survol */
+	.fleche, .fleche-retour { transition: transform 0.2s ease; }
+	a:hover > .fleche { transform: translateX(0.2rem); }
+	a:hover > .fleche-retour { transform: translateX(-0.2rem); }
+	@media (prefers-reduced-motion: reduce) { .fleche, .fleche-retour { transition: none; } }
 	.carte {
 		background-color: var(--color-carte);
 		color: var(--color-carte-texte);

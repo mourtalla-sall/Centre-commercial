@@ -32,7 +32,7 @@ const r = await getSection(section);
 ---
 
 <Section fond={fond} anchor={id} reglage={r}>
-	<div class="grid gap-12 lg:grid-cols-5">
+	<div class="grid grid-cols-1 gap-12 lg:grid-cols-5 [&>*]:min-w-0">
 		<div class="lg:col-span-3">
 			{(r.titre ?? txt?.titre) && <h2 class="text-3xl md:text-4xl">{r.titre ?? txt?.titre}</h2>}
 			{txt?.contenu && <div class="mt-4 text-lg opacity-80"><PortableText value={txt.contenu} /></div>}
@@ -53,7 +53,7 @@ const r = await getSection(section);
 							{infos.email && (
 								<li class="flex gap-3">
 									<Icon name="mail" class="mt-0.5 size-5 shrink-0 text-primaire" />
-									<a href={`mailto:${infos.email}`} class="hover:underline">{infos.email}</a>
+									<a href={`mailto:${infos.email}`} class="break-all hover:underline">{infos.email}</a>
 								</li>
 							)}
 							{infos.adresseComplete && (
