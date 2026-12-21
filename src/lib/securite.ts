@@ -15,20 +15,22 @@
 const LIMITE = 8;
 const FENETRE = 10 * 60 * 1000; // 10 minutes
 
-/** Le formulaire vient-il du site lui-même ? (en-têtes envoyés par tous les navigateurs récents) */
-export function origineAutorisee(request: Request, url: URL): boolean {
-	if (request.headers.get("sec-fetch-site") === "cross-site") return false;
+/**
+ * Le formulaire vient-il du site lui-même ?
+ *  - Sec-Fetch-Site (navigateurs récents) : seul « same-origin » est accepté ;
+ *  - l'origine de la page (en-tête Origin, ou à défaut Referer) doit être le site lui-même :
+ *    son adresse vue par le serveur, ou SITE_URL (adresse publique, derrière un reverse proxy).
+ * Refusé : aucune origine connue, ou une origine d'un autre site. On ne fait PAS confiance à
+ * X-Forwarded-Host (n'importe quel client peut l'écrire) : en production, régler SITE_URL.
+ */
+export function origineAutorisee(request: Request, url: URL, siteUrl = process.env.SITE_URL): boolean {
+	const fetchSite = request.headers.get("sec-fetch-site");
+	if (fetchSite && fetchSite !== "same-origin") return false;
 	const origine = request.headers.get("origin");
-	if (!origine || origine === "null") return true; // pas d'en-tête : outil en ligne de commande, vieux navigateur
-	let hote: string;
-	try {
-		hote = new URL(origine).host;
-	} catch {
-		return false;
-	}
-	// Derrière un reverse proxy, l'adresse vue par le site peut différer : on accepte aussi SITE_URL
-	const permis = [url.host, request.headers.get("x-forwarded-host"), hoteDe(process.env.SITE_URL)].filter(Boolean);
-	return permis.includes(hote);
+	const source = origine && origine !== "null" ? origine : request.headers.get("referer");
+	const hote = hoteDe(source ?? undefined);
+	if (!hote) return false;
+	return [url.host, hoteDe(siteUrl)].includes(hote);
 }
 
 const hoteDe = (adresse?: string) => {

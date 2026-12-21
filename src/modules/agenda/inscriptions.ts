@@ -6,6 +6,9 @@
  *  - Quand quelqu'un se désinscrit (lien dans son e-mail), la place libérée est donnée
  *    aux premiers de la liste d'attente, qui sont prévenus par e-mail.
  *  - Le slug d'une inscription est un code secret : c'est lui qui sert de lien d'annulation.
+ *  - Places : le calcul des places restantes et l'enregistrement se font sous verrou, une
+ *    inscription (ou annulation) à la fois par date (src/lib/verrou.ts) : pas de surbooking
+ *    quand plusieurs personnes s'inscrivent en même temps.
  */
 import { getCollectionSysteme, getEntreeSysteme } from "../../lib/contenus";
 import { getInfos } from "../infos/data";
@@ -13,6 +16,10 @@ import { quandTexte, type Evenement } from "./data";
 import { lien, t } from "../../lib/langue";
 import type { Occurrence } from "./recurrence";
 import { emdashServeur } from "../../lib/emdash-serveur";
+import { avecVerrou } from "../../lib/verrou";
+
+/** Une file par date d'événement : les inscriptions et annulations d'une même date passent une par une */
+const cleVerrou = (slug: string, date: string) => `inscriptions:${slug}:${date}`;
 
 export const STATUTS = { inscrit: "Inscrit", attente: "Liste d'attente", annule: "Annulé" } as const;
 /** Nombre maximum de personnes par inscription */
@@ -145,29 +152,35 @@ export async function inscrire(locals: Locals, e: Evenement, demande: Demande, o
 	if (!inscriptionsOuvertes(e)) return "ferme";
 	const o = e.prochaines.find((x) => x.cle === demande.cle);
 	if (!o) return "erreur-date";
-	const liste = await getInscriptions(e.slug);
-	const restantes = e.places === null ? Infinity : e.places - total(liste, o.cle, STATUTS.inscrit);
-	// Personne ne passe devant la liste d'attente
-	const statut = demande.personnes <= restantes && total(liste, o.cle, STATUTS.attente) === 0 ? STATUTS.inscrit : STATUTS.attente;
 	const jeton = crypto.randomUUID();
-	const res = await emdashServeur(locals).handleContentCreate("inscriptions", {
-		slug: jeton,
-		status: "published",
-		data: {
-			title: `${demande.nom} · ${e.titre} · ${o.cle.split("-").reverse().join("/")}`,
-			nom: demande.nom,
-			email: demande.email,
-			telephone: demande.telephone,
-			personnes: demande.personnes,
-			statut,
-			evenement: e.slug,
-			date_evenement: o.cle,
-		},
+	// Lecture des places et enregistrement sous verrou : la demande suivante pour cette date
+	// attend que celle-ci soit enregistrée, elle voit donc les bonnes places restantes.
+	const statut = await avecVerrou(cleVerrou(e.slug, o.cle), async () => {
+		const liste = await getInscriptions(e.slug);
+		const restantes = e.places === null ? Infinity : e.places - total(liste, o.cle, STATUTS.inscrit);
+		// Personne ne passe devant la liste d'attente
+		const statut = demande.personnes <= restantes && total(liste, o.cle, STATUTS.attente) === 0 ? STATUTS.inscrit : STATUTS.attente;
+		const res = await emdashServeur(locals).handleContentCreate("inscriptions", {
+			slug: jeton,
+			status: "published",
+			data: {
+				title: `${demande.nom} · ${e.titre} · ${o.cle.split("-").reverse().join("/")}`,
+				nom: demande.nom,
+				email: demande.email,
+				telephone: demande.telephone,
+				personnes: demande.personnes,
+				statut,
+				evenement: e.slug,
+				date_evenement: o.cle,
+			},
+		});
+		if (!res?.success) {
+			console.error("[agenda] inscription non enregistrée :", res?.error);
+			return null;
+		}
+		return statut;
 	});
-	if (!res?.success) {
-		console.error("[agenda] inscription non enregistrée :", res?.error);
-		return "erreur";
-	}
+	if (!statut) return "erreur";
 
 	const infos = await getInfos();
 	const nomSite = infos.nomCommercial || new URL(origine).host;
@@ -204,20 +217,37 @@ export async function trouverInscription(jeton: string) {
 
 /** Annule une inscription, puis donne les places libérées à la liste d'attente (dans l'ordre d'arrivée). */
 export async function annuler(locals: Locals, i: Inscription, e: Evenement | null, origine: string) {
-	if (i.statut === STATUTS.annule) return;
-	await emdashServeur(locals).handleContentUpdate("inscriptions", i.id, { data: { statut: STATUTS.annule } });
-	if (!e) return;
+	// Sous verrou (même file que les inscriptions de cette date) : deux annulations simultanées
+	// ne donnent pas deux fois la même place, et une inscription n'est annulée qu'une fois.
+	const resultat = await avecVerrou(cleVerrou(i.evenement || e?.slug || "", i.cle), async () => {
+		// État relu en base : la page a pu être ouverte avant une autre annulation
+		const actuelle = (await trouverInscription(i.jeton)) ?? i;
+		if (actuelle.statut === STATUTS.annule) return null;
+		await emdashServeur(locals).handleContentUpdate("inscriptions", actuelle.id, { data: { statut: STATUTS.annule } });
+		const promus: Inscription[] = [];
+		const o = e?.occurrences.find((x) => x.cle === actuelle.cle);
+		if (e && o && actuelle.statut === STATUTS.inscrit) {
+			const liste = (await getInscriptions(e.slug)).map((x) => (x.id === actuelle.id ? { ...x, statut: STATUTS.annule } : x));
+			let restantes = e.places === null ? Infinity : e.places - total(liste, o.cle, STATUTS.inscrit);
+			for (const attente of liste.filter((x) => x.cle === o.cle && x.statut === STATUTS.attente)) {
+				if (attente.personnes > restantes) break; // on respecte l'ordre d'arrivée
+				await emdashServeur(locals).handleContentUpdate("inscriptions", attente.id, { data: { statut: STATUTS.inscrit } });
+				restantes -= attente.personnes;
+				promus.push(attente);
+			}
+		}
+		return { actuelle, promus };
+	});
+	if (!resultat || !e) return;
+	const { promus } = resultat;
+	i = resultat.actuelle;
 	const o = e.occurrences.find((x) => x.cle === i.cle);
 	const infos = await getInfos();
 	const nomSite = infos.nomCommercial || new URL(origine).host;
 
-	if (o && i.statut === STATUTS.inscrit) {
-		const liste = (await getInscriptions(e.slug)).map((x) => (x.id === i.id ? { ...x, statut: STATUTS.annule } : x));
-		let restantes = e.places === null ? Infinity : e.places - total(liste, o.cle, STATUTS.inscrit);
-		for (const attente of liste.filter((x) => x.cle === o.cle && x.statut === STATUTS.attente)) {
-			if (attente.personnes > restantes) break; // on respecte l'ordre d'arrivée
-			await emdashServeur(locals).handleContentUpdate("inscriptions", attente.id, { data: { statut: STATUTS.inscrit } });
-			restantes -= attente.personnes;
+	// E-mails après le verrou : un envoi lent ne bloque pas les autres inscriptions
+	if (o) {
+		for (const attente of promus) {
 			await envoyer(locals, {
 				to: attente.email,
 				replyTo: infos.email || undefined,

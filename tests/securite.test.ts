@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adresseIp, celluleCsv, cheminSur, limiteAtteinte } from "../src/lib/securite";
+import { adresseIp, celluleCsv, cheminSur, limiteAtteinte, origineAutorisee } from "../src/lib/securite";
 
 describe("cheminSur : retour limité aux pages du site", () => {
 	it("garde un chemin du site avec son ancre", () => {
@@ -39,5 +39,27 @@ describe("adresseIp : adresse ajoutée par le reverse proxy", () => {
 	});
 	it("sans proxy, prend l'adresse de la connexion", () => {
 		expect(adresseIp(requete(), () => "198.51.100.2")).toBe("198.51.100.2");
+	});
+});
+
+describe("origineAutorisee : formulaire envoyé depuis le site lui-même", () => {
+	const url = new URL("http://127.0.0.1:4321/agenda/atelier/inscription");
+	const site = "https://centresocialmalpasse.fr";
+	const post = (headers: Record<string, string>) => new Request(url, { method: "POST", headers });
+	it("accepte une page du site (adresse du serveur ou SITE_URL)", () => {
+		expect(origineAutorisee(post({ origin: "http://127.0.0.1:4321", "sec-fetch-site": "same-origin" }), url, site)).toBe(true);
+		expect(origineAutorisee(post({ origin: site }), url, site)).toBe(true);
+		expect(origineAutorisee(post({ referer: `${site}/agenda/atelier` }), url, site)).toBe(true);
+	});
+	it("refuse un autre site, même avec un faux X-Forwarded-Host", () => {
+		expect(origineAutorisee(post({ origin: "https://pirate.example" }), url, site)).toBe(false);
+		expect(origineAutorisee(post({ origin: "https://pirate.example", "x-forwarded-host": "pirate.example" }), url, site)).toBe(false);
+		expect(origineAutorisee(post({ origin: site, "sec-fetch-site": "cross-site" }), url, site)).toBe(false);
+		expect(origineAutorisee(post({ origin: site, "sec-fetch-site": "same-site" }), url, site)).toBe(false);
+	});
+	it("refuse une requête sans origine connue", () => {
+		expect(origineAutorisee(post({}), url, site)).toBe(false);
+		expect(origineAutorisee(post({ origin: "null" }), url, site)).toBe(false);
+		expect(origineAutorisee(post({ origin: "pas une adresse" }), url, site)).toBe(false);
 	});
 });
