@@ -46,7 +46,7 @@ Les autres blocs du template sont gardés en commentaire en bas du fichier.
 
 **Reste à faire, d'après le cahier des charges :**
 - **Arabe** : à ajouter avec affichage de droite à gauche (`pnpm forge langue ar`, puis prévoir `dir="rtl"` dans `Layout.astro`).
-- **Réservations** : le cahier des charges demande une validation manuelle par le secrétariat (statuts en attente, validée, refusée, liste d'attente). Il demande aussi un commentaire et le consentement RGPD dans le formulaire, des activités payantes avec tarif, et le rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement : il faut l'adapter.
+- **Réservations** : le surbooking est corrigé (inscriptions sous verrou, testé avec 20 inscriptions simultanées). Le cahier des charges demande aussi une validation manuelle par le secrétariat (statuts en attente, validée, refusée, liste d'attente). Il demande aussi un commentaire et le consentement RGPD dans le formulaire, des activités payantes avec tarif, et le rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement : il faut l'adapter.
 - **Menu** : ne garder que les pages du cahier des charges. Il reste « Devis » et « Blog », qui viennent de modules ; éteindre `devis` si le module n'est pas vendu.
 - **En-tête** : le bouton du cahier des charges, « [bouton CTA / numéro de téléphone cliquable] », est à trancher. Aujourd'hui, c'est le numéro qui s'affiche.
 
@@ -339,6 +339,7 @@ Cocher **« Inscription sur le site »** et indiquer un **nombre de places par d
 
 - Formulaire sur la page de l'événement : date (pour un événement récurrent, chaque date avec ses places restantes), nom, e-mail, téléphone (facultatif), nombre de personnes. Fonctionne sans JavaScript, avec un champ piège anti-robots.
 - **Confirmée tout de suite** s'il reste de la place ; sinon **liste d'attente** (et personne ne passe devant la liste d'attente).
+- **Pas de surbooking** : pour une même date, les inscriptions et les annulations passent **une par une** (verrou, `src/lib/verrou.ts`). 20 personnes qui s'inscrivent à la même seconde sur 8 places donnent 8 inscrits et 12 en liste d'attente. Un double clic sur « Annuler » n'annule qu'une fois. **Limite** : le verrou est en mémoire, il vaut pour **un seul serveur** (Docker sur VPS). Sur Cloudflare ou avec plusieurs conteneurs, il faut un verrou partagé (voir « Déploiement Cloudflare »).
 - **E-mails** : confirmation (ou liste d'attente) à la personne, avec le lien d'annulation et l'ajout au calendrier ; « Nouvelle inscription » à l'adresse e-mail de l'entreprise (Informations de l'entreprise). Il faut un envoi d'e-mails configuré (admin › Paramètres › E-mail, ou variables `EMAIL_SMTP_*`). En local, les e-mails s'affichent dans le terminal de `pnpm dev`.
 - **Désinscription** : le lien de l'e-mail demande une confirmation, annule, puis **donne la place aux premiers de la liste d'attente** (ils reçoivent « Une place s'est libérée »), et prévient l'entreprise.
 - **La liste des inscrits** : la cliente, **connectée à l'admin**, va sur la page de l'événement : un encadré « Inscrits » (visible par elle seule) montre chaque date, les inscrits, la liste d'attente, et des liens **Télécharger (Excel)**. Toutes les fiches sont aussi dans **admin › Inscriptions** (modifier, supprimer). Si elle libère une place à la main dans l'admin, la liste d'attente n'est pas avancée automatiquement.
@@ -483,7 +484,7 @@ Conseil : créez le compte du client avec le rôle **Éditeur**, pas Administrat
 ## Sécurité, tests et vérifications
 
 **Formulaires publics** (newsletter, inscriptions aux événements, annulation, désinscription), dans `src/middleware.ts` et `src/lib/securite.ts` :
-- un formulaire envoyé depuis un autre site est refusé (en-têtes `Origin` et `Sec-Fetch-Site` ; `SITE_URL` est accepté derrière un reverse proxy) ;
+- un formulaire envoyé depuis un autre site est refusé. `Sec-Fetch-Site` doit valoir `same-origin` s'il est présent, et l'origine (`Origin`, à défaut `Referer`) doit être l'adresse du site ou **`SITE_URL`**. Une requête **sans origine est refusée**, et `X-Forwarded-Host` **n'est pas pris en compte**, puisque n'importe qui peut l'écrire. **En production, `SITE_URL` doit donc être réglé**, sinon les formulaires derrière le reverse proxy sont refusés ;
 - au plus **8 envois en 10 minutes par adresse IP et par formulaire** (au-delà : page « Trop de demandes », code 429). L'adresse IP est la **dernière** de `X-Forwarded-For`, celle ajoutée par le reverse proxy (les précédentes peuvent être inventées par le visiteur). Le site ne doit donc être joignable que par le reverse proxy : `docker-compose.yml` lie le port à `127.0.0.1` ;
 - les chemins de retour (`retour`) sont limités aux pages du site ;
 - les exports Excel (`inscrits.csv`, `abonnes.csv`) désactivent les formules (`=`, `+`, `-`, `@`), sauf les numéros de téléphone.
@@ -656,7 +657,9 @@ docker compose up --build
 
 ## Déploiement Cloudflare (alternative)
 
-Le même code peut aussi tourner sur Cloudflare (Workers + D1 + R2) :
+Le même code peut aussi tourner sur Cloudflare (Workers + D1 + R2).
+
+⚠️ Les **inscriptions aux événements avec places limitées** ne sont pas protégées contre le surbooking sur Cloudflare : le verrou de `src/lib/verrou.ts` ne vit que dans une instance, et Cloudflare en lance plusieurs. Avant d'y ouvrir des inscriptions, prévoir un verrou partagé (Durable Object, ou transaction D1).
 
 ```bash
 npx wrangler login
