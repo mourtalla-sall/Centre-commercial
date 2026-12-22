@@ -1,20 +1,33 @@
 ---
+/**
+ * Bouton-lien.
+ *   <Button href="/contact" label="Nous rencontrer" />                 ← terracotta (bouton principal des maquettes)
+ *   <Button href="/services" label="Voir nos secteurs" variante="clair" />  ← blanc bordé
+ *   <Button … variante="marine" />                                       ← bleu marine (ex. itinéraire)
+ *   <Button … icone="arrow-right" />                                    ← icône Phosphor après le texte (flèche par défaut)
+ *   <Button … icone={false} />                                          ← sans icône
+ */
 import { lien } from "../../lib/langue";
 import { sanitizeHref } from "emdash";
 import { cheminActif } from "../../lib/modules";
+import Icon from "./Icon.astro";
 interface Props {
 	href?: string | null;
 	label?: string | null;
-	variante?: "primaire" | "secondaire" | "clair";
+	variante?: "primaire" | "secondaire" | "clair" | "marine";
+	icone?: string | false;
 	class?: string;
 }
-const { href, label, variante = "primaire", class: className } = Astro.props;
+const { href, label, variante = "primaire", icone, class: className } = Astro.props;
 const styles = {
-	primaire: "bg-primaire text-primaire-texte hover:bg-primaire-fonce",
+	primaire: "bg-cta text-cta-texte hover:bg-cta-fonce shadow-[0_6px_16px_-6px_rgb(191_82_57/0.55)]",
 	secondaire: "border border-current hover:bg-texte/5",
 	// Couleurs fixes : reste lisible même posé sur un fond foncé (où --color-texte devient clair)
-		clair: "bg-white text-primaire hover:bg-surface",
+	clair: "bg-white text-primaire border border-bordure hover:bg-surface shadow-sm",
+	marine: "bg-primaire text-primaire-texte hover:bg-primaire-fonce",
 }[variante];
+// Flèche par défaut sur le bouton principal, comme sur les maquettes
+const nomIcone = icone === false ? null : (icone ?? (variante === "primaire" ? "arrow-right" : null));
 const external = href ? /^https?:\/\//.test(href) : false;
 // Liens internes : dans la langue de la page (« /contact » → « /en/contact »)
 const cible = href && !external ? lien(href) : href;
@@ -26,10 +39,11 @@ const visible = external || cheminActif(href);
 	href && label && visible && (
 		<a
 			href={sanitizeHref(cible!)}
-			class:list={["inline-flex items-center justify-center gap-2 rounded-bouton px-6 py-3 font-semibold transition-colors", styles, className]}
+			class:list={["inline-flex items-center justify-center gap-2.5 rounded-bouton px-6 py-3 font-medium transition-colors", styles, className]}
 			{...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
 		>
 			{label}
+			{nomIcone && <Icon name={nomIcone} class="fleche size-4" />}
 		</a>
 	)
 }

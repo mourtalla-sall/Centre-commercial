@@ -1,0 +1,21 @@
+---
+/**
+ * Page « Espace partenaires » — maquette « Espace partenaires » : en-tête avec photo,
+ * « Nos partenaires engagés », « Prochains événements co-organisés », encart « Vous représentez une association ? ».
+ * Contenu : admin › En-têtes de page (partenaires), Partenaires, Agenda (« Co-organisé avec »), Textes de page (partenaires-appel).
+ */
+import { descriptionHero } from "../lib/seo";
+import { t } from "../lib/langue";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Partenaires from "../components/Partenaires.astro";
+import EvenementsPartenaires from "../components/EvenementsPartenaires.astro";
+import AppelAction from "../components/AppelAction.astro";
+---
+
+<Layout title={t("Espace partenaires")} description={await descriptionHero("partenaires")}>
+	<Hero page="partenaires" etincelle={false} />
+	<Partenaires section="partenaires-liste" titre={t("Nos partenaires engagés")} cartes />
+	<EvenementsPartenaires section="partenaires-evenements" titre={t("Prochains événements co-organisés")} />
+	<AppelAction texte="partenaires-appel" section="partenaires-appel" encart />
+</Layout>

@@ -22,6 +22,102 @@
 					"translatable": false
 				},
 				{
+					"slug": "type",
+					"label": "Type de partenaire (ex. Partenaire institutionnel, Collectivité, Association solidaire)",
+					"type": "string"
+				},
+				{
+					"slug": "icone",
+					"label": "Icône affichée s'il n'y a pas de logo (voir la page /icones)",
+					"type": "select",
+					"translatable": false,
+					"validation": {
+						"options": [
+							"Aucune",
+							"Main (massage, soin)",
+							"Main et cœur",
+							"Cœur",
+							"Étincelles",
+							"Fleur",
+							"Feuille",
+							"Pousse",
+							"Goutte",
+							"Flamme",
+							"Soleil",
+							"Lune",
+							"Sourire",
+							"Bain",
+							"Lit",
+							"Ciseaux",
+							"Pinceau",
+							"Palette",
+							"Diamant",
+							"Couronne",
+							"Marteau",
+							"Clé à molette",
+							"Règle",
+							"Maison",
+							"Canapé",
+							"Porte",
+							"Clé",
+							"Éclair (électricité)",
+							"Arbres",
+							"Camion",
+							"Colis",
+							"Couverts",
+							"Toque",
+							"Café",
+							"Verre de vin",
+							"Gâteau",
+							"Cadeau",
+							"Boutique",
+							"Sac",
+							"Vêtement",
+							"Voiture",
+							"Vélo",
+							"Haltère",
+							"Personne",
+							"Groupe",
+							"Poignée de main",
+							"Bébé",
+							"Patte (animaux)",
+							"Stéthoscope",
+							"Bouclier (sécurité)",
+							"Diplôme",
+							"Livre",
+							"Livre ouvert (lecture)",
+							"Ampoule (idée)",
+							"Ordinateur",
+							"Graphique",
+							"Mallette",
+							"Appareil photo",
+							"Musique",
+							"Calendrier",
+							"Horloge",
+							"Téléphone",
+							"Message",
+							"Globe",
+							"Lieu",
+							"Proximité (repère)",
+							"Coche",
+							"Récompense",
+							"Étoile",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
+						]
+					},
+					"defaultValue": "Aucune"
+				},
+				{
 					"slug": "description",
 					"label": "Présentation",
 					"type": "text"
@@ -47,75 +143,81 @@
 	"content": {
 		"partenaires": [
 			{
-				"id": "partenaire-1",
-				"slug": "partenaire-1",
+				"id": "partenaire-caf",
+				"slug": "partenaire-caf",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 1",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-1.png",
-							"alt": "Logo partenaire 1",
-							"filename": "partenaire-1.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "CAF des Bouches-du-Rhône",
+					"type": "Partenaire institutionnel",
+					"icone": "Institution",
+					"description": "Soutien au projet social, accompagnement des familles et financement des accueils de loisirs.",
+					"url": "",
 					"ordre": 1
 				}
 			},
 			{
-				"id": "partenaire-2",
-				"slug": "partenaire-2",
+				"id": "partenaire-ville",
+				"slug": "partenaire-ville",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 2",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-2.png",
-							"alt": "Logo partenaire 2",
-							"filename": "partenaire-2.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "Ville de Marseille (13e/14e)",
+					"type": "Collectivité",
+					"icone": "Mairie, collectivité",
+					"description": "Mise à disposition d'équipements sportifs et soutien aux événements de proximité.",
+					"url": "",
 					"ordre": 2
 				}
 			},
 			{
-				"id": "partenaire-3",
-				"slug": "partenaire-3",
+				"id": "partenaire-secours-populaire",
+				"slug": "partenaire-secours-populaire",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 3",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-3.png",
-							"alt": "Logo partenaire 3",
-							"filename": "partenaire-3.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "Secours Populaire Malpassé",
+					"type": "Association solidaire",
+					"icone": "Cœur",
+					"description": "Co-organisation de bourses aux vêtements, collectes solidaires et distributions alimentaires.",
+					"url": "",
 					"ordre": 3
 				}
 			},
 			{
-				"id": "partenaire-4",
-				"slug": "partenaire-4",
+				"id": "partenaire-bibliotheque",
+				"slug": "partenaire-bibliotheque",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 4",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-4.png",
-							"alt": "Logo partenaire 4",
-							"filename": "partenaire-4.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "Bibliothèque de Malpassé",
+					"type": "Culture & lecture",
+					"icone": "Livre ouvert (lecture)",
+					"description": "Heures du conte hebdomadaires, prêt de livres et ateliers d'écriture pour les enfants.",
+					"url": "",
 					"ordre": 4
+				}
+			},
+			{
+				"id": "partenaire-sport",
+				"slug": "partenaire-sport",
+				"status": "published",
+				"data": {
+					"title": "Association Sportive 13",
+					"type": "Sport & jeunesse",
+					"icone": "Ballon (sport)",
+					"description": "Encadrement des tournois de quartier et séances sportives pour les 12-17 ans.",
+					"url": "",
+					"ordre": 5
+				}
+			},
+			{
+				"id": "partenaire-parentalite",
+				"slug": "partenaire-parentalite",
+				"status": "published",
+				"data": {
+					"title": "Réseau Parentalité 13",
+					"type": "Accompagnement",
+					"icone": "Main et cœur",
+					"description": "Interventions de psychologues et médiateurs familiaux lors des cafés des parents.",
+					"url": "",
+					"ordre": 6
 				}
 			}
 		]

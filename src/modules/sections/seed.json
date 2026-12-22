@@ -94,7 +94,13 @@
 				},
 				{
 					"slug": "categorie",
-					"label": "Catégorie (facultatif — ex. « Pour elle », « Pour lui » : crée des onglets ; écrire exactement le même nom pour les services d'une même catégorie)",
+					"label": "Secteur / catégorie (même mot que la « Catégorie » d'un secteur, ex. Enfants)",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "horaire",
+					"label": "Jours et horaires (ex. Lundi & Jeudi • 16h30 - 18h00)",
 					"type": "string"
 				},
 				{
@@ -218,7 +224,20 @@
 							"Lieu",
 							"Coche",
 							"Récompense",
-							"Étoile"
+							"Étoile",
+							"Livre ouvert (lecture)",
+							"Proximité (repère)",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
 						]
 					},
 					"defaultValue": "Aucune",
@@ -423,6 +442,11 @@
 					"type": "text"
 				},
 				{
+					"slug": "disponibilite",
+					"label": "Disponibilité (ex. Sur rendez-vous • Lun - Ven)",
+					"type": "string"
+				},
+				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
 					"type": "integer",
@@ -442,20 +466,20 @@
 				"status": "published",
 				"data": {
 					"title": "Accueil",
-					"surtitre": "Centre social · Malpassé, Marseille 13e",
-					"titre": "Un lieu de vie et d'entraide au cœur de Malpassé",
-					"sous_titre": "Activités pour les enfants, les jeunes, les familles et les seniors, aide aux démarches, sorties : le centre social accueille tous les habitants du quartier.",
+					"surtitre": "",
+					"titre": "Bienvenue au Centre Social de Malpassé",
+					"sous_titre": "Un lieu de rencontre, d'entraide et de partage au cœur du quartier.",
 					"image": {
 						"$media": {
-							"file": "media/sections/hero-centre.jpg",
-							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
-							"filename": "hero-centre.jpg"
+							"file": "media/sections/hero-accueil.jpg",
+							"alt": "Un groupe de jeunes assis face à la mer, bras dessus bras dessous",
+							"filename": "hero-accueil.jpg"
 						}
 					},
-					"bouton_label": "Se pré-inscrire à une activité",
-					"bouton_url": "/agenda",
-					"bouton2_label": "Nous contacter",
-					"bouton2_url": "/contact"
+					"bouton_label": "Découvrir le centre",
+					"bouton_url": "/a-propos",
+					"bouton2_label": "",
+					"bouton2_url": ""
 				}
 			},
 			{
@@ -464,16 +488,20 @@
 				"status": "published",
 				"data": {
 					"title": "Le centre",
-					"surtitre": "Le centre",
+					"surtitre": "",
 					"titre": "Un lieu de vie au cœur de Malpassé",
-					"sous_titre": "Le Centre Social Malpassé accueille, écoute et accompagne les habitants de tous âges du quartier, à Marseille 13e, autour de projets solidaires et éducatifs.",
+					"sous_titre": "Depuis plus de 30 ans, le Centre Social de Malpassé accueille, écoute et accompagne les habitants du 13e arrondissement de Marseille autour de projets solidaires, éducatifs et conviviaux.",
 					"image": {
 						"$media": {
-							"file": "media/core/presentation-centre.jpg",
-							"alt": "Habitants et partenaires réunis autour d'une table dans le quartier",
-							"filename": "presentation-centre.jpg"
+							"file": "media/sections/hero-centre.jpg",
+							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
+							"filename": "hero-centre.jpg"
 						}
-					}
+					},
+					"bouton_label": "Rencontrer l'équipe",
+					"bouton_url": "/a-propos#equipe",
+					"bouton2_label": "Voir nos secteurs",
+					"bouton2_url": "/services"
 				}
 			},
 			{
@@ -481,10 +509,36 @@
 				"slug": "services",
 				"status": "published",
 				"data": {
-					"title": "Nos secteurs",
-					"surtitre": "Nos secteurs",
-					"titre": "Des activités pour tous les âges",
-					"sous_titre": "Enfance, jeunesse, famille, services et vie de quartier : découvrez les activités du Centre Social Malpassé à Marseille 13e."
+					"title": "Activités",
+					"surtitre": "",
+					"titre": "Nos secteurs d'activité",
+					"sous_titre": "Découvrez nos secteurs : enfance, jeunesse, famille, services et vie de quartier. Activités régulières, responsables dédiés et prochains événements du centre.",
+					"bouton_label": "",
+					"bouton_url": "",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				}
+			},
+			{
+				"id": "partenaires",
+				"slug": "partenaires",
+				"status": "published",
+				"data": {
+					"title": "Partenaires",
+					"surtitre": "",
+					"titre": "Espace partenaires & réseau associatif",
+					"sous_titre": "Le Centre Social de Malpassé agit main dans la main avec les associations de quartier, les établissements scolaires et les institutions publiques pour renforcer les solidarités locales.",
+					"image": {
+						"$media": {
+							"file": "media/partenaires/partenaires-reseau.jpg",
+							"alt": "Habitants et associations réunis autour d'une table lors d'une rencontre citoyenne",
+							"filename": "partenaires-reseau.jpg"
+						}
+					},
+					"bouton_label": "Proposer un partenariat",
+					"bouton_url": "/contact",
+					"bouton2_label": "",
+					"bouton2_url": ""
 				}
 			}
 		],
@@ -495,8 +549,9 @@
 				"status": "published",
 				"data": {
 					"title": "Accompagnement à la scolarité",
-					"description": "Aide aux devoirs en petits groupes, jeux éducatifs et lecture, après l'école.",
-					"categorie": "L'enfance",
+					"description": "Aide aux devoirs en petits groupes, jeux éducatifs et lecture accompagnée par nos animateurs et bénévoles.",
+					"categorie": "Enfants",
+					"horaire": "Lundi & Jeudi • 16h30 - 18h00",
 					"accueil": true,
 					"ordre": 1,
 					"icone": "Livre",
@@ -508,12 +563,13 @@
 				"slug": "service-2",
 				"status": "published",
 				"data": {
-					"title": "Centre aéré et sorties",
-					"description": "Accueil de loisirs le mercredi et pendant les vacances : grands jeux, ateliers et sorties.",
-					"categorie": "L'enfance",
+					"title": "Atelier arts plastiques & poterie",
+					"description": "Expression créative, peinture, modelage et fabrication d'objets pour développer l'imagination.",
+					"categorie": "Enfants",
+					"horaire": "Mercredi • 14h00 - 16h30",
 					"accueil": true,
 					"ordre": 2,
-					"icone": "Soleil",
+					"icone": "Palette",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -522,12 +578,13 @@
 				"slug": "service-3",
 				"status": "published",
 				"data": {
-					"title": "Espace jeunes (12–17 ans)",
-					"description": "Un lieu à eux : projets, débats, sorties et accompagnement des idées des jeunes.",
-					"categorie": "La jeunesse",
+					"title": "Accueil de loisirs & sorties",
+					"description": "Grands jeux collectifs, découvertes culturelles à Marseille et sorties aux calanques ou au parc.",
+					"categorie": "Enfants",
+					"horaire": "Vacances • 09h00 - 17h00",
 					"accueil": true,
 					"ordre": 3,
-					"icone": "Groupe",
+					"icone": "Soleil",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -536,12 +593,13 @@
 				"slug": "service-4",
 				"status": "published",
 				"data": {
-					"title": "Sport et culture",
-					"description": "Tournois de quartier, ateliers artistiques et découvertes culturelles à Marseille.",
-					"categorie": "La jeunesse",
+					"title": "Espace jeunes",
+					"description": "Accueil libre, jeux, projets collectifs et écoute pour les 12-17 ans.",
+					"categorie": "Jeunesse",
+					"horaire": "Mardi au vendredi • 16h00 - 19h00",
 					"accueil": true,
 					"ordre": 4,
-					"icone": "Musique",
+					"icone": "Groupe",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -550,12 +608,13 @@
 				"slug": "service-5",
 				"status": "published",
 				"data": {
-					"title": "Café des parents",
-					"description": "Un temps d'échange entre parents, avec des professionnels de la parentalité.",
-					"categorie": "La famille",
+					"title": "Sport et culture",
+					"description": "Tournois de quartier, ateliers vidéo, sorties culturelles et séjours.",
+					"categorie": "Jeunesse",
+					"horaire": "Mercredi • 14h00 - 17h00",
 					"accueil": true,
 					"ordre": 5,
-					"icone": "Café",
+					"icone": "Ballon (sport)",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -564,12 +623,13 @@
 				"slug": "service-6",
 				"status": "published",
 				"data": {
-					"title": "Accompagnement des familles",
-					"description": "Un suivi dans la durée, sur plusieurs années, pour soutenir chaque famille dans ses projets.",
-					"categorie": "La famille",
+					"title": "Orientation & projets",
+					"description": "Aide à l'orientation, stages, CV et projets de jeunes accompagnés par l'équipe.",
+					"categorie": "Jeunesse",
+					"horaire": "Sur rendez-vous",
 					"accueil": true,
 					"ordre": 6,
-					"icone": "Main et cœur",
+					"icone": "Diplôme",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -578,12 +638,13 @@
 				"slug": "service-7",
 				"status": "published",
 				"data": {
-					"title": "Aide administrative",
-					"description": "Aide aux démarches en ligne (CAF, santé, impôts…) et accompagnement pour vos dossiers.",
-					"categorie": "Les services",
+					"title": "Café des parents",
+					"description": "Un moment convivial pour échanger entre parents autour d'un café.",
+					"categorie": "Famille",
+					"horaire": "Mardi • 09h00 - 11h00",
 					"accueil": true,
 					"ordre": 7,
-					"icone": "Ordinateur",
+					"icone": "Café",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -592,12 +653,13 @@
 				"slug": "service-8",
 				"status": "published",
 				"data": {
-					"title": "Cours de français",
-					"description": "Alphabétisation et français pour adultes, à l'oral comme à l'écrit, à votre rythme.",
-					"categorie": "Les services",
+					"title": "Sorties familiales",
+					"description": "Sorties à la mer, au musée ou à la montagne, à petit prix, pour toute la famille.",
+					"categorie": "Famille",
+					"horaire": "Samedi • selon le programme",
 					"accueil": true,
 					"ordre": 8,
-					"icone": "Diplôme",
+					"icone": "Soleil",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -606,9 +668,10 @@
 				"slug": "service-9",
 				"status": "published",
 				"data": {
-					"title": "Accompagnement psychologique",
-					"description": "Écoute et soutien, en toute confidentialité.",
-					"categorie": "Les services",
+					"title": "Ateliers parents-enfants",
+					"description": "Jeux, cuisine et activités créatives à partager avec son enfant.",
+					"categorie": "Famille",
+					"horaire": "Mercredi • 10h00 - 11h30",
 					"accueil": true,
 					"ordre": 9,
 					"icone": "Cœur",
@@ -620,12 +683,13 @@
 				"slug": "service-10",
 				"status": "published",
 				"data": {
-					"title": "Fêtes et temps forts",
-					"description": "Fête du centre, repas partagés et événements ouverts à tout le quartier.",
-					"categorie": "La vie de quartier",
+					"title": "Aide aux démarches",
+					"description": "Accompagnement pour vos papiers : CAF, santé, logement, emploi.",
+					"categorie": "Services",
+					"horaire": "Lundi au vendredi • 09h00 - 12h00",
 					"accueil": true,
 					"ordre": 10,
-					"icone": "Étincelles",
+					"icone": "Documents (démarches)",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -634,12 +698,73 @@
 				"slug": "service-11",
 				"status": "published",
 				"data": {
-					"title": "Ateliers et sorties seniors",
-					"description": "Ateliers conviviaux et sorties adaptées pour les seniors du quartier.",
-					"categorie": "La vie de quartier",
+					"title": "Cours de français",
+					"description": "Ateliers de français pour adultes, tous niveaux.",
+					"categorie": "Services",
+					"horaire": "Lundi & Jeudi • 14h00 - 16h00",
 					"accueil": true,
 					"ordre": 11,
-					"icone": "Sourire",
+					"icone": "Livre ouvert (lecture)",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-12",
+				"slug": "service-12",
+				"status": "published",
+				"data": {
+					"title": "Médiation numérique",
+					"description": "Aide pour utiliser un ordinateur, un smartphone et les sites administratifs.",
+					"categorie": "Services",
+					"horaire": "Mercredi • 14h00 - 17h00",
+					"accueil": true,
+					"ordre": 12,
+					"icone": "Ordinateur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-13",
+				"slug": "service-13",
+				"status": "published",
+				"data": {
+					"title": "Fêtes et temps forts",
+					"description": "Fête du centre, repas partagés, carnaval : des moments pour se retrouver.",
+					"categorie": "Vie de quartier",
+					"horaire": "Toute l'année",
+					"accueil": true,
+					"ordre": 13,
+					"icone": "Étincelles",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-14",
+				"slug": "service-14",
+				"status": "published",
+				"data": {
+					"title": "Ateliers et sorties seniors",
+					"description": "Jeux, ateliers mémoire, sorties et repas pour rompre l'isolement.",
+					"categorie": "Vie de quartier",
+					"horaire": "Jeudi • 14h00 - 17h00",
+					"accueil": true,
+					"ordre": 14,
+					"icone": "Groupe",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-15",
+				"slug": "service-15",
+				"status": "published",
+				"data": {
+					"title": "Projets d'habitants",
+					"description": "Vous avez une idée pour le quartier ? Nous vous aidons à la monter.",
+					"categorie": "Vie de quartier",
+					"horaire": "Sur rendez-vous",
+					"accueil": true,
+					"ordre": 15,
+					"icone": "Ampoule (idée)",
 					"prix_type": "Pas de prix affiché"
 				}
 			}
@@ -650,9 +775,9 @@
 				"slug": "chiffre-1",
 				"status": "published",
 				"data": {
-					"title": "d'expérience",
-					"valeur": "15",
-					"suffixe": " ans",
+					"title": "Habitants accueillis chaque année",
+					"valeur": "1 200",
+					"suffixe": "+",
 					"ordre": 1
 				}
 			},
@@ -661,9 +786,9 @@
 				"slug": "chiffre-2",
 				"status": "published",
 				"data": {
-					"title": "projets réalisés",
-					"valeur": "400",
-					"suffixe": "+",
+					"title": "Ateliers & activités hebdomadaires",
+					"valeur": "28",
+					"suffixe": "",
 					"ordre": 2
 				}
 			},
@@ -672,9 +797,9 @@
 				"slug": "chiffre-3",
 				"status": "published",
 				"data": {
-					"title": "note moyenne Google",
-					"valeur": "4,9",
-					"suffixe": "/5",
+					"title": "Professionnels à votre écoute",
+					"valeur": "14",
+					"suffixe": "",
 					"ordre": 3
 				}
 			},
@@ -683,9 +808,9 @@
 				"slug": "chiffre-4",
 				"status": "published",
 				"data": {
-					"title": "fabriqué en atelier",
-					"valeur": "100",
-					"suffixe": " %",
+					"title": "Bénévoles actifs du quartier",
+					"valeur": "45",
+					"suffixe": "",
 					"ordre": 4
 				}
 			}
@@ -780,15 +905,10 @@
 				"slug": "membre-1",
 				"status": "published",
 				"data": {
-					"title": "Paul Martin",
-					"role": "Fondateur, menuisier",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-1.jpg",
-							"alt": "Paul Martin",
-							"filename": "equipe-1.jpg"
-						}
-					},
+					"title": "Nadia Benali",
+					"role": "Directrice du centre",
+					"bio": "Pilotage du projet social, relations avec les institutions et coordination générale.",
+					"disponibilite": "Sur rendez-vous • Lun - Ven",
 					"ordre": 1
 				}
 			},
@@ -797,15 +917,10 @@
 				"slug": "membre-2",
 				"status": "published",
 				"data": {
-					"title": "Sophie Bernard",
-					"role": "Conception et devis",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-2.jpg",
-							"alt": "Sophie Bernard",
-							"filename": "equipe-2.jpg"
-						}
-					},
+					"title": "Samira Khelifi",
+					"role": "Référente Familles",
+					"bio": "Cafés des parents, sorties familiales et accompagnement à la parentalité.",
+					"disponibilite": "Permanences Mar & Jeu matin",
 					"ordre": 2
 				}
 			},
@@ -814,16 +929,23 @@
 				"slug": "membre-3",
 				"status": "published",
 				"data": {
-					"title": "Lucas Petit",
-					"role": "Menuisier poseur",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-3.jpg",
-							"alt": "Lucas Petit",
-							"filename": "equipe-3.jpg"
-						}
-					},
+					"title": "Julien Morel",
+					"role": "Responsable Enfance & Jeunesse",
+					"bio": "Animation des accueils de loisirs, accompagnement scolaire et projets jeunes.",
+					"disponibilite": "Mercredi & vacances scolaires",
 					"ordre": 3
+				}
+			},
+			{
+				"id": "membre-4",
+				"slug": "membre-4",
+				"status": "published",
+				"data": {
+					"title": "Thomas Girard",
+					"role": "Accueil & Médiation numérique",
+					"bio": "Inscriptions aux activités, orientation et aide aux démarches administratives en ligne.",
+					"disponibilite": "Accueil continu Lun - Ven",
+					"ordre": 4
 				}
 			}
 		]

@@ -1,0 +1,39 @@
+---
+/**
+ * « Nos valeurs fondatrices » (maquette « Le centre ») : cartes pastel avec icône, titre et texte.
+ * Contenu : admin › Étapes, fiches dont le « parcours » est `valeurs` (titre, description, icône, ordre).
+ *   <Valeurs section="centre-valeurs" titre="Nos valeurs fondatrices" />
+ */
+import { getSection } from "../lib/sections";
+import { toParagraphs } from "../lib/text";
+import { getEtapes } from "../modules/etapes/data";
+import { COULEURS } from "../modules/secteurs/data";
+import Section from "./ui/Section.astro";
+import SectionHeader from "./ui/SectionHeader.astro";
+import IconeChoisie from "./ui/IconeChoisie.astro";
+import { moduleActif } from "../lib/modules";
+
+if (!moduleActif("etapes")) return;
+
+interface Props { titre?: string; intro?: string; parcours?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, parcours = "valeurs", fond, id, section } = Astro.props;
+const [valeurs, r] = await Promise.all([getEtapes(parcours), getSection(section)]);
+const couleurs = ["vert", "rose", "bleu", "jaune", "violet"] as const;
+---
+
+{
+	valeurs.length > 0 && (
+		<Section fond={fond} anchor={id} reglage={r}>
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
+			<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+				{valeurs.map((v, i) => (
+					<li class:list={["flex flex-col items-center rounded-carte px-6 py-8 text-center text-primaire", COULEURS[couleurs[i % couleurs.length]].fond]}>
+						<IconeChoisie nom={v.icone} image={v.icone_image} poids="duotone" class="size-16 md:size-20" />
+						<h3 class="mt-5 text-[1.25rem]">{v.title}</h3>
+						{toParagraphs(v.description).map((p) => <p class="mt-3 text-texte">{p}</p>)}
+					</li>
+				))}
+			</ul>
+		</Section>
+	)
+}

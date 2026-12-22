@@ -1,24 +1,40 @@
 {
 	"content": {
 		"partenaires": {
-			"partenaire-1": {
+			"partenaire-caf": {
 				"data": {
-					"description": "Short presentation of the partner."
+					"type": "Institutional partner",
+					"description": "Support for the social project, family support and funding for holiday clubs."
 				}
 			},
-			"partenaire-2": {
+			"partenaire-ville": {
 				"data": {
-					"description": "Short presentation of the partner."
+					"type": "Local authority",
+					"description": "Provides sports facilities and supports local events."
 				}
 			},
-			"partenaire-3": {
+			"partenaire-secours-populaire": {
 				"data": {
-					"description": "Short presentation of the partner."
+					"type": "Solidarity association",
+					"description": "Co-organises clothes swaps, collections and food distributions."
 				}
 			},
-			"partenaire-4": {
+			"partenaire-bibliotheque": {
 				"data": {
-					"description": "Short presentation of the partner."
+					"type": "Culture & reading",
+					"description": "Weekly story times, book lending and writing workshops for children."
+				}
+			},
+			"partenaire-sport": {
+				"data": {
+					"type": "Sport & youth",
+					"description": "Runs neighbourhood tournaments and sports sessions for 12 to 17 year-olds."
+				}
+			},
+			"partenaire-parentalite": {
+				"data": {
+					"type": "Support",
+					"description": "Psychologists and family mediators take part in the parents' cafés."
 				}
 			}
 		}

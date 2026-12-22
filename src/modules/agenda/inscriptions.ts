@@ -85,6 +85,7 @@ export const inscriptionsOuvertes = (e: Evenement) => e.inscriptionSite && !e.an
 
 // ── E-mails ──────────────────────────────────────────────────────────────────
 async function envoyer(locals: Locals, message: { to: string; subject: string; text: string; replyTo?: string }) {
+	if (!message.to) return false; // inscription par téléphone : pas d'e-mail
 	const email = emdashServeur(locals).email;
 	if (!email || (typeof email.isAvailable === "function" && !email.isAvailable())) return false;
 	try {
@@ -194,11 +195,11 @@ export async function inscrire(locals: Locals, e: Evenement, demande: Demande, o
 	if (infos.email) {
 		await envoyer(locals, {
 			to: infos.email,
-			replyTo: demande.email,
+			replyTo: demande.email || undefined,
 			subject: `${statut === STATUTS.inscrit ? "Nouvelle inscription" : "Nouvelle personne en liste d'attente"} : ${e.titre}`,
 			text: [
 				`${demande.nom} (${demande.personnes} pers.) — ${statut}`,
-				`${demande.email}${demande.telephone ? ` · ${demande.telephone}` : ""}`,
+				[demande.email, demande.telephone].filter(Boolean).join(" · "),
 				"",
 				`${e.titre} — ${dateTexte(e, o)}`,
 				`Liste des inscrits : ${liens.page} (connectée à l'admin)`,

@@ -6,6 +6,7 @@
  *   infos.telephone, infos.telHref, infos.adresseComplete, infos.itineraireUrl, infos.reseaux…
  */
 import { getEntreeTraduite } from "../../lib/contenus";
+import { mediaUrl } from "../../lib/media";
 
 export type Reseau = "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google";
 
@@ -83,6 +84,12 @@ export async function getInfos() {
 		permanencesNote: str(d.permanences_note),
 		/** Message « fermé exceptionnellement » : vide = centre ouvert normalement */
 		fermetureExceptionnelle: str(d.fermeture_exceptionnelle),
+		/** Libellé de la petite carte (« Quartier Malpassé - 13013 ») */
+		quartier: str(d.quartier),
+		/** Accès en transports (« Métro Malpassé (Ligne 1) • Bus 37, 38 ») */
+		acces: str(d.acces),
+		/** Programme des activités à télécharger (PDF), bouton du pied de page ; null = bouton masqué */
+		programmeUrl: mediaUrl(d.programme ?? null),
 		reseaux: (Array.isArray(d.reseaux) ? d.reseaux : [])
 			.filter((r: Raw) => r?.url)
 			.map((r: Raw) => ({ reseau: r.reseau as Reseau, url: r.url as string, label: RESEAUX_LABELS[r.reseau as Reseau] ?? r.reseau })),

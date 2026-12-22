@@ -69,6 +69,18 @@
 					"translatable": false
 				},
 				{
+					"slug": "secteur",
+					"label": "Secteur (même mot que la « Catégorie » d'un secteur, ex. Enfants) : pastille et filtres de l'agenda",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "partenaire",
+					"label": "Co-organisé avec (ex. Secours Populaire Malpassé) : affiché sur la page Partenaires",
+					"type": "string",
+					"translatable": false
+				},
+				{
 					"slug": "resume",
 					"label": "Résumé (1 à 2 phrases, affiché dans la liste et sur Google)",
 					"type": "text",
@@ -189,7 +201,7 @@
 					"slug": "email",
 					"label": "E-mail",
 					"type": "string",
-					"required": true
+					"required": false
 				},
 				{
 					"slug": "telephone",
@@ -233,76 +245,28 @@
 			"group": "Agenda"
 		}
 	],
-	"menus": [
-		{
-			"name": "primary",
-			"label": "Navigation principale",
-			"items": [
-				{
-					"type": "custom",
-					"label": "Agenda",
-					"url": "/agenda"
-				}
-			]
-		}
-	],
+	"menus": [],
 	"content": {
 		"evenements": [
-			{
-				"id": "portes-ouvertes",
-				"slug": "portes-ouvertes",
-				"status": "published",
-				"data": {
-					"title": "[Fête de quartier du printemps]",
-					"debut": "2027-03-13T09:00:00.000Z",
-					"fin": "2027-03-14T17:00:00.000Z",
-					"journee": false,
-					"resume": "[Exemple : musique, jeux pour les enfants et repas partagé dans la cour du centre.]",
-					"image": {
-						"$media": {
-							"file": "media/agenda/evenement-quartier.jpg",
-							"alt": "L'équipe du centre social dans le quartier",
-							"filename": "evenement-quartier.jpg"
-						}
-					},
-					"lieu": "",
-					"adresse": "",
-					"en_ligne": false,
-					"lien_inscription": "",
-					"complet": false,
-					"annule": false,
-					"description": [
-						{
-							"_type": "block",
-							"_key": "k0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "s0",
-									"text": "[Description complète : programme, horaires, public concerné, ce qu'il faut apporter…]",
-									"marks": []
-								}
-							]
-						}
-					],
-					"recurrence": "Non",
-					"inscription_site": false,
-					"dates_exclues": "",
-					"prix_type": "Gratuit"
-				}
-			},
 			{
 				"id": "atelier-initiation",
 				"slug": "atelier-initiation",
 				"status": "published",
 				"data": {
-					"title": "[Atelier créatif parents-enfants]",
-					"debut": "2027-01-09T13:00:00.000Z",
-					"fin": "2027-01-09T16:00:00.000Z",
 					"journee": false,
-					"resume": "[Exemple d'atelier qui revient tous les mois, avec pré-inscription sur le site et 8 places par date.]",
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Atelier créatif intergénérationnel",
+					"secteur": "Enfants",
+					"debut": "2027-01-13T13:30:00.000Z",
+					"fin": "2027-01-13T16:00:00.000Z",
+					"resume": "Création artistique et initiation numérique entre petits et grands dans une ambiance conviviale.",
 					"image": {
 						"$media": {
 							"file": "media/agenda/evenement-enfants.jpg",
@@ -310,12 +274,10 @@
 							"filename": "evenement-enfants.jpg"
 						}
 					},
-					"lieu": "[Salle polyvalente du centre]",
-					"adresse": "[Adresse du lieu]",
-					"en_ligne": false,
-					"lien_inscription": "",
-					"complet": false,
-					"annule": false,
+					"lieu": "Salle polyvalente",
+					"places": 8,
+					"recurrence_fin": "2027-12-31T12:00:00.000Z",
+					"dates_exclues": "",
 					"description": [
 						{
 							"_type": "block",
@@ -326,18 +288,244 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description complète de l'atelier.]",
+									"text": "Venez partager un moment de création artistique et d'initiation numérique entre petits et grands dans la grande salle polyvalente. Matériel fourni sur place et goûter offert à 16h15.",
 									"marks": []
 								}
 							]
 						}
-					],
-					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
-					"recurrence_fin": "2027-12-31T12:00:00.000Z",
-					"dates_exclues": "14/08/2027",
+					]
+				}
+			},
+			{
+				"id": "fete-du-centre",
+				"slug": "fete-du-centre",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
 					"inscription_site": true,
-					"places": 8,
-					"prix_type": "Gratuit"
+					"adresse": "",
+					"title": "Fête du centre & repas solidaire",
+					"secteur": "Famille",
+					"debut": "2027-01-23T10:30:00.000Z",
+					"fin": "2027-01-23T15:30:00.000Z",
+					"resume": "Journée festive avec musique, animations pour les enfants et grand buffet partagé dans la cour.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-fete.jpg",
+							"alt": "Grande table dressée pour un repas partagé",
+							"filename": "evenement-fete.jpg"
+						}
+					},
+					"lieu": "Cour du centre",
+					"places": 80,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Rendez-vous pour une journée festive avec musique, animations pour enfants et buffet partagé. Chacun peut apporter un plat à partager.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "bourse-aux-vetements",
+				"slug": "bourse-aux-vetements",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Bourse aux vêtements & sortie",
+					"secteur": "Famille",
+					"partenaire": "Secours Populaire Malpassé",
+					"debut": "2027-01-30T08:00:00.000Z",
+					"fin": "2027-01-30T12:00:00.000Z",
+					"resume": "Échange de vêtements d'hiver le matin suivi d'une sortie nature pour les familles l'après-midi.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-bourse.jpg",
+							"alt": "Habitants qui discutent autour d'une table",
+							"filename": "evenement-bourse.jpg"
+						}
+					},
+					"lieu": "Cour du Centre Social",
+					"places": 40,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Échange de vêtements d'hiver le matin, avec le Secours Populaire, suivi d'une grande sortie découverte pour les familles l'après-midi.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "soiree-projection",
+				"slug": "soiree-projection",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Soirée projection & débat citoyen",
+					"secteur": "Jeunesse",
+					"debut": "2027-02-05T17:30:00.000Z",
+					"fin": "2027-02-05T19:30:00.000Z",
+					"resume": "Court-métrage réalisé par les jeunes du secteur suivi d'un échange ouvert avec les habitants.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-numerique.jpg",
+							"alt": "Jeunes devant un ordinateur pendant un atelier",
+							"filename": "evenement-numerique.jpg"
+						}
+					},
+					"lieu": "Espace jeunesse",
+					"places": 40,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Projection du court-métrage réalisé par les jeunes du secteur Jeunesse, suivie d'un débat ouvert à tous les habitants.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "contes-ecoles",
+				"slug": "contes-ecoles",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Matinée contes & goûter des écoles",
+					"secteur": "Enfants",
+					"partenaire": "Bibliothèque de Malpassé",
+					"debut": "2027-02-10T09:00:00.000Z",
+					"fin": "2027-02-10T11:00:00.000Z",
+					"resume": "Lectures de contes par la bibliothèque du quartier, puis goûter avec les écoles voisines.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "Habitants réunis dans le quartier",
+							"filename": "evenement-quartier.jpg"
+						}
+					},
+					"lieu": "Espace jeunesse & lecture",
+					"places": 30,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Les bibliothécaires de Malpassé viennent lire des contes aux enfants des écoles du quartier. Un goûter suit la lecture.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "portes-ouvertes",
+				"slug": "portes-ouvertes",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Goûter de fin d'année des familles",
+					"secteur": "Famille",
+					"debut": "2027-02-17T14:00:00.000Z",
+					"fin": "2027-02-17T17:00:00.000Z",
+					"resume": "Spectacle de contes, chocolat chaud et moment convivial pour clôturer le trimestre.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Familles réunies autour d'une table",
+							"filename": "evenement-partenaires.jpg"
+						}
+					},
+					"lieu": "Salle polyvalente",
+					"places": 60,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Un spectacle de contes, du chocolat chaud et un moment convivial pour clôturer le trimestre en famille.",
+									"marks": []
+								}
+							]
+						}
+					]
 				}
 			},
 			{
@@ -345,24 +533,28 @@
 				"slug": "salon-habitat",
 				"status": "published",
 				"data": {
-					"title": "[Rencontre des partenaires du quartier]",
-					"debut": "2026-10-03T08:00:00.000Z",
-					"fin": "2026-10-05T16:00:00.000Z",
-					"journee": true,
-					"resume": "[Exemple d'événement passé : il n'apparaît plus dans « À venir ».]",
-					"image": {
-						"$media": {
-							"file": "media/agenda/evenement-partenaires.jpg",
-							"alt": "Rencontre autour d'une table avec des associations du quartier",
-							"filename": "evenement-partenaires.jpg"
-						}
-					},
-					"lieu": "[Cour du centre]",
-					"adresse": "[Adresse du salon]",
+					"journee": false,
 					"en_ligne": false,
 					"lien_inscription": "",
 					"complet": false,
 					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": false,
+					"adresse": "",
+					"title": "Rencontre des partenaires du quartier",
+					"secteur": "Vie de quartier",
+					"debut": "2026-10-03T08:00:00.000Z",
+					"fin": "2026-10-03T11:00:00.000Z",
+					"resume": "Exemple d'événement passé : il n'apparaît plus dans les événements à venir.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Partenaires réunis autour d'une table",
+							"filename": "evenement-partenaires.jpg"
+						}
+					},
+					"lieu": "Cour du centre",
 					"description": [
 						{
 							"_type": "block",
@@ -373,15 +565,12 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description de l'événement passé.]",
+									"text": "Rencontre annuelle des associations et institutions partenaires du quartier.",
 									"marks": []
 								}
 							]
 						}
-					],
-					"recurrence": "Non",
-					"dates_exclues": "",
-					"inscription_site": false
+					]
 				}
 			}
 		]

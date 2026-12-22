@@ -1,13 +1,26 @@
 ---
+/**
+ * Page Contact — maquette « Contact » : bandeau « Nous contacter & venir au centre »,
+ * formulaire « Envoyer un message », coordonnées, horaires, permanences et carte du quartier.
+ */
 import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import TitrePage from "../components/TitrePage.astro";
 import Contact from "../components/Contact.astro";
-import Horaires from "../components/Horaires.astro";
+// Tableau des horaires seul : les horaires sont déjà dans le bloc Contact (maquette)
+// import Horaires from "../components/Horaires.astro";
+import { getInfos } from "../modules/infos/data";
+
+const infos = await getInfos();
 ---
 
-<Layout title={t("Contact")} description={t("Téléphone, adresse, horaires et formulaire de contact : écrivez-nous ou passez nous voir, nous vous répondons rapidement.")}>
-	<TitrePage titre={t("Contact")} />
+<Layout title={t("Nous contacter")} description={t("Téléphone, adresse, horaires et formulaire de contact : écrivez-nous ou passez nous voir, nous vous répondons rapidement.")}>
+	<TitrePage
+		titre={t("Nous contacter & venir au centre")}
+		intro={infos.adresse
+			? t("Une question sur une activité, une inscription ou un accompagnement ? Écrivez-nous ou passez nous voir au {adresse}.", { adresse: infos.adresse })
+			: t("Une question sur une activité, une inscription ou un accompagnement ? Écrivez-nous ou passez nous voir.")}
+	/>
 	<Contact section="contact-formulaire" />
-	<Horaires section="contact-horaires" titre={t("Horaires d'ouverture")} fond="alterne" />
+	{/* <Horaires section="contact-horaires" titre={t("Horaires d'ouverture")} fond="alterne" /> */}
 </Layout>

@@ -115,7 +115,7 @@
 							},
 							{
 								"slug": "heures",
-								"label": "Horaires (ex. 9h–12h / 14h–18h, ou Fermé)",
+								"label": "Horaires (ex. 9h - 12h / 14h - 18h, ou Fermé)",
 								"type": "string",
 								"required": true
 							}
@@ -142,7 +142,7 @@
 							},
 							{
 								"slug": "heures",
-								"label": "Horaires (ex. 9h–12h)",
+								"label": "Horaires (ex. 9h - 12h)",
 								"type": "string",
 								"required": true
 							}
@@ -158,6 +158,22 @@
 					"slug": "fermeture_exceptionnelle",
 					"label": "Fermé exceptionnellement : message affiché sur le site (laisser vide quand le centre est ouvert normalement)",
 					"type": "text"
+				},
+				{
+					"slug": "quartier",
+					"label": "Libellé de la petite carte (ex. Quartier Malpassé - 13013)",
+					"type": "string"
+				},
+				{
+					"slug": "acces",
+					"label": "Accès en transports (ex. Métro Malpassé (Ligne 1) • Bus 37, 38)",
+					"type": "string"
+				},
+				{
+					"slug": "programme",
+					"label": "Programme des activités (PDF) : bouton « Télécharger le programme » du pied de page",
+					"type": "file",
+					"translatable": false
 				},
 				{
 					"slug": "reseaux",
@@ -253,7 +269,7 @@
 				"status": "published",
 				"data": {
 					"title": "Coordonnées",
-					"nom_commercial": "Centre Social Malpassé",
+					"nom_commercial": "Centre Social de Malpassé",
 					"logo": {
 						"$media": {
 							"file": "media/infos/logo-malpasse.png",
@@ -277,12 +293,12 @@
 					"zone_intervention": "Quartier de Malpassé, Marseille 13e",
 					"horaires": [
 						{
-							"jours": "Lundi – Vendredi",
-							"heures": "8h30–12h30 / 13h30–18h30"
+							"jours": "Lundi - Vendredi",
+							"heures": "8h30 - 12h30 / 13h30 - 18h30"
 						},
 						{
 							"jours": "Samedi (selon agenda)",
-							"heures": "9h–17h"
+							"heures": "9h - 17h"
 						},
 						{
 							"jours": "Dimanche",
@@ -290,7 +306,20 @@
 						}
 					],
 					"horaires_note": "",
-					"reseaux": [],
+					"reseaux": [
+						{
+							"reseau": "facebook",
+							"url": "https://www.facebook.com/"
+						},
+						{
+							"reseau": "instagram",
+							"url": "https://www.instagram.com/"
+						},
+						{
+							"reseau": "youtube",
+							"url": "https://www.youtube.com/"
+						}
+					],
 					"raison_sociale": "Centre Social Malpassé",
 					"forme_juridique": "Association loi 1901",
 					"capital": "",
@@ -304,15 +333,24 @@
 					"permanences": [
 						{
 							"jours": "Mardi et jeudi",
-							"heures": "9h–12h"
+							"heures": "9h - 12h"
 						},
 						{
 							"jours": "Mercredi",
-							"heures": "14h–17h30"
+							"heures": "14h - 17h30"
 						}
 					],
 					"permanences_note": "Les inscriptions définitives se font au secrétariat. Adhésion : 2 € par an, valable du 1er septembre au 31 août.",
-					"fermeture_exceptionnelle": ""
+					"fermeture_exceptionnelle": "",
+					"quartier": "Quartier Malpassé - 13013",
+					"acces": "Métro Malpassé (Ligne 1) • Bus 37, 38",
+					"programme": {
+						"$media": {
+							"file": "media/infos/programme-activites.pdf",
+							"alt": "Programme des activités",
+							"filename": "programme-activites.pdf"
+						}
+					}
 				}
 			}
 		]

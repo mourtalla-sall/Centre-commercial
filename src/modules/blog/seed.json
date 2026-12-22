@@ -99,19 +99,7 @@
 			]
 		}
 	],
-	"menus": [
-		{
-			"name": "primary",
-			"label": "Navigation principale",
-			"items": [
-				{
-					"type": "custom",
-					"label": "Blog",
-					"url": "/blog"
-				}
-			]
-		}
-	],
+	"menus": [],
 	"content": {
 		"articles": [
 			{

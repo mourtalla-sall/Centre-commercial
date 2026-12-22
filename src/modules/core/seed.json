@@ -1,6 +1,6 @@
 {
 	"settings": {
-		"title": "Centre Social Malpassé",
+		"title": "Centre Social de Malpassé",
 		"tagline": "Activités et entraide à Marseille 13e",
 		"seo": {
 			"titleSeparator": "—"
@@ -151,22 +151,27 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Accueil",
-					"url": "/"
-				},
-				{
-					"type": "custom",
 					"label": "Le centre",
 					"url": "/a-propos"
 				},
 				{
 					"type": "custom",
-					"label": "Nos secteurs",
+					"label": "Activités",
 					"url": "/services"
 				},
 				{
 					"type": "custom",
-					"label": "Contact",
+					"label": "Agenda",
+					"url": "/agenda"
+				},
+				{
+					"type": "custom",
+					"label": "Partenaires",
+					"url": "/partenaires"
+				},
+				{
+					"type": "custom",
+					"label": "Nous contacter",
 					"url": "/contact"
 				}
 			]
@@ -182,13 +187,13 @@
 				},
 				{
 					"type": "custom",
-					"label": "Politique de confidentialité",
-					"url": "/politique-de-confidentialite"
+					"label": "Confidentialité",
+					"url": "/mentions-legales#confidentialite"
 				},
 				{
 					"type": "custom",
 					"label": "Accessibilité",
-					"url": "/accessibilite"
+					"url": "/mentions-legales#accessibilite"
 				}
 			]
 		}
@@ -296,19 +301,8 @@
 				"status": "published",
 				"data": {
 					"title": "Contact — Introduction",
-					"titre": "Contactez-nous",
-					"contenu": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Une question, un projet ? Écrivez-nous, nous répondons sous 48 h."
-								}
-							]
-						}
-					]
+					"titre": "Envoyer un message",
+					"contenu": []
 				}
 			},
 			{
@@ -607,6 +601,80 @@
 							]
 						}
 					]
+				}
+			},
+			{
+				"id": "centre-projet",
+				"slug": "centre-projet",
+				"status": "published",
+				"data": {
+					"title": "centre-projet",
+					"surtitre": "",
+					"titre": "Notre projet social",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Agréé par la Caisse d'Allocations Familiales et soutenu par la Ville de Marseille, le Centre Social de Malpassé est un équipement de proximité géré par une association d'habitants et de bénévoles.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Chaque semaine, nos locaux accueillent des ateliers pour les enfants, un espace dédié aux jeunes, des permanences d'accompagnement aux démarches administratives et des temps festifs ouverts à tout le quartier.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"bouton_label": "",
+					"bouton_url": "",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				}
+			},
+			{
+				"id": "partenaires-appel",
+				"slug": "partenaires-appel",
+				"status": "published",
+				"data": {
+					"title": "partenaires-appel",
+					"surtitre": "",
+					"titre": "Vous représentez une association ou une institution ?",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Contactez notre direction pour construire une action commune, co-animer un atelier ou participer aux temps forts du quartier : partenariats@centresocial-malpasse.fr • 04 91 21 45 68.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"bouton_label": "Écrire au pôle partenariats",
+					"bouton_url": "/contact",
+					"bouton2_label": "",
+					"bouton2_url": ""
 				}
 			}
 		]

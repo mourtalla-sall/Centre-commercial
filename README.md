@@ -9,7 +9,7 @@ Site vitrine du **Centre Social Malpassé** (quartier de Malpassé, Marseille 13
 | Client | Centre Social Malpassé (association, équipement de proximité) |
 | Interlocutrice projet | Responsable numérique du centre (coordonnées dans le cahier des charges) |
 | Cahier des charges | v1.1 du 10/12/2026, `maquette/Cahier_des_Charges_Centre_Social_Malpasse-v1.1.pdf` |
-| Maquettes | `maquette/*-desktop.png` et `*-mobile.png` : le centre, activités, agenda, partenaires, contact, mentions légales |
+| Maquettes | v2 : `maquette/* - Desktop.png` et `* - Mobile.png` (accueil, le centre, secteurs, agenda (« Blog »), partenaires, contact, mentions légales, menu mobile) |
 | Dépôt | `mourtalla-sall/Centre-commercial`, branche de travail **`dev`** (remote `sall`) |
 
 Le dossier `maquette/` n'est **pas versionné** : chaque développeur le garde en local. Demander les fichiers à l'équipe.
@@ -17,38 +17,42 @@ Le dossier `maquette/` n'est **pas versionné** : chaque développeur le garde e
 ### Choix techniques retenus
 
 - **Base** : on reste sur ce template **Astro + EmDash**, et non sur le Next.js + Payload écrit dans le cahier des charges. Le client gère son contenu dans `/_emdash/admin`.
-- **Couleurs** : celles du cahier des charges. Bleu marine `#1e3a8a` pour la couleur principale (boutons, liens, titres) et anthracite `#1f2937` pour le texte et le pied de page. Le jaune `#f4c04e` sert au trait sous les titres. Les pastels des maquettes (vert, bleu, rose, jaune) servent aux encadrés. Tout est dans `src/styles/global.css`.
-- **Mise en page** : inspirée des maquettes, avec un en-tête en deux colonnes (texte et photo), des cartes arrondies et des titres soulignés.
-- **Lisibilité** : le texte courant est un peu plus grand (17 px), pour les seniors visés par le cahier des charges.
+- **Design** : depuis le 22/12/2026, le site suit les **maquettes v2** (dossier `maquette/`), et non plus les couleurs du cahier des charges. Couleurs relevées sur les maquettes, dans `src/styles/global.css` :
+  - bleu marine `#133b5c` (titres, liens) ;
+  - terracotta `#bf5239` (boutons). C'est le `#d86b51` des maquettes un peu foncé, pour que le texte blanc reste lisible (contraste AA) ;
+  - jaune `#f3bc43` (trait sous les titres, étincelles) ;
+  - vert sauge (pied de page) et pastels vert, bleu, rose, jaune et violet (secteurs, encadrés).
+- **Police** : Outfit (`@fontsource-variable/outfit`), servie par le site, sans appel à Google Fonts.
+- **Icônes** : [Phosphor](https://phosphoricons.com) (voir « Icônes » plus bas).
 - **On ne supprime rien du template.** Les blocs non prévus pour une page restent dans le code, en commentaire. Les modules non vendus s'éteignent avec leur interrupteur (voir « Allumer et éteindre un module »).
 
 ### Où en est le site
 
-| Page (cahier des charges § 04) | État |
-|---|---|
-| **Accueil** (`src/pages/index.astro`) | ✅ Fait |
-| Le centre (`/a-propos`) | À faire au design (présentation, équipe, valeurs) |
-| Secteurs, une page par secteur | À faire. Aujourd'hui `/services` liste toutes les activités |
-| Agenda / actualités | À adapter : vue calendrier et filtres par secteur et par date |
-| Contact & accès | À adapter : maquette contact, objet « Partenariat » |
-| Espace partenaires | À faire |
-| Mentions légales, confidentialité, accessibilité | ✅ Pages en place, dont `/accessibilite` (déclaration, texte dans admin › Textes de page) ; textes à valider par le centre |
+| Page (maquettes v2) | Fichier | État |
+|---|---|---|
+| Accueil | `src/pages/index.astro` | ✅ En-tête, « Comment pouvons-nous vous aider ? » (5 secteurs), « La vie du centre » |
+| Le centre | `src/pages/a-propos.astro` | ✅ En-tête, projet social + chiffres, valeurs, équipe |
+| Activités (secteurs) | `src/pages/services.astro` | ✅ Pastilles des secteurs, puis pour chaque secteur : présentation, responsable, activités régulières, événements à venir |
+| Agenda | `src/pages/agenda/index.astro` | ✅ Vue liste / vue calendrier, filtres Secteur et Période |
+| Fiche événement | `src/pages/agenda/[slug].astro` | ✅ Lieu, tarif, places restantes, « Réserver votre place », autres événements |
+| Partenaires | `src/pages/partenaires.astro` (EN : `/en/partners`) | ✅ Partenaires, événements co-organisés, encadré « Vous représentez une association ? » |
+| Contact | `src/pages/contact.astro` | ✅ Formulaire (nom, prénom, objet…), coordonnées, horaires, permanences, carte du quartier |
+| Informations légales & accessibilité | `src/pages/mentions-legales.astro` | ✅ Trois cartes : mentions, confidentialité (`#confidentialite`), accessibilité (`#accessibilite`). Les pages `/politique-de-confidentialite` et `/accessibilite` restent en ligne |
 
-L'accueil contient, dans l'ordre :
-1. l'en-tête de page ;
-2. la présentation courte du centre ;
-3. les **5 secteurs en onglets** ;
-4. les prochains événements ;
-5. les **deux blocs distincts** « Horaires d'ouverture du centre » et « Permanences d'inscription du secrétariat », avec la mention « Fermé exceptionnellement » quand elle est remplie ;
-6. l'appel à la pré-inscription.
+Menu principal (admin › Menus) : Le centre, Activités, Agenda, Partenaires, Nous contacter. Le bouton « Nous rencontrer » de l'en-tête mène à `/contact`.
 
-Les autres blocs du template sont gardés en commentaire en bas du fichier.
+**Réservation d'un événement** : la maquette demande Nom, Prénom, « E-mail ou téléphone » et le nombre de participants. On peut donc réserver **avec un simple numéro de téléphone** :
+- avec un e-mail : confirmation par e-mail, avec un lien pour annuler ;
+- sans e-mail : pas d'e-mail, le message à l'écran dit que le centre rappellera la personne. Le secrétariat voit le téléphone dans la liste des inscrits.
 
-**Reste à faire, d'après le cahier des charges :**
-- **Arabe** : à ajouter avec affichage de droite à gauche (`pnpm forge langue ar`, puis prévoir `dir="rtl"` dans `Layout.astro`).
-- **Réservations** : le surbooking est corrigé (inscriptions sous verrou, testé avec 20 inscriptions simultanées). Le cahier des charges demande aussi une validation manuelle par le secrétariat (statuts en attente, validée, refusée, liste d'attente). Il demande aussi un commentaire et le consentement RGPD dans le formulaire, des activités payantes avec tarif, et le rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement : il faut l'adapter.
-- **Menu** : ne garder que les pages du cahier des charges. Il reste « Devis » et « Blog », qui viennent de modules ; éteindre `devis` si le module n'est pas vendu.
-- **En-tête** : le bouton du cahier des charges, « [bouton CTA / numéro de téléphone cliquable] », est à trancher. Aujourd'hui, c'est le numéro qui s'affiche.
+Le surbooking reste impossible (inscriptions sous verrou).
+
+**Reste à faire :**
+- **Arabe** : le sélecteur de langue des maquettes propose l'arabe. Il n'est **pas encore en place** : seuls le français et l'anglais existent. À ajouter avec affichage de droite à gauche (`pnpm forge langue ar`, puis `dir="rtl"` dans `Layout.astro`).
+- **Réservations** (cahier des charges) : validation manuelle par le secrétariat, commentaire, consentement RGPD, activités payantes, rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement.
+- **Logos des partenaires** : les maquettes montrent les vrais logos (CAF, Ville de Marseille, Secours populaire). Ils ne sont pas repris : chaque partenaire a une icône en attendant que le centre envoie les logos et l'accord de les utiliser (admin › Partenaires › Logo).
+- **Photo du secteur Jeunesse** : provisoire (image de démo), à remplacer.
+- **Modules devis et blog** : retirés du menu. Les éteindre s'ils ne sont pas vendus (leurs pages restent dans le sitemap tant qu'ils sont allumés).
 
 ### SEO et accessibilité
 
@@ -66,9 +70,15 @@ Les autres blocs du template sont gardés en commentaire en bas du fichier.
 
 ### Les secteurs
 
-Les 5 secteurs (L'enfance, La jeunesse, La famille, Les services, La vie de quartier) sont des **catégories d'activités**. Dans l'admin › **Services**, chaque activité a une « Catégorie » qui porte le nom de son secteur, et le composant `<Services />` crée un onglet par catégorie.
+Les secteurs ont leur propre module, **`secteurs`** (admin › **Secteurs**). Chaque fiche contient : le nom, la pastille, la couleur, l'icône, la description, la photo, le responsable (nom, rôle, e-mail, téléphone) et le bouton.
 
-Pour ajouter une activité, il suffit de créer une fiche avec la bonne catégorie. Il faut écrire le nom du secteur exactement de la même façon, sinon un nouvel onglet apparaît.
+Le lien entre les contenus se fait par la **Catégorie** du secteur (ex. « Enfants ») :
+- une activité régulière (admin › Services) appartient au secteur dont la catégorie porte le même mot ;
+- un événement (admin › Agenda › Secteur) aussi : sa pastille, sa couleur et les filtres de l'agenda en dépendent.
+
+Pour ajouter une activité ou un événement, écrire la catégorie exactement comme dans la fiche du secteur.
+
+Un événement co-organisé a le champ « Partenaire » rempli (admin › Agenda) : il s'affiche alors sur la page Partenaires (« Avec … »).
 
 ### Horaires, permanences et fermeture exceptionnelle
 
@@ -76,11 +86,11 @@ Ces champs se trouvent dans l'admin › **Informations de l'entreprise** :
 
 | Champ | Où ça s'affiche |
 |---|---|
-| Horaires d'ouverture du centre (+ note) | Bloc vert de l'accueil, pied de page, données Google |
-| Permanences d'inscription du secrétariat (+ note) | Bloc jaune de l'accueil, pied de page |
-| Fermé exceptionnellement | Bandeau rouge au-dessus des horaires de l'accueil et dans le pied de page. **Vider le champ** quand le centre rouvre |
+| Horaires d'ouverture du centre (+ note) | Encadré vert de la page Contact, données Google |
+| Permanences d'inscription du secrétariat (+ note) | Encadré jaune de la page Contact |
+| Fermé exceptionnellement | Bandeau rouge du composant `HorairesCentre` (gardé en commentaire sur l'accueil, la maquette v2 ne le montre pas). **Vider le champ** quand le centre rouvre |
 
-Composant : `src/components/HorairesCentre.astro`. Champs : `src/modules/infos/seed.json` et `data.ts`.
+Composants : `src/components/Contact.astro` (page Contact) et `src/components/HorairesCentre.astro`. Autres champs ajoutés pour la maquette : Quartier (étiquette de la carte du pied de page), Accès (métro, bus), Programme (PDF). Champs : `src/modules/infos/seed.json` et `data.ts`.
 
 ### Contenu de démo : à remplacer
 
@@ -88,12 +98,13 @@ Le contenu de démo (`src/modules/*/seed.json` et `seed.en.json`) a été adapt�
 - le **téléphone** (04 91 21 45 67), l'**adresse** (12 rue Malpassé), les **horaires** et les **permanences** viennent des maquettes. Les vraies valeurs seront transmises par le centre (cahier des charges § 03) ;
 - le **logo** est découpé dans les maquettes, en attendant le logo refait par La Forge ;
 - les **photos** sont découpées dans les maquettes, en attendant les photos du centre ;
-- les **événements** de l'agenda sont des exemples **entre crochets**, à remplacer par les événements initiaux du centre ;
-- les **réseaux sociaux** sont vides, car les comptes sont en cours de création.
+- les **événements**, les **activités**, l'**équipe**, les **responsables de secteur**, les **chiffres** et les **partenaires** viennent des maquettes : ce sont des exemples, à remplacer ;
+- les **réseaux sociaux** pointent vers les pages d'accueil de Facebook, Instagram et YouTube, en attendant les comptes du centre ;
+- le **programme PDF** (bouton du pied de page, admin › Informations › Programme) est un fichier de démo d'une page.
 
 L'e-mail du secrétariat, `accueil.secretariat.cs@gmail.com`, est celui du cahier des charges.
 
-Après un changement dans les `seed.json`, il faut relancer `pnpm forge init`. Attention, cette commande **efface la base locale**.
+Après un changement dans les `seed.json`, il faut relancer `pnpm forge init` (serveur arrêté), puis `pnpm forge setup-forms` (serveur lancé) pour recréer les formulaires. Attention, `init` **efface la base locale**.
 
 ---
 
@@ -307,10 +318,14 @@ Rubrique **Étapes** de l'admin : une fiche par étape (titre, petite descriptio
 
 ## Icônes
 
-- 66 icônes (dessins [Lucide](https://lucide.dev), licence ISC) dans `src/lib/icones.ts`, avec un nom en français ; la planche est visible sur la page **`/icones`** du site (non référencée par Google), que l'on peut montrer au client.
-- Le client choisit l'icône d'un service dans la liste, ou envoie la sienne (« Icône personnalisée »).
-- Pour afficher une icône dans un autre composant : `<IconeChoisie nom={…} image={…} class="size-7" />` (`src/components/ui/IconeChoisie.astro`).
-- Pour en ajouter une : copier le contenu d'un SVG de lucide.dev dans `src/lib/icones.ts` **et** ajouter le même nom dans les options du champ `icone` (`src/modules/sections/seed.json`).
+- Les icônes viennent de [Phosphor](https://phosphoricons.com) (licence MIT, paquet `@phosphor-icons/core`), en 4 graisses : `regular`, `bold`, `fill` et `duotone`.
+- Seules les icônes utilisées sont embarquées, pour garder le site léger. Elles sont dans `src/lib/phosphor.ts`, fichier **généré** : ne pas le modifier à la main.
+- Pour ajouter une icône :
+  1. ajouter son nom Phosphor (ex. `"bicycle"`) dans la liste `UI` de `scripts/icones-phosphor.mjs` ; si le client doit pouvoir la choisir, l'ajouter dans `CHOIX` avec un nom en français ;
+  2. lancer `node scripts/icones-phosphor.mjs` ;
+  3. pour une icône de `CHOIX`, ajouter aussi le nom français dans les options des champs `icone` (`src/modules/*/seed.json`).
+- Dans un composant : `<Icon name="phone" poids="bold" class="size-5" />` (`src/components/ui/Icon.astro`). Pour une icône choisie dans l'admin : `<IconeChoisie nom={…} image={…} poids="duotone" />`.
+- La planche des icônes au choix est visible sur la page **`/icones`** du site (non référencée par Google), que l'on peut montrer au client. Le client peut aussi envoyer sa propre icône (« Icône personnalisée »).
 
 ## Fiche « entreprise locale » pour Google (référencement local)
 

@@ -27,6 +27,9 @@ export interface Info {
   permanences?: { "jours": string; "heures": string }[];
   permanences_note?: string;
   fermeture_exceptionnelle?: string;
+  quartier?: string;
+  acces?: string;
+  programme?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
   reseaux?: { "reseau": "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google"; "url": string }[];
   raison_sociale?: string;
   forme_juridique?: string;
@@ -131,12 +134,13 @@ export interface Service {
   title: string;
   description?: string;
   categorie?: string;
+  horaire?: string;
   prix_type?: "Pas de prix affiché" | "Prix fixe" | "À partir de" | "Sur devis";
   prix_montant?: number;
   duree_valeur?: number;
   duree_max?: number;
   duree_unite?: "minutes" | "heures" | "jours" | "semaines" | "mois";
-  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile" | "Livre ouvert (lecture)" | "Proximité (repère)" | "Robot (jeunesse)" | "Documents (démarches)" | "Ballon (sport)" | "Institution" | "Mairie, collectivité" | "Maison simple (quartier)" | "Enfant" | "Famille" | "Solidarité" | "Démocratie" | "Dignité";
   icone_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   accueil?: boolean;
@@ -156,6 +160,33 @@ export interface Chiffre {
   title: string;
   valeur: string;
   suffixe?: string;
+  ordre?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Secteur {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  nom_court?: string;
+  pastille?: string;
+  categorie: string;
+  icone?: "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Livre ouvert (lecture)" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Proximité (repère)" | "Coche" | "Récompense" | "Étoile" | "Robot (jeunesse)" | "Documents (démarches)" | "Ballon (sport)" | "Institution" | "Mairie, collectivité" | "Maison simple (quartier)" | "Enfant" | "Famille" | "Solidarité" | "Démocratie" | "Dignité";
+  couleur?: "Vert" | "Bleu" | "Rose" | "Jaune" | "Violet";
+  description?: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  responsable_nom?: string;
+  responsable_role?: string;
+  responsable_email?: string;
+  responsable_telephone?: string;
+  bouton_label?: string;
+  bouton_url?: string;
   ordre?: number;
   createdAt: Date;
   updatedAt: Date;
@@ -207,6 +238,7 @@ export interface Equipe {
   role?: string;
   photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   bio?: string;
+  disponibilite?: string;
   ordre?: number;
   createdAt: Date;
   updatedAt: Date;
@@ -222,7 +254,7 @@ export interface Etape {
   status: string;
   title: string;
   description?: string;
-  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile" | "Livre ouvert (lecture)" | "Proximité (repère)" | "Robot (jeunesse)" | "Documents (démarches)" | "Ballon (sport)" | "Institution" | "Mairie, collectivité" | "Maison simple (quartier)" | "Enfant" | "Famille" | "Solidarité" | "Démocratie" | "Dignité";
   icone_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   parcours?: string;
   ordre?: number;
@@ -256,6 +288,8 @@ export interface Partenaire {
   status: string;
   title: string;
   logo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  type?: string;
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Livre ouvert (lecture)" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Proximité (repère)" | "Coche" | "Récompense" | "Étoile" | "Robot (jeunesse)" | "Documents (démarches)" | "Ballon (sport)" | "Institution" | "Mairie, collectivité" | "Maison simple (quartier)" | "Enfant" | "Famille" | "Solidarité" | "Démocratie" | "Dignité";
   description?: string;
   url?: string;
   ordre?: number;
@@ -312,6 +346,8 @@ export interface Evenement {
   recurrence?: "Non" | "Chaque semaine" | "Toutes les 2 semaines" | "Chaque mois, à la même date (ex. le 15)" | "Chaque mois, le même jour de la semaine (ex. le 2e samedi)";
   recurrence_fin?: string;
   dates_exclues?: string;
+  secteur?: string;
+  partenaire?: string;
   resume?: string;
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   lieu?: string;
@@ -339,7 +375,7 @@ export interface Inscription {
   status: string;
   title: string;
   nom: string;
-  email: string;
+  email?: string;
   telephone?: string;
   personnes?: number;
   statut?: "Inscrit" | "Liste d'attente" | "Annulé";
@@ -359,7 +395,7 @@ export interface Newsletter {
   status: string;
   title: string;
   description?: string;
-  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile" | "Livre ouvert (lecture)" | "Proximité (repère)" | "Robot (jeunesse)" | "Documents (démarches)" | "Ballon (sport)" | "Institution" | "Mairie, collectivité" | "Maison simple (quartier)" | "Enfant" | "Famille" | "Solidarité" | "Démocratie" | "Dignité";
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   texte_bouton?: string;
   texte_accord?: string;
@@ -421,6 +457,7 @@ declare module "emdash" {
     reglages_sections: ReglagesSection;
     services: Service;
     chiffres: Chiffre;
+    secteurs: Secteur;
     temoignages: Temoignage;
     faq: Faq;
     equipe: Equipe;

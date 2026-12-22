@@ -8,8 +8,8 @@
 		"author": "La Forge"
 	},
 	"settings": {
-		"title": "Centre Social Malpassé",
-		"tagline": "Un lieu de vie et d'accompagnement pour tous les habitants de Malpassé",
+		"title": "Centre Social de Malpassé",
+		"tagline": "Activités et entraide à Marseille 13e",
 		"seo": {
 			"titleSeparator": "—"
 		},
@@ -266,7 +266,7 @@
 							},
 							{
 								"slug": "heures",
-								"label": "Horaires (ex. 9h–12h / 14h–18h, ou Fermé)",
+								"label": "Horaires (ex. 9h - 12h / 14h - 18h, ou Fermé)",
 								"type": "string",
 								"required": true
 							}
@@ -293,7 +293,7 @@
 							},
 							{
 								"slug": "heures",
-								"label": "Horaires (ex. 9h–12h)",
+								"label": "Horaires (ex. 9h - 12h)",
 								"type": "string",
 								"required": true
 							}
@@ -309,6 +309,22 @@
 					"slug": "fermeture_exceptionnelle",
 					"label": "Fermé exceptionnellement : message affiché sur le site (laisser vide quand le centre est ouvert normalement)",
 					"type": "text"
+				},
+				{
+					"slug": "quartier",
+					"label": "Libellé de la petite carte (ex. Quartier Malpassé - 13013)",
+					"type": "string"
+				},
+				{
+					"slug": "acces",
+					"label": "Accès en transports (ex. Métro Malpassé (Ligne 1) • Bus 37, 38)",
+					"type": "string"
+				},
+				{
+					"slug": "programme",
+					"label": "Programme des activités (PDF) : bouton « Télécharger le programme » du pied de page · commun à toutes les langues",
+					"type": "file",
+					"translatable": false
 				},
 				{
 					"slug": "reseaux",
@@ -489,7 +505,13 @@
 				},
 				{
 					"slug": "categorie",
-					"label": "Catégorie (facultatif — ex. « Pour elle », « Pour lui » : crée des onglets ; écrire exactement le même nom pour les services d'une même catégorie)",
+					"label": "Secteur / catégorie (même mot que la « Catégorie » d'un secteur, ex. Enfants) · commun à toutes les langues",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "horaire",
+					"label": "Jours et horaires (ex. Lundi & Jeudi • 16h30 - 18h00)",
 					"type": "string"
 				},
 				{
@@ -613,7 +635,20 @@
 							"Lieu",
 							"Coche",
 							"Récompense",
-							"Étoile"
+							"Étoile",
+							"Livre ouvert (lecture)",
+							"Proximité (repère)",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
 						]
 					},
 					"defaultValue": "Aucune",
@@ -818,6 +853,11 @@
 					"type": "text"
 				},
 				{
+					"slug": "disponibilite",
+					"label": "Disponibilité (ex. Sur rendez-vous • Lun - Ven)",
+					"type": "string"
+				},
+				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier) · commun à toutes les langues",
 					"type": "integer",
@@ -827,6 +867,199 @@
 			"sortOrder": 24,
 			"icon": "users-three",
 			"group": "Présentation"
+		},
+		{
+			"slug": "secteurs",
+			"label": "Secteurs",
+			"labelSingular": "Secteur",
+			"supports": [
+				"drafts"
+			],
+			"sortOrder": 22,
+			"icon": "squares-four",
+			"group": "Présentation",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom complet (ex. Secteur Enfants)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "nom_court",
+					"label": "Nom sur la carte de l'accueil (ex. L'enfance)",
+					"type": "string"
+				},
+				{
+					"slug": "pastille",
+					"label": "Texte du bouton sur la page Activités (ex. Secteur Enfants (6-11 ans))",
+					"type": "string"
+				},
+				{
+					"slug": "categorie",
+					"label": "Catégorie : même mot que la « Catégorie » des activités (Services) et le « Secteur » des événements (ex. Enfants) · commun à toutes les langues",
+					"type": "string",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "icone",
+					"label": "Icône (voir toutes les icônes sur la page /icones du site) · commun à toutes les langues",
+					"type": "select",
+					"translatable": false,
+					"validation": {
+						"options": [
+							"Main (massage, soin)",
+							"Main et cœur",
+							"Cœur",
+							"Étincelles",
+							"Fleur",
+							"Feuille",
+							"Pousse",
+							"Goutte",
+							"Flamme",
+							"Soleil",
+							"Lune",
+							"Sourire",
+							"Bain",
+							"Lit",
+							"Ciseaux",
+							"Pinceau",
+							"Palette",
+							"Diamant",
+							"Couronne",
+							"Marteau",
+							"Clé à molette",
+							"Règle",
+							"Maison",
+							"Canapé",
+							"Porte",
+							"Clé",
+							"Éclair (électricité)",
+							"Arbres",
+							"Camion",
+							"Colis",
+							"Couverts",
+							"Toque",
+							"Café",
+							"Verre de vin",
+							"Gâteau",
+							"Cadeau",
+							"Boutique",
+							"Sac",
+							"Vêtement",
+							"Voiture",
+							"Vélo",
+							"Haltère",
+							"Personne",
+							"Groupe",
+							"Poignée de main",
+							"Bébé",
+							"Patte (animaux)",
+							"Stéthoscope",
+							"Bouclier (sécurité)",
+							"Diplôme",
+							"Livre",
+							"Livre ouvert (lecture)",
+							"Ampoule (idée)",
+							"Ordinateur",
+							"Graphique",
+							"Mallette",
+							"Appareil photo",
+							"Musique",
+							"Calendrier",
+							"Horloge",
+							"Téléphone",
+							"Message",
+							"Globe",
+							"Lieu",
+							"Proximité (repère)",
+							"Coche",
+							"Récompense",
+							"Étoile",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
+						]
+					},
+					"defaultValue": "Sourire"
+				},
+				{
+					"slug": "couleur",
+					"label": "Couleur · commun à toutes les langues",
+					"type": "select",
+					"translatable": false,
+					"validation": {
+						"options": [
+							"Vert",
+							"Bleu",
+							"Rose",
+							"Jaune",
+							"Violet"
+						]
+					},
+					"defaultValue": "Vert"
+				},
+				{
+					"slug": "description",
+					"label": "Présentation",
+					"type": "text"
+				},
+				{
+					"slug": "image",
+					"label": "Photo · commun à toutes les langues",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "responsable_nom",
+					"label": "Responsable du secteur : nom · commun à toutes les langues",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "responsable_role",
+					"label": "Responsable : fonction (ex. Coordinateur Enfance)",
+					"type": "string"
+				},
+				{
+					"slug": "responsable_email",
+					"label": "Responsable : e-mail · commun à toutes les langues",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "responsable_telephone",
+					"label": "Responsable : téléphone · commun à toutes les langues",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "bouton_label",
+					"label": "Bouton : texte (ex. Inscrire mon enfant)",
+					"type": "string"
+				},
+				{
+					"slug": "bouton_url",
+					"label": "Bouton : lien (ex. /contact) · commun à toutes les langues",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit = en premier) · commun à toutes les langues",
+					"type": "integer",
+					"translatable": false
+				}
+			]
 		},
 		{
 			"slug": "etapes",
@@ -922,7 +1155,20 @@
 							"Lieu",
 							"Coche",
 							"Récompense",
-							"Étoile"
+							"Étoile",
+							"Livre ouvert (lecture)",
+							"Proximité (repère)",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
 						]
 					},
 					"defaultValue": "Aucune",
@@ -1011,6 +1257,102 @@
 					"label": "Logo · commun à toutes les langues",
 					"type": "image",
 					"translatable": false
+				},
+				{
+					"slug": "type",
+					"label": "Type de partenaire (ex. Partenaire institutionnel, Collectivité, Association solidaire)",
+					"type": "string"
+				},
+				{
+					"slug": "icone",
+					"label": "Icône affichée s'il n'y a pas de logo (voir la page /icones) · commun à toutes les langues",
+					"type": "select",
+					"translatable": false,
+					"validation": {
+						"options": [
+							"Aucune",
+							"Main (massage, soin)",
+							"Main et cœur",
+							"Cœur",
+							"Étincelles",
+							"Fleur",
+							"Feuille",
+							"Pousse",
+							"Goutte",
+							"Flamme",
+							"Soleil",
+							"Lune",
+							"Sourire",
+							"Bain",
+							"Lit",
+							"Ciseaux",
+							"Pinceau",
+							"Palette",
+							"Diamant",
+							"Couronne",
+							"Marteau",
+							"Clé à molette",
+							"Règle",
+							"Maison",
+							"Canapé",
+							"Porte",
+							"Clé",
+							"Éclair (électricité)",
+							"Arbres",
+							"Camion",
+							"Colis",
+							"Couverts",
+							"Toque",
+							"Café",
+							"Verre de vin",
+							"Gâteau",
+							"Cadeau",
+							"Boutique",
+							"Sac",
+							"Vêtement",
+							"Voiture",
+							"Vélo",
+							"Haltère",
+							"Personne",
+							"Groupe",
+							"Poignée de main",
+							"Bébé",
+							"Patte (animaux)",
+							"Stéthoscope",
+							"Bouclier (sécurité)",
+							"Diplôme",
+							"Livre",
+							"Livre ouvert (lecture)",
+							"Ampoule (idée)",
+							"Ordinateur",
+							"Graphique",
+							"Mallette",
+							"Appareil photo",
+							"Musique",
+							"Calendrier",
+							"Horloge",
+							"Téléphone",
+							"Message",
+							"Globe",
+							"Lieu",
+							"Proximité (repère)",
+							"Coche",
+							"Récompense",
+							"Étoile",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
+						]
+					},
+					"defaultValue": "Aucune"
 				},
 				{
 					"slug": "description",
@@ -1290,6 +1632,18 @@
 					"translatable": false
 				},
 				{
+					"slug": "secteur",
+					"label": "Secteur (même mot que la « Catégorie » d'un secteur, ex. Enfants) : pastille et filtres de l'agenda · commun à toutes les langues",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "partenaire",
+					"label": "Co-organisé avec (ex. Secours Populaire Malpassé) : affiché sur la page Partenaires · commun à toutes les langues",
+					"type": "string",
+					"translatable": false
+				},
+				{
 					"slug": "resume",
 					"label": "Résumé (1 à 2 phrases, affiché dans la liste et sur Google)",
 					"type": "text",
@@ -1410,7 +1764,7 @@
 					"slug": "email",
 					"label": "E-mail",
 					"type": "string",
-					"required": true
+					"required": false
 				},
 				{
 					"slug": "telephone",
@@ -1544,7 +1898,20 @@
 							"Lieu",
 							"Coche",
 							"Récompense",
-							"Étoile"
+							"Étoile",
+							"Livre ouvert (lecture)",
+							"Proximité (repère)",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
 						]
 					},
 					"defaultValue": "Aucune",
@@ -1857,38 +2224,28 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Accueil",
-					"url": "/"
-				},
-				{
-					"type": "custom",
 					"label": "Le centre",
 					"url": "/a-propos"
 				},
 				{
 					"type": "custom",
-					"label": "Nos secteurs",
+					"label": "Activités",
 					"url": "/services"
-				},
-				{
-					"type": "custom",
-					"label": "Contact",
-					"url": "/contact"
-				},
-				{
-					"type": "custom",
-					"label": "Devis",
-					"url": "/devis"
-				},
-				{
-					"type": "custom",
-					"label": "Blog",
-					"url": "/blog"
 				},
 				{
 					"type": "custom",
 					"label": "Agenda",
 					"url": "/agenda"
+				},
+				{
+					"type": "custom",
+					"label": "Partenaires",
+					"url": "/partenaires"
+				},
+				{
+					"type": "custom",
+					"label": "Nous contacter",
+					"url": "/contact"
 				}
 			],
 			"id": "menu:primary"
@@ -1904,8 +2261,13 @@
 				},
 				{
 					"type": "custom",
-					"label": "Politique de confidentialité",
-					"url": "/politique-de-confidentialite"
+					"label": "Confidentialité",
+					"url": "/mentions-legales#confidentialite"
+				},
+				{
+					"type": "custom",
+					"label": "Accessibilité",
+					"url": "/mentions-legales#accessibilite"
 				}
 			],
 			"id": "menu:footer"
@@ -1916,38 +2278,28 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Home",
-					"url": "/"
-				},
-				{
-					"type": "custom",
 					"label": "The centre",
 					"url": "/a-propos"
 				},
 				{
 					"type": "custom",
-					"label": "Our sectors",
+					"label": "Activities",
 					"url": "/services"
-				},
-				{
-					"type": "custom",
-					"label": "Contact",
-					"url": "/contact"
-				},
-				{
-					"type": "custom",
-					"label": "Quote",
-					"url": "/devis"
-				},
-				{
-					"type": "custom",
-					"label": "Blog",
-					"url": "/blog"
 				},
 				{
 					"type": "custom",
 					"label": "Events",
 					"url": "/agenda"
+				},
+				{
+					"type": "custom",
+					"label": "Partners",
+					"url": "/partenaires"
+				},
+				{
+					"type": "custom",
+					"label": "Contact us",
+					"url": "/contact"
 				}
 			],
 			"id": "menu:primary:en",
@@ -1965,8 +2317,13 @@
 				},
 				{
 					"type": "custom",
-					"label": "Privacy policy",
-					"url": "/politique-de-confidentialite"
+					"label": "Privacy",
+					"url": "/mentions-legales#confidentialite"
+				},
+				{
+					"type": "custom",
+					"label": "Accessibility",
+					"url": "/mentions-legales#accessibilite"
 				}
 			],
 			"id": "menu:footer:en",
@@ -2077,19 +2434,8 @@
 				"status": "published",
 				"data": {
 					"title": "Contact — Introduction",
-					"titre": "Contactez-nous",
-					"contenu": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Une question, un projet ? Écrivez-nous, nous répondons sous 48 h."
-								}
-							]
-						}
-					]
+					"titre": "Envoyer un message",
+					"contenu": []
 				}
 			},
 			{
@@ -2280,6 +2626,191 @@
 				}
 			},
 			{
+				"id": "declaration-accessibilite",
+				"slug": "declaration-accessibilite",
+				"status": "published",
+				"data": {
+					"title": "Déclaration d'accessibilité",
+					"titre": "",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le Centre Social Malpassé s'engage à rendre son site internet accessible à toutes et à tous, conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "État de conformité"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le site n'a pas encore fait l'objet d'un audit de conformité complet au Référentiel général d'amélioration de l'accessibilité (RGAA). En l'absence d'audit, il est déclaré non conforme. [À mettre à jour après un audit : « partiellement conforme » ou « totalement conforme », avec le taux obtenu.]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ce qui a été mis en place"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Contrastes de couleurs conformes au niveau AA des règles WCAG, navigation complète au clavier, lien d'accès direct au contenu, titres hiérarchisés, textes alternatifs sur les images, formulaires avec des intitulés clairs, texte agrandi pour faciliter la lecture, et respect du réglage « réduire les animations » de l'appareil."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le site a été vérifié avec les outils automatiques axe et Lighthouse (score d'accessibilité de 100/100). Ces outils ne remplacent pas un audit complet."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Signaler un problème"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Si vous n'arrivez pas à accéder à un contenu ou à un service, contactez-nous : nous vous aiderons à obtenir l'information sous une autre forme (par téléphone, par e-mail ou à l'accueil du centre). Nos coordonnées figurent en bas de chaque page et sur la page Contact."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Voies de recours"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Si vous nous avez signalé un défaut d'accessibilité et que vous n'avez pas obtenu de réponse satisfaisante, vous pouvez écrire au Défenseur des droits (www.defenseurdesdroits.fr) ou contacter son délégué dans votre région."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "centre-projet",
+				"slug": "centre-projet",
+				"status": "published",
+				"data": {
+					"title": "centre-projet",
+					"surtitre": "",
+					"titre": "Notre projet social",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Agréé par la Caisse d'Allocations Familiales et soutenu par la Ville de Marseille, le Centre Social de Malpassé est un équipement de proximité géré par une association d'habitants et de bénévoles.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Chaque semaine, nos locaux accueillent des ateliers pour les enfants, un espace dédié aux jeunes, des permanences d'accompagnement aux démarches administratives et des temps festifs ouverts à tout le quartier.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"bouton_label": "",
+					"bouton_url": "",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				}
+			},
+			{
+				"id": "partenaires-appel",
+				"slug": "partenaires-appel",
+				"status": "published",
+				"data": {
+					"title": "partenaires-appel",
+					"surtitre": "",
+					"titre": "Vous représentez une association ou une institution ?",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Contactez notre direction pour construire une action commune, co-animer un atelier ou participer aux temps forts du quartier : partenariats@centresocial-malpasse.fr • 04 91 21 45 68.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"bouton_label": "Écrire au pôle partenariats",
+					"bouton_url": "/contact",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				}
+			},
+			{
 				"id": "accueil-atelier:en",
 				"slug": "accueil-atelier",
 				"status": "published",
@@ -2386,19 +2917,8 @@
 				"status": "published",
 				"data": {
 					"title": "Contact — Introduction",
-					"titre": "Contact us",
-					"contenu": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "A question, a project? Write to us, we reply within 48 hours."
-								}
-							]
-						}
-					]
+					"titre": "Send us a message",
+					"contenu": []
 				},
 				"locale": "en",
 				"translationOf": "contact-intro"
@@ -2595,6 +3115,197 @@
 				},
 				"locale": "en",
 				"translationOf": "appel-inscription"
+			},
+			{
+				"id": "declaration-accessibilite:en",
+				"slug": "declaration-accessibilite",
+				"status": "published",
+				"data": {
+					"title": "Accessibility statement",
+					"titre": "",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The Centre Social Malpassé is committed to making its website accessible to everyone, in accordance with article 47 of French law no. 2005-102 of 11 February 2005."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Compliance status"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The website has not yet undergone a full compliance audit against the French accessibility standard (RGAA). Without an audit, it is declared non-compliant. [To be updated after an audit.]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What has been done"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Colour contrast meeting WCAG level AA, full keyboard navigation, a link to skip straight to the content, structured headings, text alternatives for images, clearly labelled forms, larger text for easier reading, and support for the device’s “reduce motion” setting."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The website has been checked with the automated tools axe and Lighthouse (accessibility score of 100/100). These tools do not replace a full audit."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Report a problem"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If you cannot access some content or a service, contact us: we will help you get the information in another way (by phone, by email or at the centre’s reception). Our contact details are at the bottom of every page and on the Contact page."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Remedies"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If you have reported an accessibility issue and have not received a satisfactory answer, you can write to the Défenseur des droits (www.defenseurdesdroits.fr)."
+								}
+							]
+						}
+					]
+				},
+				"locale": "en",
+				"translationOf": "declaration-accessibilite"
+			},
+			{
+				"id": "centre-projet:en",
+				"slug": "centre-projet",
+				"status": "published",
+				"data": {
+					"title": "centre-projet",
+					"surtitre": "",
+					"titre": "Our social project",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Approved by the Family Allowance Fund (CAF) and supported by the City of Marseille, the Centre Social de Malpassé is a local facility run by an association of residents and volunteers.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Every week, our premises host workshops for children, a space for young people, drop-in help with paperwork and festive events open to the whole neighbourhood.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"bouton_label": "",
+					"bouton_url": "",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				},
+				"locale": "en",
+				"translationOf": "centre-projet"
+			},
+			{
+				"id": "partenaires-appel:en",
+				"slug": "partenaires-appel",
+				"status": "published",
+				"data": {
+					"title": "partenaires-appel",
+					"surtitre": "",
+					"titre": "Do you represent an association or an institution?",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Contact our management to build a joint project, co-run a workshop or take part in neighbourhood events: partenariats@centresocial-malpasse.fr • 04 91 21 45 68.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"bouton_label": "Write to the partnerships team",
+					"bouton_url": "/contact",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				},
+				"locale": "en",
+				"translationOf": "partenaires-appel"
 			}
 		],
 		"infos": [
@@ -2604,7 +3315,7 @@
 				"status": "published",
 				"data": {
 					"title": "Coordonnées",
-					"nom_commercial": "Centre Social Malpassé",
+					"nom_commercial": "Centre Social de Malpassé",
 					"logo": {
 						"$media": {
 							"file": "media/infos/logo-malpasse.png",
@@ -2628,12 +3339,12 @@
 					"zone_intervention": "Quartier de Malpassé, Marseille 13e",
 					"horaires": [
 						{
-							"jours": "Lundi – Vendredi",
-							"heures": "8h30–12h30 / 13h30–18h30"
+							"jours": "Lundi - Vendredi",
+							"heures": "8h30 - 12h30 / 13h30 - 18h30"
 						},
 						{
 							"jours": "Samedi (selon agenda)",
-							"heures": "9h–17h"
+							"heures": "9h - 17h"
 						},
 						{
 							"jours": "Dimanche",
@@ -2641,7 +3352,20 @@
 						}
 					],
 					"horaires_note": "",
-					"reseaux": [],
+					"reseaux": [
+						{
+							"reseau": "facebook",
+							"url": "https://www.facebook.com/"
+						},
+						{
+							"reseau": "instagram",
+							"url": "https://www.instagram.com/"
+						},
+						{
+							"reseau": "youtube",
+							"url": "https://www.youtube.com/"
+						}
+					],
 					"raison_sociale": "Centre Social Malpassé",
 					"forme_juridique": "Association loi 1901",
 					"capital": "",
@@ -2651,19 +3375,28 @@
 					"directeur_publication": "Le Président du Centre Social Malpassé",
 					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis.",
 					"type_activite": "Entreprise locale (général)",
-					"slogan": "Un lieu de vie et d'accompagnement pour tous les habitants de Malpassé",
+					"slogan": "Activités et entraide à Marseille 13e",
 					"permanences": [
 						{
 							"jours": "Mardi et jeudi",
-							"heures": "9h–12h"
+							"heures": "9h - 12h"
 						},
 						{
 							"jours": "Mercredi",
-							"heures": "14h–17h30"
+							"heures": "14h - 17h30"
 						}
 					],
 					"permanences_note": "Les inscriptions définitives se font au secrétariat. Adhésion : 2 € par an, valable du 1er septembre au 31 août.",
-					"fermeture_exceptionnelle": ""
+					"fermeture_exceptionnelle": "",
+					"quartier": "Quartier Malpassé - 13013",
+					"acces": "Métro Malpassé (Ligne 1) • Bus 37, 38",
+					"programme": {
+						"$media": {
+							"file": "media/infos/programme-activites.pdf",
+							"alt": "Programme des activités",
+							"filename": "programme-activites.pdf"
+						}
+					}
 				}
 			},
 			{
@@ -2672,7 +3405,7 @@
 				"status": "published",
 				"data": {
 					"title": "Contact details",
-					"nom_commercial": "Centre Social Malpassé",
+					"nom_commercial": "Centre Social de Malpassé",
 					"logo": {
 						"$media": {
 							"file": "media/infos/logo-malpasse.png",
@@ -2696,12 +3429,12 @@
 					"zone_intervention": "Malpassé neighbourhood, Marseille 13th district",
 					"horaires": [
 						{
-							"jours": "Monday – Friday",
-							"heures": "8:30am–12:30pm / 1:30pm–6:30pm"
+							"jours": "Monday - Friday",
+							"heures": "8:30am - 12:30pm / 1:30pm - 6:30pm"
 						},
 						{
 							"jours": "Saturday (depending on events)",
-							"heures": "9am–5pm"
+							"heures": "9am - 5pm"
 						},
 						{
 							"jours": "Sunday",
@@ -2709,7 +3442,20 @@
 						}
 					],
 					"horaires_note": "",
-					"reseaux": [],
+					"reseaux": [
+						{
+							"reseau": "facebook",
+							"url": "https://www.facebook.com/"
+						},
+						{
+							"reseau": "instagram",
+							"url": "https://www.instagram.com/"
+						},
+						{
+							"reseau": "youtube",
+							"url": "https://www.youtube.com/"
+						}
+					],
 					"raison_sociale": "Centre Social Malpassé",
 					"forme_juridique": "Association loi 1901",
 					"capital": "",
@@ -2719,19 +3465,28 @@
 					"directeur_publication": "Le Président du Centre Social Malpassé",
 					"hebergeur": "Website hosted by La Forge on behalf of the client, on the infrastructure of Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, United States.",
 					"type_activite": "Entreprise locale (général)",
-					"slogan": "A place to meet, learn and get support for everyone in Malpassé",
+					"slogan": "Activities and support in Marseille 13th",
 					"permanences": [
 						{
 							"jours": "Tuesday and Thursday",
-							"heures": "9am–12pm"
+							"heures": "9am - 12pm"
 						},
 						{
 							"jours": "Wednesday",
-							"heures": "2pm–5:30pm"
+							"heures": "2pm - 5:30pm"
 						}
 					],
 					"permanences_note": "Final registrations are made at the reception desk. Membership: €2 per year, valid from 1 September to 31 August.",
-					"fermeture_exceptionnelle": ""
+					"fermeture_exceptionnelle": "",
+					"quartier": "Malpassé neighbourhood - 13013",
+					"acces": "Malpassé metro (Line 1) • Bus 37, 38",
+					"programme": {
+						"$media": {
+							"file": "media/infos/programme-activites.pdf",
+							"alt": "Programme des activités",
+							"filename": "programme-activites.pdf"
+						}
+					}
 				},
 				"locale": "en",
 				"translationOf": "infos-coordonnees"
@@ -2744,20 +3499,20 @@
 				"status": "published",
 				"data": {
 					"title": "Accueil",
-					"surtitre": "Centre social · Malpassé, Marseille 13e",
-					"titre": "Un lieu de vie et d'entraide au cœur de Malpassé",
-					"sous_titre": "Activités pour les enfants, les jeunes, les familles et les seniors, aide aux démarches, sorties : le centre social accueille tous les habitants du quartier.",
+					"surtitre": "",
+					"titre": "Bienvenue au Centre Social de Malpassé",
+					"sous_titre": "Un lieu de rencontre, d'entraide et de partage au cœur du quartier.",
 					"image": {
 						"$media": {
-							"file": "media/sections/hero-centre.jpg",
-							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
-							"filename": "hero-centre.jpg"
+							"file": "media/sections/hero-accueil.jpg",
+							"alt": "Un groupe de jeunes assis face à la mer, bras dessus bras dessous",
+							"filename": "hero-accueil.jpg"
 						}
 					},
-					"bouton_label": "Se pré-inscrire à une activité",
-					"bouton_url": "/agenda",
-					"bouton2_label": "Nous contacter",
-					"bouton2_url": "/contact"
+					"bouton_label": "Découvrir le centre",
+					"bouton_url": "/a-propos",
+					"bouton2_label": "",
+					"bouton2_url": ""
 				}
 			},
 			{
@@ -2765,10 +3520,21 @@
 				"slug": "a-propos",
 				"status": "published",
 				"data": {
-					"title": "À propos",
-					"surtitre": "À propos",
-					"titre": "Une équipe de passionnés du bois",
-					"sous_titre": "Trois artisans, un atelier, une même exigence."
+					"title": "Le centre",
+					"surtitre": "",
+					"titre": "Un lieu de vie au cœur de Malpassé",
+					"sous_titre": "Depuis plus de 30 ans, le Centre Social de Malpassé accueille, écoute et accompagne les habitants du 13e arrondissement de Marseille autour de projets solidaires, éducatifs et conviviaux.",
+					"image": {
+						"$media": {
+							"file": "media/sections/hero-centre.jpg",
+							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
+							"filename": "hero-centre.jpg"
+						}
+					},
+					"bouton_label": "Rencontrer l'équipe",
+					"bouton_url": "/a-propos#equipe",
+					"bouton2_label": "Voir nos secteurs",
+					"bouton2_url": "/services"
 				}
 			},
 			{
@@ -2776,10 +3542,36 @@
 				"slug": "services",
 				"status": "published",
 				"data": {
-					"title": "Services",
-					"surtitre": "Services",
-					"titre": "Nos prestations",
-					"sous_titre": "Conception, fabrication et pose, pour les particuliers et les professionnels."
+					"title": "Activités",
+					"surtitre": "",
+					"titre": "Nos secteurs d'activité",
+					"sous_titre": "Découvrez nos secteurs : enfance, jeunesse, famille, services et vie de quartier. Activités régulières, responsables dédiés et prochains événements du centre.",
+					"bouton_label": "",
+					"bouton_url": "",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				}
+			},
+			{
+				"id": "partenaires",
+				"slug": "partenaires",
+				"status": "published",
+				"data": {
+					"title": "Partenaires",
+					"surtitre": "",
+					"titre": "Espace partenaires & réseau associatif",
+					"sous_titre": "Le Centre Social de Malpassé agit main dans la main avec les associations de quartier, les établissements scolaires et les institutions publiques pour renforcer les solidarités locales.",
+					"image": {
+						"$media": {
+							"file": "media/partenaires/partenaires-reseau.jpg",
+							"alt": "Habitants et associations réunis autour d'une table lors d'une rencontre citoyenne",
+							"filename": "partenaires-reseau.jpg"
+						}
+					},
+					"bouton_label": "Proposer un partenariat",
+					"bouton_url": "/contact",
+					"bouton2_label": "",
+					"bouton2_url": ""
 				}
 			},
 			{
@@ -2789,19 +3581,19 @@
 				"data": {
 					"title": "Home",
 					"surtitre": "Community centre · Malpassé, Marseille 13th",
-					"titre": "A place to meet and help each other in the heart of Malpassé",
-					"sous_titre": "Activities for children, young people, families and seniors, help with paperwork, outings: the community centre welcomes everyone in the neighbourhood.",
+					"titre": "Welcome to the Centre Social de Malpassé",
+					"sous_titre": "A place to meet, help each other and share, in the heart of the neighbourhood.",
 					"image": {
 						"$media": {
-							"file": "media/sections/hero-centre.jpg",
-							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
-							"filename": "hero-centre.jpg"
+							"file": "media/sections/hero-accueil.jpg",
+							"alt": "Un groupe de jeunes assis face à la mer, bras dessus bras dessous",
+							"filename": "hero-accueil.jpg"
 						}
 					},
-					"bouton_label": "Pre-register for an activity",
-					"bouton_url": "/agenda",
+					"bouton_label": "Discover the centre",
+					"bouton_url": "/a-propos",
 					"bouton2_label": "Contact us",
-					"bouton2_url": "/contact"
+					"bouton2_url": ""
 				},
 				"locale": "en",
 				"translationOf": "accueil"
@@ -2811,10 +3603,21 @@
 				"slug": "a-propos",
 				"status": "published",
 				"data": {
-					"title": "About",
-					"surtitre": "About",
-					"titre": "A team passionate about wood",
-					"sous_titre": "Three craftspeople, one workshop, the same high standards."
+					"title": "The centre",
+					"surtitre": "The centre",
+					"titre": "A place to live in the heart of Malpassé",
+					"sous_titre": "For more than 30 years, the Centre Social de Malpassé has welcomed, listened to and supported the residents of Marseille's 13th district through community, educational and friendly projects.",
+					"image": {
+						"$media": {
+							"file": "media/sections/hero-centre.jpg",
+							"alt": "L'équipe du centre social, souriante, dans une rue du quartier",
+							"filename": "hero-centre.jpg"
+						}
+					},
+					"bouton_label": "Meet the team",
+					"bouton_url": "/a-propos#equipe",
+					"bouton2_label": "See our sectors",
+					"bouton2_url": "/services"
 				},
 				"locale": "en",
 				"translationOf": "a-propos"
@@ -2824,13 +3627,41 @@
 				"slug": "services",
 				"status": "published",
 				"data": {
-					"title": "Services",
-					"surtitre": "Services",
-					"titre": "What we offer",
-					"sous_titre": "Design, making and installation, for private clients and businesses."
+					"title": "Our sectors",
+					"surtitre": "Our sectors",
+					"titre": "Our activity sectors",
+					"sous_titre": "Discover our sectors: childhood, youth, family, services and neighbourhood life. Regular activities, dedicated staff and upcoming events.",
+					"bouton_label": "",
+					"bouton_url": "",
+					"bouton2_label": "",
+					"bouton2_url": ""
 				},
 				"locale": "en",
 				"translationOf": "services"
+			},
+			{
+				"id": "partenaires:en",
+				"slug": "partenaires",
+				"status": "published",
+				"data": {
+					"title": "Partenaires",
+					"surtitre": "",
+					"titre": "Partners & community network",
+					"sous_titre": "The Centre Social de Malpassé works hand in hand with neighbourhood associations, schools and public institutions to strengthen local solidarity.",
+					"image": {
+						"$media": {
+							"file": "media/partenaires/partenaires-reseau.jpg",
+							"alt": "Habitants et associations réunis autour d'une table lors d'une rencontre citoyenne",
+							"filename": "partenaires-reseau.jpg"
+						}
+					},
+					"bouton_label": "Propose a partnership",
+					"bouton_url": "/contact",
+					"bouton2_label": "",
+					"bouton2_url": ""
+				},
+				"locale": "en",
+				"translationOf": "partenaires"
 			}
 		],
 		"services": [
@@ -2840,8 +3671,9 @@
 				"status": "published",
 				"data": {
 					"title": "Accompagnement à la scolarité",
-					"description": "Aide aux devoirs en petits groupes, jeux éducatifs et lecture, après l'école.",
-					"categorie": "L'enfance",
+					"description": "Aide aux devoirs en petits groupes, jeux éducatifs et lecture accompagnée par nos animateurs et bénévoles.",
+					"categorie": "Enfants",
+					"horaire": "Lundi & Jeudi • 16h30 - 18h00",
 					"accueil": true,
 					"ordre": 1,
 					"icone": "Livre",
@@ -2853,12 +3685,13 @@
 				"slug": "service-2",
 				"status": "published",
 				"data": {
-					"title": "Centre aéré et sorties",
-					"description": "Accueil de loisirs le mercredi et pendant les vacances : grands jeux, ateliers et sorties.",
-					"categorie": "L'enfance",
+					"title": "Atelier arts plastiques & poterie",
+					"description": "Expression créative, peinture, modelage et fabrication d'objets pour développer l'imagination.",
+					"categorie": "Enfants",
+					"horaire": "Mercredi • 14h00 - 16h30",
 					"accueil": true,
 					"ordre": 2,
-					"icone": "Soleil",
+					"icone": "Palette",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2867,12 +3700,13 @@
 				"slug": "service-3",
 				"status": "published",
 				"data": {
-					"title": "Espace jeunes (12–17 ans)",
-					"description": "Un lieu à eux : projets, débats, sorties et accompagnement des idées des jeunes.",
-					"categorie": "La jeunesse",
+					"title": "Accueil de loisirs & sorties",
+					"description": "Grands jeux collectifs, découvertes culturelles à Marseille et sorties aux calanques ou au parc.",
+					"categorie": "Enfants",
+					"horaire": "Vacances • 09h00 - 17h00",
 					"accueil": true,
 					"ordre": 3,
-					"icone": "Groupe",
+					"icone": "Soleil",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2881,12 +3715,13 @@
 				"slug": "service-4",
 				"status": "published",
 				"data": {
-					"title": "Sport et culture",
-					"description": "Tournois de quartier, ateliers artistiques et découvertes culturelles à Marseille.",
-					"categorie": "La jeunesse",
+					"title": "Espace jeunes",
+					"description": "Accueil libre, jeux, projets collectifs et écoute pour les 12-17 ans.",
+					"categorie": "Jeunesse",
+					"horaire": "Mardi au vendredi • 16h00 - 19h00",
 					"accueil": true,
 					"ordre": 4,
-					"icone": "Musique",
+					"icone": "Groupe",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2895,12 +3730,13 @@
 				"slug": "service-5",
 				"status": "published",
 				"data": {
-					"title": "Café des parents",
-					"description": "Un temps d'échange entre parents, avec des professionnels de la parentalité.",
-					"categorie": "La famille",
+					"title": "Sport et culture",
+					"description": "Tournois de quartier, ateliers vidéo, sorties culturelles et séjours.",
+					"categorie": "Jeunesse",
+					"horaire": "Mercredi • 14h00 - 17h00",
 					"accueil": true,
 					"ordre": 5,
-					"icone": "Café",
+					"icone": "Ballon (sport)",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2909,12 +3745,13 @@
 				"slug": "service-6",
 				"status": "published",
 				"data": {
-					"title": "Accompagnement des familles",
-					"description": "Un suivi dans la durée, sur plusieurs années, pour soutenir chaque famille dans ses projets.",
-					"categorie": "La famille",
+					"title": "Orientation & projets",
+					"description": "Aide à l'orientation, stages, CV et projets de jeunes accompagnés par l'équipe.",
+					"categorie": "Jeunesse",
+					"horaire": "Sur rendez-vous",
 					"accueil": true,
 					"ordre": 6,
-					"icone": "Main et cœur",
+					"icone": "Diplôme",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2923,12 +3760,13 @@
 				"slug": "service-7",
 				"status": "published",
 				"data": {
-					"title": "Aide administrative",
-					"description": "Aide aux démarches en ligne (CAF, santé, impôts…) et accompagnement pour vos dossiers.",
-					"categorie": "Les services",
+					"title": "Café des parents",
+					"description": "Un moment convivial pour échanger entre parents autour d'un café.",
+					"categorie": "Famille",
+					"horaire": "Mardi • 09h00 - 11h00",
 					"accueil": true,
 					"ordre": 7,
-					"icone": "Ordinateur",
+					"icone": "Café",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2937,12 +3775,13 @@
 				"slug": "service-8",
 				"status": "published",
 				"data": {
-					"title": "Cours de français",
-					"description": "Alphabétisation et français pour adultes, à l'oral comme à l'écrit, à votre rythme.",
-					"categorie": "Les services",
+					"title": "Sorties familiales",
+					"description": "Sorties à la mer, au musée ou à la montagne, à petit prix, pour toute la famille.",
+					"categorie": "Famille",
+					"horaire": "Samedi • selon le programme",
 					"accueil": true,
 					"ordre": 8,
-					"icone": "Diplôme",
+					"icone": "Soleil",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2951,9 +3790,10 @@
 				"slug": "service-9",
 				"status": "published",
 				"data": {
-					"title": "Accompagnement psychologique",
-					"description": "Écoute et soutien, en toute confidentialité.",
-					"categorie": "Les services",
+					"title": "Ateliers parents-enfants",
+					"description": "Jeux, cuisine et activités créatives à partager avec son enfant.",
+					"categorie": "Famille",
+					"horaire": "Mercredi • 10h00 - 11h30",
 					"accueil": true,
 					"ordre": 9,
 					"icone": "Cœur",
@@ -2965,12 +3805,13 @@
 				"slug": "service-10",
 				"status": "published",
 				"data": {
-					"title": "Fêtes et temps forts",
-					"description": "Fête du centre, repas partagés et événements ouverts à tout le quartier.",
-					"categorie": "La vie de quartier",
+					"title": "Aide aux démarches",
+					"description": "Accompagnement pour vos papiers : CAF, santé, logement, emploi.",
+					"categorie": "Services",
+					"horaire": "Lundi au vendredi • 09h00 - 12h00",
 					"accueil": true,
 					"ordre": 10,
-					"icone": "Étincelles",
+					"icone": "Documents (démarches)",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2979,12 +3820,73 @@
 				"slug": "service-11",
 				"status": "published",
 				"data": {
-					"title": "Ateliers et sorties seniors",
-					"description": "Ateliers conviviaux et sorties adaptées pour les seniors du quartier.",
-					"categorie": "La vie de quartier",
+					"title": "Cours de français",
+					"description": "Ateliers de français pour adultes, tous niveaux.",
+					"categorie": "Services",
+					"horaire": "Lundi & Jeudi • 14h00 - 16h00",
 					"accueil": true,
 					"ordre": 11,
-					"icone": "Sourire",
+					"icone": "Livre ouvert (lecture)",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-12",
+				"slug": "service-12",
+				"status": "published",
+				"data": {
+					"title": "Médiation numérique",
+					"description": "Aide pour utiliser un ordinateur, un smartphone et les sites administratifs.",
+					"categorie": "Services",
+					"horaire": "Mercredi • 14h00 - 17h00",
+					"accueil": true,
+					"ordre": 12,
+					"icone": "Ordinateur",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-13",
+				"slug": "service-13",
+				"status": "published",
+				"data": {
+					"title": "Fêtes et temps forts",
+					"description": "Fête du centre, repas partagés, carnaval : des moments pour se retrouver.",
+					"categorie": "Vie de quartier",
+					"horaire": "Toute l'année",
+					"accueil": true,
+					"ordre": 13,
+					"icone": "Étincelles",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-14",
+				"slug": "service-14",
+				"status": "published",
+				"data": {
+					"title": "Ateliers et sorties seniors",
+					"description": "Jeux, ateliers mémoire, sorties et repas pour rompre l'isolement.",
+					"categorie": "Vie de quartier",
+					"horaire": "Jeudi • 14h00 - 17h00",
+					"accueil": true,
+					"ordre": 14,
+					"icone": "Groupe",
+					"prix_type": "Pas de prix affiché"
+				}
+			},
+			{
+				"id": "service-15",
+				"slug": "service-15",
+				"status": "published",
+				"data": {
+					"title": "Projets d'habitants",
+					"description": "Vous avez une idée pour le quartier ? Nous vous aidons à la monter.",
+					"categorie": "Vie de quartier",
+					"horaire": "Sur rendez-vous",
+					"accueil": true,
+					"ordre": 15,
+					"icone": "Ampoule (idée)",
 					"prix_type": "Pas de prix affiché"
 				}
 			},
@@ -2994,8 +3896,9 @@
 				"status": "published",
 				"data": {
 					"title": "Homework support",
-					"description": "Homework help in small groups, educational games and reading after school.",
-					"categorie": "Childhood",
+					"description": "Homework help in small groups, educational games and reading with our youth workers and volunteers.",
+					"categorie": "Enfants",
+					"horaire": "Monday & Thursday • 4:30pm - 6pm",
 					"accueil": true,
 					"ordre": 1,
 					"icone": "Livre",
@@ -3009,12 +3912,13 @@
 				"slug": "service-2",
 				"status": "published",
 				"data": {
-					"title": "Holiday club and outings",
-					"description": "Leisure activities on Wednesdays and during the holidays: games, workshops and outings.",
-					"categorie": "Childhood",
+					"title": "Arts & pottery workshop",
+					"description": "Creative expression, painting, modelling and making objects to develop imagination.",
+					"categorie": "Enfants",
+					"horaire": "Wednesday • 2pm - 4:30pm",
 					"accueil": true,
 					"ordre": 2,
-					"icone": "Soleil",
+					"icone": "Palette",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3025,12 +3929,13 @@
 				"slug": "service-3",
 				"status": "published",
 				"data": {
-					"title": "Youth space (12–17)",
-					"description": "A place of their own: projects, debates, outings and support for young people’s ideas.",
-					"categorie": "Youth",
+					"title": "Holiday club & outings",
+					"description": "Big group games, cultural discoveries in Marseille and outings to the calanques or the park.",
+					"categorie": "Enfants",
+					"horaire": "Holidays • 9am - 5pm",
 					"accueil": true,
 					"ordre": 3,
-					"icone": "Groupe",
+					"icone": "Soleil",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3041,12 +3946,13 @@
 				"slug": "service-4",
 				"status": "published",
 				"data": {
-					"title": "Sport and culture",
-					"description": "Neighbourhood tournaments, art workshops and cultural discoveries in Marseille.",
-					"categorie": "Youth",
+					"title": "Youth space",
+					"description": "Drop-in time, games, group projects and someone to talk to for 12 to 17 year-olds.",
+					"categorie": "Jeunesse",
+					"horaire": "Tuesday to Friday • 4pm - 7pm",
 					"accueil": true,
 					"ordre": 4,
-					"icone": "Musique",
+					"icone": "Groupe",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3057,12 +3963,13 @@
 				"slug": "service-5",
 				"status": "published",
 				"data": {
-					"title": "Parents’ café",
-					"description": "A time for parents to talk together, with parenting professionals.",
-					"categorie": "Family",
+					"title": "Sport & culture",
+					"description": "Neighbourhood tournaments, video workshops, cultural outings and trips.",
+					"categorie": "Jeunesse",
+					"horaire": "Wednesday • 2pm - 5pm",
 					"accueil": true,
 					"ordre": 5,
-					"icone": "Café",
+					"icone": "Ballon (sport)",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3073,12 +3980,13 @@
 				"slug": "service-6",
 				"status": "published",
 				"data": {
-					"title": "Family support",
-					"description": "Long-term support, over several years, to help each family with its plans.",
-					"categorie": "Family",
+					"title": "Guidance & projects",
+					"description": "Help with guidance, internships, CVs and youth projects, supported by the team.",
+					"categorie": "Jeunesse",
+					"horaire": "By appointment",
 					"accueil": true,
 					"ordre": 6,
-					"icone": "Main et cœur",
+					"icone": "Diplôme",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3089,12 +3997,13 @@
 				"slug": "service-7",
 				"status": "published",
 				"data": {
-					"title": "Help with paperwork",
-					"description": "Help with online procedures (family benefits, health, taxes…) and with your files.",
-					"categorie": "Services",
+					"title": "Parents' café",
+					"description": "A friendly moment for parents to talk over a coffee.",
+					"categorie": "Famille",
+					"horaire": "Tuesday • 9am - 11am",
 					"accueil": true,
 					"ordre": 7,
-					"icone": "Ordinateur",
+					"icone": "Café",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3105,12 +4014,13 @@
 				"slug": "service-8",
 				"status": "published",
 				"data": {
-					"title": "French classes",
-					"description": "Literacy and French for adults, spoken and written, at your own pace.",
-					"categorie": "Services",
+					"title": "Family outings",
+					"description": "Low-cost trips to the sea, museums or the mountains for the whole family.",
+					"categorie": "Famille",
+					"horaire": "Saturday • see programme",
 					"accueil": true,
 					"ordre": 8,
-					"icone": "Diplôme",
+					"icone": "Soleil",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3121,9 +4031,10 @@
 				"slug": "service-9",
 				"status": "published",
 				"data": {
-					"title": "Psychological support",
-					"description": "Listening and support, in complete confidentiality.",
-					"categorie": "Services",
+					"title": "Parent-child workshops",
+					"description": "Games, cooking and creative activities to share with your child.",
+					"categorie": "Famille",
+					"horaire": "Wednesday • 10am - 11:30am",
 					"accueil": true,
 					"ordre": 9,
 					"icone": "Cœur",
@@ -3137,12 +4048,13 @@
 				"slug": "service-10",
 				"status": "published",
 				"data": {
-					"title": "Celebrations and events",
-					"description": "Centre party, shared meals and events open to the whole neighbourhood.",
-					"categorie": "Neighbourhood life",
+					"title": "Help with paperwork",
+					"description": "Support with your paperwork: family benefits, health, housing, employment.",
+					"categorie": "Services",
+					"horaire": "Monday to Friday • 9am - 12pm",
 					"accueil": true,
 					"ordre": 10,
-					"icone": "Étincelles",
+					"icone": "Documents (démarches)",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
@@ -3153,16 +4065,85 @@
 				"slug": "service-11",
 				"status": "published",
 				"data": {
-					"title": "Activities and outings for seniors",
-					"description": "Friendly workshops and adapted outings for the neighbourhood’s seniors.",
-					"categorie": "Neighbourhood life",
+					"title": "French lessons",
+					"description": "French workshops for adults, all levels.",
+					"categorie": "Services",
+					"horaire": "Monday & Thursday • 2pm - 4pm",
 					"accueil": true,
 					"ordre": 11,
-					"icone": "Sourire",
+					"icone": "Livre ouvert (lecture)",
 					"prix_type": "Pas de prix affiché"
 				},
 				"locale": "en",
 				"translationOf": "service-11"
+			},
+			{
+				"id": "service-12:en",
+				"slug": "service-12",
+				"status": "published",
+				"data": {
+					"title": "Digital support",
+					"description": "Help using a computer, a smartphone and government websites.",
+					"categorie": "Services",
+					"horaire": "Wednesday • 2pm - 5pm",
+					"accueil": true,
+					"ordre": 12,
+					"icone": "Ordinateur",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-12"
+			},
+			{
+				"id": "service-13:en",
+				"slug": "service-13",
+				"status": "published",
+				"data": {
+					"title": "Festivals & highlights",
+					"description": "Centre party, shared meals, carnival: moments to get together.",
+					"categorie": "Vie de quartier",
+					"horaire": "All year round",
+					"accueil": true,
+					"ordre": 13,
+					"icone": "Étincelles",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-13"
+			},
+			{
+				"id": "service-14:en",
+				"slug": "service-14",
+				"status": "published",
+				"data": {
+					"title": "Seniors' workshops & outings",
+					"description": "Games, memory workshops, outings and meals to break isolation.",
+					"categorie": "Vie de quartier",
+					"horaire": "Thursday • 2pm - 5pm",
+					"accueil": true,
+					"ordre": 14,
+					"icone": "Groupe",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-14"
+			},
+			{
+				"id": "service-15:en",
+				"slug": "service-15",
+				"status": "published",
+				"data": {
+					"title": "Residents' projects",
+					"description": "Got an idea for the neighbourhood? We help you make it happen.",
+					"categorie": "Vie de quartier",
+					"horaire": "By appointment",
+					"accueil": true,
+					"ordre": 15,
+					"icone": "Ampoule (idée)",
+					"prix_type": "Pas de prix affiché"
+				},
+				"locale": "en",
+				"translationOf": "service-15"
 			}
 		],
 		"chiffres": [
@@ -3171,9 +4152,9 @@
 				"slug": "chiffre-1",
 				"status": "published",
 				"data": {
-					"title": "d'expérience",
-					"valeur": "15",
-					"suffixe": " ans",
+					"title": "Habitants accueillis chaque année",
+					"valeur": "1 200",
+					"suffixe": "+",
 					"ordre": 1
 				}
 			},
@@ -3182,9 +4163,9 @@
 				"slug": "chiffre-2",
 				"status": "published",
 				"data": {
-					"title": "projets réalisés",
-					"valeur": "400",
-					"suffixe": "+",
+					"title": "Ateliers & activités hebdomadaires",
+					"valeur": "28",
+					"suffixe": "",
 					"ordre": 2
 				}
 			},
@@ -3193,9 +4174,9 @@
 				"slug": "chiffre-3",
 				"status": "published",
 				"data": {
-					"title": "note moyenne Google",
-					"valeur": "4,9",
-					"suffixe": "/5",
+					"title": "Professionnels à votre écoute",
+					"valeur": "14",
+					"suffixe": "",
 					"ordre": 3
 				}
 			},
@@ -3204,9 +4185,9 @@
 				"slug": "chiffre-4",
 				"status": "published",
 				"data": {
-					"title": "fabriqué en atelier",
-					"valeur": "100",
-					"suffixe": " %",
+					"title": "Bénévoles actifs du quartier",
+					"valeur": "45",
+					"suffixe": "",
 					"ordre": 4
 				}
 			},
@@ -3215,9 +4196,9 @@
 				"slug": "chiffre-1",
 				"status": "published",
 				"data": {
-					"title": "of experience",
-					"valeur": "15",
-					"suffixe": " years",
+					"title": "Residents welcomed each year",
+					"valeur": "1 200",
+					"suffixe": "+",
 					"ordre": 1
 				},
 				"locale": "en",
@@ -3228,9 +4209,9 @@
 				"slug": "chiffre-2",
 				"status": "published",
 				"data": {
-					"title": "projects completed",
-					"valeur": "400",
-					"suffixe": "+",
+					"title": "Weekly workshops & activities",
+					"valeur": "28",
+					"suffixe": "",
 					"ordre": 2
 				},
 				"locale": "en",
@@ -3241,9 +4222,9 @@
 				"slug": "chiffre-3",
 				"status": "published",
 				"data": {
-					"title": "average Google rating",
-					"valeur": "4,9",
-					"suffixe": "/5",
+					"title": "Professionals here for you",
+					"valeur": "14",
+					"suffixe": "",
 					"ordre": 3
 				},
 				"locale": "en",
@@ -3254,9 +4235,9 @@
 				"slug": "chiffre-4",
 				"status": "published",
 				"data": {
-					"title": "made in our workshop",
-					"valeur": "100",
-					"suffixe": "%",
+					"title": "Active local volunteers",
+					"valeur": "45",
+					"suffixe": "",
 					"ordre": 4
 				},
 				"locale": "en",
@@ -3447,15 +4428,10 @@
 				"slug": "membre-1",
 				"status": "published",
 				"data": {
-					"title": "Paul Martin",
-					"role": "Fondateur, menuisier",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-1.jpg",
-							"alt": "Paul Martin",
-							"filename": "equipe-1.jpg"
-						}
-					},
+					"title": "Nadia Benali",
+					"role": "Directrice du centre",
+					"bio": "Pilotage du projet social, relations avec les institutions et coordination générale.",
+					"disponibilite": "Sur rendez-vous • Lun - Ven",
 					"ordre": 1
 				}
 			},
@@ -3464,15 +4440,10 @@
 				"slug": "membre-2",
 				"status": "published",
 				"data": {
-					"title": "Sophie Bernard",
-					"role": "Conception et devis",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-2.jpg",
-							"alt": "Sophie Bernard",
-							"filename": "equipe-2.jpg"
-						}
-					},
+					"title": "Samira Khelifi",
+					"role": "Référente Familles",
+					"bio": "Cafés des parents, sorties familiales et accompagnement à la parentalité.",
+					"disponibilite": "Permanences Mar & Jeu matin",
 					"ordre": 2
 				}
 			},
@@ -3481,16 +4452,23 @@
 				"slug": "membre-3",
 				"status": "published",
 				"data": {
-					"title": "Lucas Petit",
-					"role": "Menuisier poseur",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-3.jpg",
-							"alt": "Lucas Petit",
-							"filename": "equipe-3.jpg"
-						}
-					},
+					"title": "Julien Morel",
+					"role": "Responsable Enfance & Jeunesse",
+					"bio": "Animation des accueils de loisirs, accompagnement scolaire et projets jeunes.",
+					"disponibilite": "Mercredi & vacances scolaires",
 					"ordre": 3
+				}
+			},
+			{
+				"id": "membre-4",
+				"slug": "membre-4",
+				"status": "published",
+				"data": {
+					"title": "Thomas Girard",
+					"role": "Accueil & Médiation numérique",
+					"bio": "Inscriptions aux activités, orientation et aide aux démarches administratives en ligne.",
+					"disponibilite": "Accueil continu Lun - Ven",
+					"ordre": 4
 				}
 			},
 			{
@@ -3498,15 +4476,10 @@
 				"slug": "membre-1",
 				"status": "published",
 				"data": {
-					"title": "Paul Martin",
-					"role": "Founder, joiner",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-1.jpg",
-							"alt": "Paul Martin",
-							"filename": "equipe-1.jpg"
-						}
-					},
+					"title": "Nadia Benali",
+					"role": "Centre director",
+					"bio": "Runs the social project, relations with institutions and overall coordination.",
+					"disponibilite": "By appointment • Mon - Fri",
 					"ordre": 1
 				},
 				"locale": "en",
@@ -3517,15 +4490,10 @@
 				"slug": "membre-2",
 				"status": "published",
 				"data": {
-					"title": "Sophie Bernard",
-					"role": "Design and quotes",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-2.jpg",
-							"alt": "Sophie Bernard",
-							"filename": "equipe-2.jpg"
-						}
-					},
+					"title": "Samira Khelifi",
+					"role": "Family officer",
+					"bio": "Parents' cafés, family outings and parenting support.",
+					"disponibilite": "Drop-in Tue & Thu mornings",
 					"ordre": 2
 				},
 				"locale": "en",
@@ -3536,19 +4504,320 @@
 				"slug": "membre-3",
 				"status": "published",
 				"data": {
-					"title": "Lucas Petit",
-					"role": "Joiner and installer",
-					"photo": {
-						"$media": {
-							"file": "media/sections/equipe-3.jpg",
-							"alt": "Lucas Petit",
-							"filename": "equipe-3.jpg"
-						}
-					},
+					"title": "Julien Morel",
+					"role": "Children & youth manager",
+					"bio": "Runs the holiday clubs, homework support and youth projects.",
+					"disponibilite": "Wednesdays & school holidays",
 					"ordre": 3
 				},
 				"locale": "en",
 				"translationOf": "membre-3"
+			},
+			{
+				"id": "membre-4:en",
+				"slug": "membre-4",
+				"status": "published",
+				"data": {
+					"title": "Thomas Girard",
+					"role": "Front desk & digital support",
+					"bio": "Activity registrations, guidance and help with online paperwork.",
+					"disponibilite": "Open all day Mon - Fri",
+					"ordre": 4
+				},
+				"locale": "en",
+				"translationOf": "membre-4"
+			}
+		],
+		"secteurs": [
+			{
+				"id": "secteur-enfants",
+				"slug": "enfants",
+				"status": "published",
+				"data": {
+					"title": "Secteur Enfants",
+					"nom_court": "L'enfance",
+					"pastille": "Secteur Enfants (6-11 ans)",
+					"categorie": "Enfants",
+					"icone": "Enfant",
+					"couleur": "Vert",
+					"description": "Un espace d'éveil, de jeu et d'apprentissage pour les enfants de 6 à 11 ans après l'école, le mercredi et pendant les vacances scolaires : accompagnement à la scolarité, ateliers artistiques, sportifs et sorties nature.",
+					"image": {
+						"$media": {
+							"file": "media/secteurs/secteur-enfants.jpg",
+							"alt": "Enfants et animatrice en atelier de peinture",
+							"filename": "secteur-enfants.jpg"
+						}
+					},
+					"responsable_nom": "Julien Morel",
+					"responsable_role": "Coordinateur Enfance",
+					"responsable_email": "enfance@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 70",
+					"bouton_label": "Inscrire mon enfant",
+					"bouton_url": "/contact",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "secteur-jeunesse",
+				"slug": "jeunesse",
+				"status": "published",
+				"data": {
+					"title": "Secteur Jeunesse",
+					"nom_court": "La jeunesse",
+					"pastille": "Secteur Jeunesse (12-17 ans)",
+					"categorie": "Jeunesse",
+					"icone": "Robot (jeunesse)",
+					"couleur": "Bleu",
+					"description": "Un espace pour les 12-17 ans : accueil libre, projets collectifs, sport, culture et accompagnement vers l'orientation, avec une équipe à l'écoute.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-3.jpg",
+							"alt": "Jeunes réunis autour d'un projet",
+							"filename": "evenement-3.jpg"
+						}
+					},
+					"responsable_nom": "Julien Morel",
+					"responsable_role": "Responsable Enfance & Jeunesse",
+					"responsable_email": "jeunesse@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 71",
+					"bouton_label": "Inscrire mon ado",
+					"bouton_url": "/contact",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "secteur-famille",
+				"slug": "famille",
+				"status": "published",
+				"data": {
+					"title": "Secteur Famille",
+					"nom_court": "La famille",
+					"pastille": "Secteur Famille",
+					"categorie": "Famille",
+					"icone": "Cœur",
+					"couleur": "Rose",
+					"description": "Cafés des parents, sorties familiales, ateliers parents-enfants et accompagnement à la parentalité : des temps pour se retrouver et s'entraider.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-enfants.jpg",
+							"alt": "Parents et enfants lors d'un atelier",
+							"filename": "evenement-enfants.jpg"
+						}
+					},
+					"responsable_nom": "Samira Khelifi",
+					"responsable_role": "Référente Familles",
+					"responsable_email": "familles@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 72",
+					"bouton_label": "Participer",
+					"bouton_url": "/contact",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "secteur-services",
+				"slug": "services",
+				"status": "published",
+				"data": {
+					"title": "Secteur Services",
+					"nom_court": "Les services",
+					"pastille": "Secteur Services",
+					"categorie": "Services",
+					"icone": "Documents (démarches)",
+					"couleur": "Jaune",
+					"description": "Aide aux démarches administratives, accès aux droits, cours de français et médiation numérique : l'accueil vous oriente et vous accompagne.",
+					"image": {
+						"$media": {
+							"file": "media/core/presentation-centre.jpg",
+							"alt": "L'équipe d'accueil du centre",
+							"filename": "presentation-centre.jpg"
+						}
+					},
+					"responsable_nom": "Thomas Girard",
+					"responsable_role": "Accueil & Médiation numérique",
+					"responsable_email": "accueil@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 67",
+					"bouton_label": "Prendre rendez-vous",
+					"bouton_url": "/contact",
+					"ordre": 4
+				}
+			},
+			{
+				"id": "secteur-vie-de-quartier",
+				"slug": "vie-de-quartier",
+				"status": "published",
+				"data": {
+					"title": "Secteur Vie de quartier",
+					"nom_court": "La vie de quartier",
+					"pastille": "Secteur Vie de quartier",
+					"categorie": "Vie de quartier",
+					"icone": "Maison",
+					"couleur": "Violet",
+					"description": "Fêtes, repas solidaires, sorties seniors et projets d'habitants : le centre fait vivre le quartier avec celles et ceux qui l'habitent.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "Habitants réunis lors d'une fête de quartier",
+							"filename": "evenement-quartier.jpg"
+						}
+					},
+					"responsable_nom": "Nadia Benali",
+					"responsable_role": "Directrice du centre",
+					"responsable_email": "direction@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 67",
+					"bouton_label": "Proposer un projet",
+					"bouton_url": "/contact",
+					"ordre": 5
+				}
+			},
+			{
+				"id": "secteur-enfants:en",
+				"slug": "enfants",
+				"status": "published",
+				"data": {
+					"title": "Children's sector",
+					"nom_court": "Childhood",
+					"pastille": "Children (6-11 years)",
+					"categorie": "Enfants",
+					"icone": "Enfant",
+					"couleur": "Vert",
+					"description": "A place to play, learn and grow for children aged 6 to 11 after school, on Wednesdays and during the holidays: homework support, art and sports workshops, and nature outings.",
+					"image": {
+						"$media": {
+							"file": "media/secteurs/secteur-enfants.jpg",
+							"alt": "Enfants et animatrice en atelier de peinture",
+							"filename": "secteur-enfants.jpg"
+						}
+					},
+					"responsable_nom": "Julien Morel",
+					"responsable_role": "Children's coordinator",
+					"responsable_email": "enfance@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 70",
+					"bouton_label": "Register my child",
+					"bouton_url": "/contact",
+					"ordre": 1
+				},
+				"locale": "en",
+				"translationOf": "secteur-enfants"
+			},
+			{
+				"id": "secteur-jeunesse:en",
+				"slug": "jeunesse",
+				"status": "published",
+				"data": {
+					"title": "Youth sector",
+					"nom_court": "Youth",
+					"pastille": "Youth (12-17 years)",
+					"categorie": "Jeunesse",
+					"icone": "Robot (jeunesse)",
+					"couleur": "Bleu",
+					"description": "A space for 12 to 17 year-olds: drop-in time, group projects, sport, culture and guidance support, with a team that listens.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-3.jpg",
+							"alt": "Jeunes réunis autour d'un projet",
+							"filename": "evenement-3.jpg"
+						}
+					},
+					"responsable_nom": "Julien Morel",
+					"responsable_role": "Children & youth manager",
+					"responsable_email": "jeunesse@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 71",
+					"bouton_label": "Register my teenager",
+					"bouton_url": "/contact",
+					"ordre": 2
+				},
+				"locale": "en",
+				"translationOf": "secteur-jeunesse"
+			},
+			{
+				"id": "secteur-famille:en",
+				"slug": "famille",
+				"status": "published",
+				"data": {
+					"title": "Family sector",
+					"nom_court": "Family",
+					"pastille": "Family",
+					"categorie": "Famille",
+					"icone": "Cœur",
+					"couleur": "Rose",
+					"description": "Parents' cafés, family outings, parent-child workshops and parenting support: time to meet and help each other.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-enfants.jpg",
+							"alt": "Parents et enfants lors d'un atelier",
+							"filename": "evenement-enfants.jpg"
+						}
+					},
+					"responsable_nom": "Samira Khelifi",
+					"responsable_role": "Family officer",
+					"responsable_email": "familles@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 72",
+					"bouton_label": "Take part",
+					"bouton_url": "/contact",
+					"ordre": 3
+				},
+				"locale": "en",
+				"translationOf": "secteur-famille"
+			},
+			{
+				"id": "secteur-services:en",
+				"slug": "services",
+				"status": "published",
+				"data": {
+					"title": "Services sector",
+					"nom_court": "Services",
+					"pastille": "Services",
+					"categorie": "Services",
+					"icone": "Documents (démarches)",
+					"couleur": "Jaune",
+					"description": "Help with paperwork, access to rights, French lessons and digital support: our front desk guides and supports you.",
+					"image": {
+						"$media": {
+							"file": "media/core/presentation-centre.jpg",
+							"alt": "L'équipe d'accueil du centre",
+							"filename": "presentation-centre.jpg"
+						}
+					},
+					"responsable_nom": "Thomas Girard",
+					"responsable_role": "Front desk & digital support",
+					"responsable_email": "accueil@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 67",
+					"bouton_label": "Book an appointment",
+					"bouton_url": "/contact",
+					"ordre": 4
+				},
+				"locale": "en",
+				"translationOf": "secteur-services"
+			},
+			{
+				"id": "secteur-vie-de-quartier:en",
+				"slug": "vie-de-quartier",
+				"status": "published",
+				"data": {
+					"title": "Neighbourhood life",
+					"nom_court": "Neighbourhood life",
+					"pastille": "Neighbourhood life",
+					"categorie": "Vie de quartier",
+					"icone": "Maison",
+					"couleur": "Violet",
+					"description": "Festivals, community meals, seniors' outings and residents' projects: the centre brings the neighbourhood to life with the people who live there.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "Habitants réunis lors d'une fête de quartier",
+							"filename": "evenement-quartier.jpg"
+						}
+					},
+					"responsable_nom": "Nadia Benali",
+					"responsable_role": "Centre director",
+					"responsable_email": "direction@centresocial-malpasse.fr",
+					"responsable_telephone": "04 91 21 45 67",
+					"bouton_label": "Suggest a project",
+					"bouton_url": "/contact",
+					"ordre": 5
+				},
+				"locale": "en",
+				"translationOf": "secteur-vie-de-quartier"
 			}
 		],
 		"etapes": [
@@ -3610,6 +4879,54 @@
 					"icone": "Maison",
 					"parcours": "principal",
 					"ordre": 5
+				}
+			},
+			{
+				"id": "valeur-1",
+				"slug": "valeur-1",
+				"status": "published",
+				"data": {
+					"title": "Solidarité",
+					"description": "Créer du lien entre générations et soutenir chacun dans les moments clés du quotidien.",
+					"icone": "Solidarité",
+					"parcours": "valeurs",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "valeur-2",
+				"slug": "valeur-2",
+				"status": "published",
+				"data": {
+					"title": "Dignité humaine",
+					"description": "Accueillir chaque personne sans jugement, dans le respect de son histoire et de sa culture.",
+					"icone": "Dignité",
+					"parcours": "valeurs",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "valeur-3",
+				"slug": "valeur-3",
+				"status": "published",
+				"data": {
+					"title": "Démocratie",
+					"description": "Encourager les habitants à prendre part aux décisions et à co-construire la vie du quartier.",
+					"icone": "Démocratie",
+					"parcours": "valeurs",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "valeur-4",
+				"slug": "valeur-4",
+				"status": "published",
+				"data": {
+					"title": "Proximité",
+					"description": "Rester un repère accessible au quotidien, ouvert sur la rue et les besoins concrets des familles.",
+					"icone": "Proximité (repère)",
+					"parcours": "valeurs",
+					"ordre": 4
 				}
 			},
 			{
@@ -3681,6 +4998,62 @@
 				},
 				"locale": "en",
 				"translationOf": "etape-5"
+			},
+			{
+				"id": "valeur-1:en",
+				"slug": "valeur-1",
+				"status": "published",
+				"data": {
+					"title": "Solidarity",
+					"description": "Building links between generations and supporting everyone at key moments in daily life.",
+					"icone": "Solidarité",
+					"parcours": "valeurs",
+					"ordre": 1
+				},
+				"locale": "en",
+				"translationOf": "valeur-1"
+			},
+			{
+				"id": "valeur-2:en",
+				"slug": "valeur-2",
+				"status": "published",
+				"data": {
+					"title": "Human dignity",
+					"description": "Welcoming everyone without judgement, respecting their story and culture.",
+					"icone": "Dignité",
+					"parcours": "valeurs",
+					"ordre": 2
+				},
+				"locale": "en",
+				"translationOf": "valeur-2"
+			},
+			{
+				"id": "valeur-3:en",
+				"slug": "valeur-3",
+				"status": "published",
+				"data": {
+					"title": "Democracy",
+					"description": "Encouraging residents to take part in decisions and shape neighbourhood life together.",
+					"icone": "Démocratie",
+					"parcours": "valeurs",
+					"ordre": 3
+				},
+				"locale": "en",
+				"translationOf": "valeur-3"
+			},
+			{
+				"id": "valeur-4:en",
+				"slug": "valeur-4",
+				"status": "published",
+				"data": {
+					"title": "Proximity",
+					"description": "Remaining an accessible landmark every day, open to the street and to families' real needs.",
+					"icone": "Proximité (repère)",
+					"parcours": "valeurs",
+					"ordre": 4
+				},
+				"locale": "en",
+				"translationOf": "valeur-4"
 			}
 		],
 		"photos": [
@@ -3903,156 +5276,172 @@
 		],
 		"partenaires": [
 			{
-				"id": "partenaire-1",
-				"slug": "partenaire-1",
+				"id": "partenaire-caf",
+				"slug": "partenaire-caf",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 1",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-1.png",
-							"alt": "Logo partenaire 1",
-							"filename": "partenaire-1.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "CAF des Bouches-du-Rhône",
+					"type": "Partenaire institutionnel",
+					"icone": "Institution",
+					"description": "Soutien au projet social, accompagnement des familles et financement des accueils de loisirs.",
+					"url": "",
 					"ordre": 1
 				}
 			},
 			{
-				"id": "partenaire-2",
-				"slug": "partenaire-2",
+				"id": "partenaire-ville",
+				"slug": "partenaire-ville",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 2",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-2.png",
-							"alt": "Logo partenaire 2",
-							"filename": "partenaire-2.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "Ville de Marseille (13e/14e)",
+					"type": "Collectivité",
+					"icone": "Mairie, collectivité",
+					"description": "Mise à disposition d'équipements sportifs et soutien aux événements de proximité.",
+					"url": "",
 					"ordre": 2
 				}
 			},
 			{
-				"id": "partenaire-3",
-				"slug": "partenaire-3",
+				"id": "partenaire-secours-populaire",
+				"slug": "partenaire-secours-populaire",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 3",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-3.png",
-							"alt": "Logo partenaire 3",
-							"filename": "partenaire-3.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "Secours Populaire Malpassé",
+					"type": "Association solidaire",
+					"icone": "Cœur",
+					"description": "Co-organisation de bourses aux vêtements, collectes solidaires et distributions alimentaires.",
+					"url": "",
 					"ordre": 3
 				}
 			},
 			{
-				"id": "partenaire-4",
-				"slug": "partenaire-4",
+				"id": "partenaire-bibliotheque",
+				"slug": "partenaire-bibliotheque",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 4",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-4.png",
-							"alt": "Logo partenaire 4",
-							"filename": "partenaire-4.png"
-						}
-					},
-					"description": "Courte présentation du partenaire.",
-					"url": "https://example.com",
+					"title": "Bibliothèque de Malpassé",
+					"type": "Culture & lecture",
+					"icone": "Livre ouvert (lecture)",
+					"description": "Heures du conte hebdomadaires, prêt de livres et ateliers d'écriture pour les enfants.",
+					"url": "",
 					"ordre": 4
 				}
 			},
 			{
-				"id": "partenaire-1:en",
-				"slug": "partenaire-1",
+				"id": "partenaire-sport",
+				"slug": "partenaire-sport",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 1",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-1.png",
-							"alt": "Logo partenaire 1",
-							"filename": "partenaire-1.png"
-						}
-					},
-					"description": "Short presentation of the partner.",
-					"url": "https://example.com",
+					"title": "Association Sportive 13",
+					"type": "Sport & jeunesse",
+					"icone": "Ballon (sport)",
+					"description": "Encadrement des tournois de quartier et séances sportives pour les 12-17 ans.",
+					"url": "",
+					"ordre": 5
+				}
+			},
+			{
+				"id": "partenaire-parentalite",
+				"slug": "partenaire-parentalite",
+				"status": "published",
+				"data": {
+					"title": "Réseau Parentalité 13",
+					"type": "Accompagnement",
+					"icone": "Main et cœur",
+					"description": "Interventions de psychologues et médiateurs familiaux lors des cafés des parents.",
+					"url": "",
+					"ordre": 6
+				}
+			},
+			{
+				"id": "partenaire-caf:en",
+				"slug": "partenaire-caf",
+				"status": "published",
+				"data": {
+					"title": "CAF des Bouches-du-Rhône",
+					"type": "Institutional partner",
+					"icone": "Institution",
+					"description": "Support for the social project, family support and funding for holiday clubs.",
+					"url": "",
 					"ordre": 1
 				},
 				"locale": "en",
-				"translationOf": "partenaire-1"
+				"translationOf": "partenaire-caf"
 			},
 			{
-				"id": "partenaire-2:en",
-				"slug": "partenaire-2",
+				"id": "partenaire-ville:en",
+				"slug": "partenaire-ville",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 2",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-2.png",
-							"alt": "Logo partenaire 2",
-							"filename": "partenaire-2.png"
-						}
-					},
-					"description": "Short presentation of the partner.",
-					"url": "https://example.com",
+					"title": "Ville de Marseille (13e/14e)",
+					"type": "Local authority",
+					"icone": "Mairie, collectivité",
+					"description": "Provides sports facilities and supports local events.",
+					"url": "",
 					"ordre": 2
 				},
 				"locale": "en",
-				"translationOf": "partenaire-2"
+				"translationOf": "partenaire-ville"
 			},
 			{
-				"id": "partenaire-3:en",
-				"slug": "partenaire-3",
+				"id": "partenaire-secours-populaire:en",
+				"slug": "partenaire-secours-populaire",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 3",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-3.png",
-							"alt": "Logo partenaire 3",
-							"filename": "partenaire-3.png"
-						}
-					},
-					"description": "Short presentation of the partner.",
-					"url": "https://example.com",
+					"title": "Secours Populaire Malpassé",
+					"type": "Solidarity association",
+					"icone": "Cœur",
+					"description": "Co-organises clothes swaps, collections and food distributions.",
+					"url": "",
 					"ordre": 3
 				},
 				"locale": "en",
-				"translationOf": "partenaire-3"
+				"translationOf": "partenaire-secours-populaire"
 			},
 			{
-				"id": "partenaire-4:en",
-				"slug": "partenaire-4",
+				"id": "partenaire-bibliotheque:en",
+				"slug": "partenaire-bibliotheque",
 				"status": "published",
 				"data": {
-					"title": "Partenaire 4",
-					"logo": {
-						"$media": {
-							"file": "media/partenaires/partenaire-4.png",
-							"alt": "Logo partenaire 4",
-							"filename": "partenaire-4.png"
-						}
-					},
-					"description": "Short presentation of the partner.",
-					"url": "https://example.com",
+					"title": "Bibliothèque de Malpassé",
+					"type": "Culture & reading",
+					"icone": "Livre ouvert (lecture)",
+					"description": "Weekly story times, book lending and writing workshops for children.",
+					"url": "",
 					"ordre": 4
 				},
 				"locale": "en",
-				"translationOf": "partenaire-4"
+				"translationOf": "partenaire-bibliotheque"
+			},
+			{
+				"id": "partenaire-sport:en",
+				"slug": "partenaire-sport",
+				"status": "published",
+				"data": {
+					"title": "Association Sportive 13",
+					"type": "Sport & youth",
+					"icone": "Ballon (sport)",
+					"description": "Runs neighbourhood tournaments and sports sessions for 12 to 17 year-olds.",
+					"url": "",
+					"ordre": 5
+				},
+				"locale": "en",
+				"translationOf": "partenaire-sport"
+			},
+			{
+				"id": "partenaire-parentalite:en",
+				"slug": "partenaire-parentalite",
+				"status": "published",
+				"data": {
+					"title": "Réseau Parentalité 13",
+					"type": "Support",
+					"icone": "Main et cœur",
+					"description": "Psychologists and family mediators take part in the parents' cafés.",
+					"url": "",
+					"ordre": 6
+				},
+				"locale": "en",
+				"translationOf": "partenaire-parentalite"
 			}
 		],
 		"articles": [
@@ -4731,60 +6120,24 @@
 		],
 		"evenements": [
 			{
-				"id": "portes-ouvertes",
-				"slug": "portes-ouvertes",
-				"status": "published",
-				"data": {
-					"title": "[Fête de quartier du printemps]",
-					"debut": "2027-03-13T09:00:00.000Z",
-					"fin": "2027-03-14T17:00:00.000Z",
-					"journee": false,
-					"resume": "[Exemple : musique, jeux pour les enfants et repas partagé dans la cour du centre.]",
-					"image": {
-						"$media": {
-							"file": "media/agenda/evenement-quartier.jpg",
-							"alt": "L'équipe du centre social dans le quartier",
-							"filename": "evenement-quartier.jpg"
-						}
-					},
-					"lieu": "",
-					"adresse": "",
-					"en_ligne": false,
-					"lien_inscription": "",
-					"complet": false,
-					"annule": false,
-					"description": [
-						{
-							"_type": "block",
-							"_key": "k0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "s0",
-									"text": "[Description complète : programme, horaires, public concerné, ce qu'il faut apporter…]",
-									"marks": []
-								}
-							]
-						}
-					],
-					"recurrence": "Non",
-					"inscription_site": false,
-					"dates_exclues": "",
-					"prix_type": "Gratuit"
-				}
-			},
-			{
 				"id": "atelier-initiation",
 				"slug": "atelier-initiation",
 				"status": "published",
 				"data": {
-					"title": "[Atelier créatif parents-enfants]",
-					"debut": "2027-01-09T13:00:00.000Z",
-					"fin": "2027-01-09T16:00:00.000Z",
 					"journee": false,
-					"resume": "[Exemple d'atelier qui revient tous les mois, avec pré-inscription sur le site et 8 places par date.]",
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Atelier créatif intergénérationnel",
+					"secteur": "Enfants",
+					"debut": "2027-01-13T13:30:00.000Z",
+					"fin": "2027-01-13T16:00:00.000Z",
+					"resume": "Création artistique et initiation numérique entre petits et grands dans une ambiance conviviale.",
 					"image": {
 						"$media": {
 							"file": "media/agenda/evenement-enfants.jpg",
@@ -4792,12 +6145,10 @@
 							"filename": "evenement-enfants.jpg"
 						}
 					},
-					"lieu": "[Salle polyvalente du centre]",
-					"adresse": "[Adresse du lieu]",
-					"en_ligne": false,
-					"lien_inscription": "",
-					"complet": false,
-					"annule": false,
+					"lieu": "Salle polyvalente",
+					"places": 8,
+					"recurrence_fin": "2027-12-31T12:00:00.000Z",
+					"dates_exclues": "",
 					"description": [
 						{
 							"_type": "block",
@@ -4808,18 +6159,244 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description complète de l'atelier.]",
+									"text": "Venez partager un moment de création artistique et d'initiation numérique entre petits et grands dans la grande salle polyvalente. Matériel fourni sur place et goûter offert à 16h15.",
 									"marks": []
 								}
 							]
 						}
-					],
-					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
-					"recurrence_fin": "2027-12-31T12:00:00.000Z",
-					"dates_exclues": "14/08/2027",
+					]
+				}
+			},
+			{
+				"id": "fete-du-centre",
+				"slug": "fete-du-centre",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
 					"inscription_site": true,
-					"places": 8,
-					"prix_type": "Gratuit"
+					"adresse": "",
+					"title": "Fête du centre & repas solidaire",
+					"secteur": "Famille",
+					"debut": "2027-01-23T10:30:00.000Z",
+					"fin": "2027-01-23T15:30:00.000Z",
+					"resume": "Journée festive avec musique, animations pour les enfants et grand buffet partagé dans la cour.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-fete.jpg",
+							"alt": "Grande table dressée pour un repas partagé",
+							"filename": "evenement-fete.jpg"
+						}
+					},
+					"lieu": "Cour du centre",
+					"places": 80,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Rendez-vous pour une journée festive avec musique, animations pour enfants et buffet partagé. Chacun peut apporter un plat à partager.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "bourse-aux-vetements",
+				"slug": "bourse-aux-vetements",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Bourse aux vêtements & sortie",
+					"secteur": "Famille",
+					"partenaire": "Secours Populaire Malpassé",
+					"debut": "2027-01-30T08:00:00.000Z",
+					"fin": "2027-01-30T12:00:00.000Z",
+					"resume": "Échange de vêtements d'hiver le matin suivi d'une sortie nature pour les familles l'après-midi.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-bourse.jpg",
+							"alt": "Habitants qui discutent autour d'une table",
+							"filename": "evenement-bourse.jpg"
+						}
+					},
+					"lieu": "Cour du Centre Social",
+					"places": 40,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Échange de vêtements d'hiver le matin, avec le Secours Populaire, suivi d'une grande sortie découverte pour les familles l'après-midi.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "soiree-projection",
+				"slug": "soiree-projection",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Soirée projection & débat citoyen",
+					"secteur": "Jeunesse",
+					"debut": "2027-02-05T17:30:00.000Z",
+					"fin": "2027-02-05T19:30:00.000Z",
+					"resume": "Court-métrage réalisé par les jeunes du secteur suivi d'un échange ouvert avec les habitants.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-numerique.jpg",
+							"alt": "Jeunes devant un ordinateur pendant un atelier",
+							"filename": "evenement-numerique.jpg"
+						}
+					},
+					"lieu": "Espace jeunesse",
+					"places": 40,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Projection du court-métrage réalisé par les jeunes du secteur Jeunesse, suivie d'un débat ouvert à tous les habitants.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "contes-ecoles",
+				"slug": "contes-ecoles",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Matinée contes & goûter des écoles",
+					"secteur": "Enfants",
+					"partenaire": "Bibliothèque de Malpassé",
+					"debut": "2027-02-10T09:00:00.000Z",
+					"fin": "2027-02-10T11:00:00.000Z",
+					"resume": "Lectures de contes par la bibliothèque du quartier, puis goûter avec les écoles voisines.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "Habitants réunis dans le quartier",
+							"filename": "evenement-quartier.jpg"
+						}
+					},
+					"lieu": "Espace jeunesse & lecture",
+					"places": 30,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Les bibliothécaires de Malpassé viennent lire des contes aux enfants des écoles du quartier. Un goûter suit la lecture.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "portes-ouvertes",
+				"slug": "portes-ouvertes",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Goûter de fin d'année des familles",
+					"secteur": "Famille",
+					"debut": "2027-02-17T14:00:00.000Z",
+					"fin": "2027-02-17T17:00:00.000Z",
+					"resume": "Spectacle de contes, chocolat chaud et moment convivial pour clôturer le trimestre.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Familles réunies autour d'une table",
+							"filename": "evenement-partenaires.jpg"
+						}
+					},
+					"lieu": "Salle polyvalente",
+					"places": 60,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Un spectacle de contes, du chocolat chaud et un moment convivial pour clôturer le trimestre en famille.",
+									"marks": []
+								}
+							]
+						}
+					]
 				}
 			},
 			{
@@ -4827,24 +6404,28 @@
 				"slug": "salon-habitat",
 				"status": "published",
 				"data": {
-					"title": "[Rencontre des partenaires du quartier]",
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": false,
+					"adresse": "",
+					"title": "Rencontre des partenaires du quartier",
+					"secteur": "Vie de quartier",
 					"debut": "2026-10-03T08:00:00.000Z",
-					"fin": "2026-10-05T16:00:00.000Z",
-					"journee": true,
-					"resume": "[Exemple d'événement passé : il n'apparaît plus dans « À venir ».]",
+					"fin": "2026-10-03T11:00:00.000Z",
+					"resume": "Exemple d'événement passé : il n'apparaît plus dans les événements à venir.",
 					"image": {
 						"$media": {
 							"file": "media/agenda/evenement-partenaires.jpg",
-							"alt": "Rencontre autour d'une table avec des associations du quartier",
+							"alt": "Partenaires réunis autour d'une table",
 							"filename": "evenement-partenaires.jpg"
 						}
 					},
-					"lieu": "[Cour du centre]",
-					"adresse": "[Adresse du salon]",
-					"en_ligne": false,
-					"lien_inscription": "",
-					"complet": false,
-					"annule": false,
+					"lieu": "Cour du centre",
 					"description": [
 						{
 							"_type": "block",
@@ -4855,74 +6436,33 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description de l'événement passé.]",
+									"text": "Rencontre annuelle des associations et institutions partenaires du quartier.",
 									"marks": []
 								}
 							]
 						}
-					],
-					"recurrence": "Non",
-					"dates_exclues": "",
-					"inscription_site": false
+					]
 				}
-			},
-			{
-				"id": "portes-ouvertes:en",
-				"slug": "open-house",
-				"status": "published",
-				"data": {
-					"title": "[Spring neighbourhood party]",
-					"debut": "2027-03-13T09:00:00.000Z",
-					"fin": "2027-03-14T17:00:00.000Z",
-					"journee": false,
-					"resume": "[Example: music, games for children and a shared meal in the centre’s courtyard.]",
-					"image": {
-						"$media": {
-							"file": "media/agenda/evenement-quartier.jpg",
-							"alt": "L'équipe du centre social dans le quartier",
-							"filename": "evenement-quartier.jpg"
-						}
-					},
-					"lieu": "",
-					"adresse": "",
-					"en_ligne": false,
-					"lien_inscription": "",
-					"complet": false,
-					"annule": false,
-					"description": [
-						{
-							"_type": "block",
-							"_key": "k0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "s0",
-									"text": "[Full description: programme, times, who it is for, what to bring…]",
-									"marks": []
-								}
-							]
-						}
-					],
-					"recurrence": "Non",
-					"inscription_site": false,
-					"dates_exclues": "",
-					"prix_type": "Gratuit"
-				},
-				"locale": "en",
-				"translationOf": "portes-ouvertes"
 			},
 			{
 				"id": "atelier-initiation:en",
 				"slug": "beginners-workshop",
 				"status": "published",
 				"data": {
-					"title": "[Parent-child creative workshop]",
-					"debut": "2027-01-09T13:00:00.000Z",
-					"fin": "2027-01-09T16:00:00.000Z",
 					"journee": false,
-					"resume": "[Example of a monthly workshop, with online pre-registration and 8 places per date.]",
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Intergenerational creative workshop",
+					"secteur": "Enfants",
+					"debut": "2027-01-13T13:30:00.000Z",
+					"fin": "2027-01-13T16:00:00.000Z",
+					"resume": "Art and a first taste of digital tools for young and old, in a friendly atmosphere.",
 					"image": {
 						"$media": {
 							"file": "media/agenda/evenement-enfants.jpg",
@@ -4930,12 +6470,10 @@
 							"filename": "evenement-enfants.jpg"
 						}
 					},
-					"lieu": "[Centre’s main hall]",
-					"adresse": "[Adresse du lieu]",
-					"en_ligne": false,
-					"lien_inscription": "",
-					"complet": false,
-					"annule": false,
+					"lieu": "Main hall",
+					"places": 8,
+					"recurrence_fin": "2027-12-31T12:00:00.000Z",
+					"dates_exclues": "",
 					"description": [
 						{
 							"_type": "block",
@@ -4946,45 +6484,285 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Full description of the workshop.]",
+									"text": "Come and share a creative moment and a first taste of digital tools, young and old together, in the centre's main hall. Materials provided and snack offered at 4:15pm.",
 									"marks": []
 								}
 							]
 						}
-					],
-					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
-					"recurrence_fin": "2027-12-31T12:00:00.000Z",
-					"dates_exclues": "14/08/2027",
-					"inscription_site": true,
-					"places": 8,
-					"prix_type": "Gratuit"
+					]
 				},
 				"locale": "en",
 				"translationOf": "atelier-initiation"
+			},
+			{
+				"id": "fete-du-centre:en",
+				"slug": "centre-party",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Centre party & community meal",
+					"secteur": "Famille",
+					"debut": "2027-01-23T10:30:00.000Z",
+					"fin": "2027-01-23T15:30:00.000Z",
+					"resume": "A festive day with music, activities for children and a big shared buffet in the courtyard.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-fete.jpg",
+							"alt": "Grande table dressée pour un repas partagé",
+							"filename": "evenement-fete.jpg"
+						}
+					},
+					"lieu": "Centre courtyard",
+					"places": 80,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "A festive day with music, children's activities and a shared buffet. Everyone can bring a dish to share.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"locale": "en",
+				"translationOf": "fete-du-centre"
+			},
+			{
+				"id": "bourse-aux-vetements:en",
+				"slug": "clothes-swap",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Clothes swap & outing",
+					"secteur": "Famille",
+					"partenaire": "Secours Populaire Malpassé",
+					"debut": "2027-01-30T08:00:00.000Z",
+					"fin": "2027-01-30T12:00:00.000Z",
+					"resume": "Winter clothes swap in the morning, followed by a nature outing for families in the afternoon.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-bourse.jpg",
+							"alt": "Habitants qui discutent autour d'une table",
+							"filename": "evenement-bourse.jpg"
+						}
+					},
+					"lieu": "Centre courtyard",
+					"places": 40,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Winter clothes swap in the morning with the Secours Populaire, followed by a big discovery outing for families in the afternoon.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"locale": "en",
+				"translationOf": "bourse-aux-vetements"
+			},
+			{
+				"id": "soiree-projection:en",
+				"slug": "screening-evening",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Screening & citizens' debate",
+					"secteur": "Jeunesse",
+					"debut": "2027-02-05T17:30:00.000Z",
+					"fin": "2027-02-05T19:30:00.000Z",
+					"resume": "A short film made by young people from the youth sector, followed by an open discussion with residents.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-numerique.jpg",
+							"alt": "Jeunes devant un ordinateur pendant un atelier",
+							"filename": "evenement-numerique.jpg"
+						}
+					},
+					"lieu": "Youth space",
+					"places": 40,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Screening of the short film made by the youth sector, followed by a debate open to all residents.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"locale": "en",
+				"translationOf": "soiree-projection"
+			},
+			{
+				"id": "contes-ecoles:en",
+				"slug": "school-storytelling",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "Storytelling morning & school snack",
+					"secteur": "Enfants",
+					"partenaire": "Bibliothèque de Malpassé",
+					"debut": "2027-02-10T09:00:00.000Z",
+					"fin": "2027-02-10T11:00:00.000Z",
+					"resume": "Stories read by the neighbourhood library, then a snack with nearby schools.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-quartier.jpg",
+							"alt": "Habitants réunis dans le quartier",
+							"filename": "evenement-quartier.jpg"
+						}
+					},
+					"lieu": "Youth & reading space",
+					"places": 30,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Librarians from Malpassé come to read stories to children from local schools. A snack follows.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"locale": "en",
+				"translationOf": "contes-ecoles"
+			},
+			{
+				"id": "portes-ouvertes:en",
+				"slug": "open-house",
+				"status": "published",
+				"data": {
+					"journee": false,
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": true,
+					"adresse": "",
+					"title": "End-of-term family snack",
+					"secteur": "Famille",
+					"debut": "2027-02-17T14:00:00.000Z",
+					"fin": "2027-02-17T17:00:00.000Z",
+					"resume": "Storytelling show, hot chocolate and a friendly moment to close the term.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Familles réunies autour d'une table",
+							"filename": "evenement-partenaires.jpg"
+						}
+					},
+					"lieu": "Main hall",
+					"places": 60,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "A storytelling show, hot chocolate and a friendly moment to close the term as a family.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"locale": "en",
+				"translationOf": "portes-ouvertes"
 			},
 			{
 				"id": "salon-habitat:en",
 				"slug": "home-show",
 				"status": "published",
 				"data": {
-					"title": "[Meeting of neighbourhood partners]",
-					"debut": "2026-10-03T08:00:00.000Z",
-					"fin": "2026-10-05T16:00:00.000Z",
-					"journee": true,
-					"resume": "[Example of a past event: it no longer appears under “Upcoming”.]",
-					"image": {
-						"$media": {
-							"file": "media/agenda/evenement-partenaires.jpg",
-							"alt": "Rencontre autour d'une table avec des associations du quartier",
-							"filename": "evenement-partenaires.jpg"
-						}
-					},
-					"lieu": "[Centre courtyard]",
-					"adresse": "[Adresse du salon]",
+					"journee": false,
 					"en_ligne": false,
 					"lien_inscription": "",
 					"complet": false,
 					"annule": false,
+					"recurrence": "Non",
+					"prix_type": "Gratuit",
+					"inscription_site": false,
+					"adresse": "",
+					"title": "Meeting of neighbourhood partners",
+					"secteur": "Vie de quartier",
+					"debut": "2026-10-03T08:00:00.000Z",
+					"fin": "2026-10-03T11:00:00.000Z",
+					"resume": "Example of a past event: it no longer appears under “Upcoming”.",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-partenaires.jpg",
+							"alt": "Partenaires réunis autour d'une table",
+							"filename": "evenement-partenaires.jpg"
+						}
+					},
+					"lieu": "Centre courtyard",
 					"description": [
 						{
 							"_type": "block",
@@ -4995,15 +6773,12 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description of the past event.]",
+									"text": "Annual meeting of the neighbourhood's partner associations and institutions.",
 									"marks": []
 								}
 							]
 						}
-					],
-					"recurrence": "Non",
-					"dates_exclues": "",
-					"inscription_site": false
+					]
 				},
 				"locale": "en",
 				"translationOf": "salon-habitat"
@@ -5083,11 +6858,25 @@
 		],
 		"reglages_sections": [
 			{
-				"id": "section-a-propos-histoire",
-				"slug": "a-propos-histoire",
+				"id": "section-centre-projet",
+				"slug": "centre-projet",
 				"status": "published",
 				"data": {
-					"title": "À propos — Texte (a-propos-histoire)",
+					"title": "Le centre — ProjetSocial (centre-projet)",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-centre-valeurs",
+				"slug": "centre-valeurs",
+				"status": "published",
+				"data": {
+					"title": "Le centre — Nos valeurs fondatrices",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5101,7 +6890,21 @@
 				"slug": "a-propos-equipe",
 				"status": "published",
 				"data": {
-					"title": "À propos — L'équipe",
+					"title": "Le centre — L'équipe du centre",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-a-propos-histoire",
+				"slug": "a-propos-histoire",
+				"status": "published",
+				"data": {
+					"title": "Le centre — Texte (a-propos-histoire)",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5115,7 +6918,7 @@
 				"slug": "a-propos-appel",
 				"status": "published",
 				"data": {
-					"title": "À propos — Appel à l'action (appel-devis)",
+					"title": "Le centre — Appel à l'action (appel-inscription)",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5129,7 +6932,7 @@
 				"slug": "contact-formulaire",
 				"status": "published",
 				"data": {
-					"title": "Contact — Formulaire de contact",
+					"title": "Nous contacter — Formulaire de contact",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5143,7 +6946,7 @@
 				"slug": "contact-horaires",
 				"status": "published",
 				"data": {
-					"title": "Contact — Horaires d'ouverture",
+					"title": "Nous contacter — Horaires d'ouverture",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5181,6 +6984,34 @@
 				}
 			},
 			{
+				"id": "section-accueil-secteurs",
+				"slug": "accueil-secteurs",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Comment pouvons-nous vous aider ?",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-accueil-agenda",
+				"slug": "accueil-agenda",
+				"status": "published",
+				"data": {
+					"title": "Accueil — La vie du centre",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
 				"id": "section-accueil-presentation",
 				"slug": "accueil-presentation",
 				"status": "published",
@@ -5195,25 +7026,11 @@
 				}
 			},
 			{
-				"id": "section-accueil-secteurs",
-				"slug": "accueil-secteurs",
+				"id": "section-accueil-services",
+				"slug": "accueil-services",
 				"status": "published",
 				"data": {
-					"title": "Accueil — Nos secteurs d'activité",
-					"afficher": true,
-					"surtitre": "",
-					"titre": "",
-					"intro": "",
-					"fond": "Couleur prévue par le design",
-					"couleur_fond": "#ffffff"
-				}
-			},
-			{
-				"id": "section-accueil-agenda",
-				"slug": "accueil-agenda",
-				"status": "published",
-				"data": {
-					"title": "Accueil — Les prochains événements",
+					"title": "Accueil — Nos activités",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5391,11 +7208,53 @@
 				}
 			},
 			{
+				"id": "section-partenaires-liste",
+				"slug": "partenaires-liste",
+				"status": "published",
+				"data": {
+					"title": "Espace partenaires — Nos partenaires engagés",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-partenaires-evenements",
+				"slug": "partenaires-evenements",
+				"status": "published",
+				"data": {
+					"title": "Espace partenaires — Prochains événements co-organisés",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-partenaires-appel",
+				"slug": "partenaires-appel",
+				"status": "published",
+				"data": {
+					"title": "Espace partenaires — Appel à l'action (partenaires-appel)",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
 				"id": "section-services-liste",
 				"slug": "services-liste",
 				"status": "published",
 				"data": {
-					"title": "Services — Services",
+					"title": "Nos secteurs d'activité — Services",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5409,7 +7268,7 @@
 				"slug": "services-faq",
 				"status": "published",
 				"data": {
-					"title": "Services — Questions fréquentes",
+					"title": "Nos secteurs d'activité — Questions fréquentes",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",
@@ -5423,7 +7282,7 @@
 				"slug": "services-appel",
 				"status": "published",
 				"data": {
-					"title": "Services — Appel à l'action (appel-devis)",
+					"title": "Nos secteurs d'activité — Appel à l'action (appel-inscription)",
 					"afficher": true,
 					"surtitre": "",
 					"titre": "",

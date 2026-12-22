@@ -53,6 +53,10 @@ export type Evenement = {
 	inscriptionSite: boolean;
 	/** Places par date (null = illimité) */
 	places: number | null;
+	/** Secteur (« Enfants »…) : pastille et filtres ; vide si aucun */
+	secteur: string;
+	/** Partenaire qui co-organise (« Secours Populaire Malpassé ») ; vide si aucun */
+	partenaire: string;
 };
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -106,6 +110,8 @@ function versEvenement(entry: { id: string; data: Data }, maintenant = Date.now(
 		prochaines,
 		inscriptionSite: !!d.inscription_site,
 		places: Number.isFinite(places) && places > 0 ? places : null,
+		secteur: str(d.secteur),
+		partenaire: str(d.partenaire),
 	};
 }
 
@@ -165,7 +171,7 @@ export function vignette(d: Date) {
 	};
 }
 
-/** « Samedi 13 mars 2027, 10h – 17h », « Du 13 au 14 mars 2027 », « Samedi 13 mars 2027 »… */
+/** « Samedi 13 mars 2027, 10h - 17h », « Du 13 au 14 mars 2027 », « Samedi 13 mars 2027 »… */
 export function quandTexte(e: Pick<Evenement, "debut" | "fin" | "journee">) {
 	const long = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
 	const premiereMaj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -177,11 +183,27 @@ export function quandTexte(e: Pick<Evenement, "debut" | "fin" | "journee">) {
 			? fmt({ day: "numeric" }).format(debut)
 			: fmt(memeAnnee ? { day: "numeric", month: "long" } : { day: "numeric", month: "long", year: "numeric" }).format(debut);
 		const texte = t("Du {debut} au {fin}", { debut: d1, fin: fmt({ day: "numeric", month: "long", year: "numeric" }).format(fin) });
-		return journee ? texte : `${texte}, ${heure(debut)} – ${heure(fin)}`;
+		return journee ? texte : `${texte}, ${heure(debut)} - ${heure(fin)}`;
 	}
 	const jour = premiereMaj(long.format(debut));
 	if (journee) return jour;
-	return fin ? `${jour}, ${heure(debut)} – ${heure(fin)}` : `${jour}, ${heure(debut)}`;
+	return fin ? `${jour}, ${heure(debut)} - ${heure(fin)}` : `${jour}, ${heure(debut)}`;
+}
+
+/** Version courte pour les listes : « Mercredi 14h30 - 17h » (jour de la semaine + heures) */
+export function jourEtHeures(e: Pick<Evenement, "debut" | "fin" | "journee">) {
+	const jour = fmt({ weekday: "long" }).format(e.debut);
+	const j = jour.charAt(0).toUpperCase() + jour.slice(1);
+	if (e.journee) return j;
+	return e.fin && jourCle(e.fin) === jourCle(e.debut) ? `${j} ${heure(e.debut)} - ${heure(e.fin)}` : `${j} ${heure(e.debut)}`;
+}
+
+/** Version courte avec la date : « Jeu. 12 nov • 14h30 - 17h » */
+export function dateCourte(e: Pick<Evenement, "debut" | "fin" | "journee">) {
+	const jour = fmt({ weekday: "long", day: "numeric", month: "long" }).format(e.debut);
+	const j = jour.charAt(0).toUpperCase() + jour.slice(1);
+	if (e.journee) return j;
+	return e.fin && jourCle(e.fin) === jourCle(e.debut) ? `${j} • ${heure(e.debut)} - ${heure(e.fin)}` : `${j} • ${heure(e.debut)}`;
 }
 
 // ── Fichier .ics (ajout au calendrier) ───────────────────────────────────────────

@@ -2,6 +2,8 @@
 /**
  * Mentions légales générées depuis admin › Informations de l'entreprise.
  * Modèle La Forge : le client complète et valide, il en reste responsable.
+ *   <MentionsLegales />            ← section seule (titres h2)
+ *   <MentionsLegales nu />         ← sans section, titres h3 : dans une carte (page « Informations légales »)
  */
 import { lien, t } from "../lib/langue";
 import { getInfos } from "../modules/infos/data";
@@ -10,11 +12,17 @@ const i = await getInfos();
 const l = i.legal;
 const manquant = (v: string) => v || t("[à compléter]");
 const editeur = manquant(l.raisonSociale || i.nomCommercial);
+interface Props { nu?: boolean }
+const { nu = false } = Astro.props;
+const H = nu ? "h3" : "h2";
+// Dans une carte : pas de <Section> autour
+const Enveloppe = nu ? Fragment : Section;
+const enveloppe = nu ? {} : { largeur: "etroit" as const };
 ---
 
-<Section largeur="etroit">
-	<div class="prose-forge">
-		<h2>{t("Éditeur du site")}</h2>
+<Enveloppe {...enveloppe}>
+	<div class:list={["prose-forge", nu && "prose-legale"]}>
+		<H>{t("Éditeur du site")}</H>
 		<p>
 			{t("Le site")} <strong>{Astro.url.host}</strong> {t("est édité par")} <strong>{editeur}</strong>{l.formeJuridique && <>, {l.formeJuridique}</>}{l.capital && <> {t("au capital de")} {l.capital}</>}.
 		</p>
@@ -27,13 +35,13 @@ const editeur = manquant(l.raisonSociale || i.nomCommercial);
 			{i.email && <li>{t("E-mail :")} <a href={`mailto:${i.email}`}>{i.email}</a></li>}
 		</ul>
 		<p>{t("Directeur·rice de la publication :")} {manquant(l.directeurPublication)}</p>
-		<h2>{t("Hébergement")}</h2>
+		<H>{t("Hébergement")}</H>
 		<p>{manquant(l.hebergeur)}</p>
-		<h2>{t("Conception et réalisation")}</h2>
+		<H>{t("Conception et réalisation")}</H>
 		<p>{t("La Forge — création digitale.")}</p>
-		<h2>{t("Propriété intellectuelle")}</h2>
+		<H>{t("Propriété intellectuelle")}</H>
 		<p>{t("L'ensemble des contenus de ce site (textes, images, logos) est la propriété de {editeur} ou de ses partenaires, sauf mention contraire. Toute reproduction sans autorisation est interdite.", { editeur })}</p>
-		<h2>{t("Données personnelles")}</h2>
-		<p>{t("Le traitement des données personnelles est détaillé dans la")} <a href={lien("/politique-de-confidentialite")}>{t("politique de confidentialité")}</a>.</p>
+		<H>{t("Données personnelles")}</H>
+		<p>{t("Le traitement des données personnelles est détaillé dans la")} <a href={nu ? "#confidentialite" : lien("/politique-de-confidentialite")}>{t("politique de confidentialité")}</a>.</p>
 	</div>
-</Section>
+</Enveloppe>

@@ -1,10 +1,19 @@
 ---
-/** Titre simple pour les pages sans en-tête (hero). Texte fixé dans le code. */
-interface Props { titre: string; intro?: string }
-const { titre, intro } = Astro.props;
+/**
+ * Titre de page sans photo (maquettes « Agenda », « Contact », « Mentions légales ») :
+ * bandeau dégradé crème → vert, grand titre et introduction. Texte fixé dans le code.
+ *   <TitrePage titre="Contact" intro="…" />
+ *   <TitrePage titre="Contact" degrade={false} />   ← sans bandeau (titre simple)
+ * Un contenu passé entre les balises s'affiche sous l'introduction (ex. pastilles d'ancres).
+ */
+interface Props { titre: string; intro?: string; degrade?: boolean }
+const { titre, intro, degrade = true } = Astro.props;
 ---
 
-<header class="conteneur pt-14 pb-2 md:pt-20">
-	<h1 class="text-4xl md:text-5xl">{titre}</h1>
-	{intro && <p class="mt-4 max-w-2xl text-lg text-attenue">{intro}</p>}
-</header>
+<div class:list={[degrade && "hero-degrade"]}>
+	<header class="conteneur pt-10 pb-10 md:pt-14 md:pb-14">
+		<h1 class="text-[2.3rem] leading-[1.08] md:text-[3.1rem]">{titre}</h1>
+		{intro && <p class="mt-3 max-w-2xl text-lg text-attenue">{intro}</p>}
+		<slot />
+	</header>
+</div>

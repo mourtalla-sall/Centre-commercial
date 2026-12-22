@@ -30,7 +30,7 @@ const maxW = { etroit: "max-w-3xl", normal: "", large: "max-w-none" }[largeur];
 	reglage?.afficher !== false && (
 		<section
 			id={anchor || undefined}
-			class:list={[fondClass, espacement === "reduit" ? "py-10 md:py-14" : "py-16 md:py-24", className]}
+			class:list={[fondClass, espacement === "reduit" ? "py-10 md:py-14" : "py-12 md:py-20", className]}
 			style={reglage?.style}
 			data-fond={reglage?.style ? "libre" : fond || "defaut"}
 		>

@@ -24,6 +24,8 @@
     "@astrojs/react": "^7.1.9",
     "@emdash-cms/plugin-color": "0.2.1",
     "@emdash-cms/plugin-forms": "^0.2.16",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "emdash": "^1.7.1",

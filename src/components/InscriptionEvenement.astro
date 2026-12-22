@@ -1,7 +1,8 @@
 ---
 /**
- * Bloc « Inscription » de la page d'un événement (module agenda) :
- * dates à venir avec places restantes, formulaire, message après envoi.
+ * Bloc « Réserver votre place » de la page d'un événement (module agenda, maquette « Agenda ») :
+ * dates à venir avec places restantes (événements qui se répètent), Nom, Prénom, « E-mail ou téléphone »,
+ * nombre de participants, message après envoi.
  * Le formulaire est envoyé à /agenda/<slug>/inscription (fonctionne sans JavaScript).
  */
 import { langue, lien, t } from "../lib/langue";
@@ -17,8 +18,10 @@ const { evenement: e, dates, ouvertes, retour } = Astro.props;
 
 const MESSAGES: Record<string, { texte: string; ok: boolean }> = {
 	ok: { texte: t("C'est noté, votre inscription est confirmée ! Vous allez recevoir un e-mail récapitulatif."), ok: true },
+	"ok-tel": { texte: t("C'est noté, votre réservation est confirmée ! L'équipe du centre pourra vous appeler en cas de changement."), ok: true },
+	"attente-tel": { texte: t("Cette date est complète : vous êtes sur la liste d'attente. L'équipe du centre vous appellera si une place se libère."), ok: true },
 	attente: { texte: t("Cette date est complète : vous êtes sur la liste d'attente. Si une place se libère, votre inscription sera confirmée automatiquement et vous serez prévenu·e par e-mail."), ok: true },
-	"erreur-champs": { texte: t("Merci de vérifier votre nom, votre e-mail et le nombre de personnes."), ok: false },
+	"erreur-champs": { texte: t("Merci de vérifier votre nom, votre e-mail ou téléphone et le nombre de participants."), ok: false },
 	"erreur-date": { texte: t("Cette date n'est plus disponible. Choisissez-en une autre."), ok: false },
 	ferme: { texte: t("Les inscriptions sont fermées pour cet événement."), ok: false },
 	erreur: { texte: t("Votre inscription n'a pas pu être enregistrée. Réessayez dans un instant, ou contactez-nous."), ok: false },
@@ -30,32 +33,33 @@ const placesTexte = (d: EtatDate) =>
 	d.restantes === null ? "" : d.complet ? t("complet — liste d'attente") : d.restantes > 1 ? t("{n} places restantes", { n: d.restantes }) : t("1 place restante");
 const toutComplet = dates.length > 0 && dates.every((d) => d.complet);
 /** Nombre de dates affichées avant « Voir les autres dates » */
-const VISIBLES = 4;
+const VISIBLES = 3;
 const premiereLibre = Math.max(0, dates.findIndex((d) => !d.complet));
+const champ = "w-full rounded-xl border border-[#8c96a3] bg-white px-4 py-2.5 text-texte placeholder:text-[#6b7280]";
+const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-bordure bg-white px-4 py-3 has-[:checked]:border-primaire has-[:checked]:bg-[#f2f6fb]";
 ---
 
-<section id="inscription" class="carte mt-12 scroll-mt-28 rounded-carte border border-bordure p-6 md:p-8" aria-labelledby="titre-inscription">
-	<h2 id="titre-inscription" class="text-2xl">{t("Je m'inscris")}</h2>
-	{e.prix && <p class="mt-1 text-attenue">{e.prix}</p>}
+<section id="inscription" class="scroll-mt-28 rounded-carte border border-bordure bg-[#f6f0e7] p-6 md:p-7" aria-labelledby="titre-inscription">
+	<h2 id="titre-inscription" class="text-[1.3rem]">{t("Réserver votre place")}</h2>
 
 	{message && (
-		<p class:list={["mt-5 rounded-carte p-4 font-semibold", message.ok ? "bg-primaire/10" : "bg-red-50 text-red-900"]} role={message.ok ? "status" : "alert"}>
+		<p class:list={["mt-4 rounded-xl p-4 font-medium", message.ok ? "bg-pastel-vert text-primaire" : "bg-red-50 text-red-900"]} role={message.ok ? "status" : "alert"}>
 			{message.texte}
 		</p>
 	)}
 
 	{
 		!ouvertes ? (
-			<p class="mt-5 text-attenue">{t("Les inscriptions sont fermées pour cet événement.")}</p>
+			<p class="mt-4 text-attenue">{t("Les inscriptions sont fermées pour cet événement.")}</p>
 		) : (
-			<form method="post" action={`/agenda/${e.slugPage}/inscription?langue=${langue()}`} class="mt-6 grid gap-5 sm:grid-cols-2">
+			<form method="post" action={`/agenda/${e.slugPage}/inscription?langue=${langue()}`} class="mt-5 grid gap-4 sm:grid-cols-2">
 				{dates.length > 1 ? (
 					<fieldset class="sm:col-span-2">
-						<legend class="mb-2 font-semibold">{t("Date")}</legend>
+						<legend class="mb-2 text-[0.95rem] font-medium text-primaire">{t("Date")}</legend>
 						<div class="grid gap-2">
 							{dates.map((d, i) => {
 								const ligne = (
-									<label class="flex cursor-pointer items-center justify-between gap-3 rounded-carte border border-bordure px-4 py-3 has-[:checked]:border-primaire has-[:checked]:bg-primaire/5">
+									<label class={ligneDate}>
 										<span class="flex items-center gap-3">
 											<input type="radio" name="date" value={d.occurrence.cle} checked={i === premiereLibre} class="accent-[var(--color-primaire)]" required />
 											{court(d)}
@@ -70,7 +74,7 @@ const premiereLibre = Math.max(0, dates.findIndex((d) => !d.complet));
 									<summary class="cursor-pointer py-2 text-sm font-semibold text-primaire">{t("Voir les {n} autres dates", { n: dates.length - VISIBLES })}</summary>
 									<div class="grid gap-2">
 										{dates.slice(VISIBLES).map((d, j) => (
-											<label class="flex cursor-pointer items-center justify-between gap-3 rounded-carte border border-bordure px-4 py-3 has-[:checked]:border-primaire has-[:checked]:bg-primaire/5">
+											<label class={ligneDate}>
 												<span class="flex items-center gap-3">
 													<input type="radio" name="date" value={d.occurrence.cle} checked={j + VISIBLES === premiereLibre} class="accent-[var(--color-primaire)]" required />
 													{court(d)}
@@ -84,43 +88,43 @@ const premiereLibre = Math.max(0, dates.findIndex((d) => !d.complet));
 						</div>
 					</fieldset>
 				) : (
-					<p class="sm:col-span-2">
+					<p class="sr-only">
 						<input type="hidden" name="date" value={dates[0]?.occurrence.cle} />
-						<span class="font-semibold">{dates[0] && court(dates[0])}</span>
-						{dates[0] && placesTexte(dates[0]) && <span class="ml-2 text-sm text-primaire">· {placesTexte(dates[0])}</span>}
+						<span>{dates[0] && court(dates[0])}{dates[0] && placesTexte(dates[0]) && ` · ${placesTexte(dates[0])}`}</span>
 					</p>
 				)}
 
 				<label class="grid gap-1.5">
-					<span class="font-semibold">{t("Nom et prénom")}</span>
-					<input name="nom" required minlength="2" maxlength="120" autocomplete="name" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
+					<span class="text-[0.95rem] font-medium text-primaire">{t("Nom")}</span>
+					<input name="nom" required minlength="2" maxlength="80" autocomplete="family-name" placeholder={t("Votre nom")} class={champ} />
 				</label>
 				<label class="grid gap-1.5">
-					<span class="font-semibold">{t("E-mail")}</span>
-					<input name="email" type="email" required maxlength="200" autocomplete="email" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
+					<span class="text-[0.95rem] font-medium text-primaire">{t("Prénom")}</span>
+					<input name="prenom" maxlength="60" autocomplete="given-name" placeholder={t("Votre prénom")} class={champ} />
 				</label>
-				<label class="grid gap-1.5">
-					<span class="font-semibold">{t("Téléphone")} <span class="font-normal text-attenue">{t("(facultatif)")}</span></span>
-					<input name="telephone" type="tel" maxlength="40" autocomplete="tel" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
+				<label class="grid gap-1.5 sm:col-span-2">
+					<span class="text-[0.95rem] font-medium text-primaire">{t("E-mail ou téléphone")}</span>
+					<input name="contact" required maxlength="200" autocomplete="email" placeholder={t("exemple@mail.fr")} aria-describedby="aide-contact" class={champ} />
+					<span id="aide-contact" class="text-sm text-attenue">{t("Avec un e-mail, vous recevez la confirmation et un lien pour annuler.")}</span>
 				</label>
-				<label class="grid gap-1.5">
-					<span class="font-semibold">{t("Nombre de personnes")}</span>
-					<select name="personnes" class="rounded-carte border border-bordure bg-transparent px-4 py-3">
-						{Array.from({ length: maxPersonnes }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
+				<label class="grid gap-1.5 sm:col-span-2">
+					<span class="text-[0.95rem] font-medium text-primaire">{t("Nombre de participants")}</span>
+					<select name="personnes" class={champ}>
+						{Array.from({ length: maxPersonnes }, (_, i) => <option value={i + 1}>{i === 0 ? t("1 participant") : t("{n} participants", { n: i + 1 })}</option>)}
 					</select>
 				</label>
 				{/* Champ piège pour les robots, invisible pour les visiteurs */}
 				<label class="absolute -left-[9999px]" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
 
-				<p class="text-sm text-attenue sm:col-span-2">
-					{t("Vos coordonnées servent uniquement à gérer votre inscription et à vous prévenir en cas de changement. Vous recevrez un e-mail avec un lien pour annuler si besoin.")}
-					<a href={lien("/politique-de-confidentialite")} class="underline">{t("Lire la politique de confidentialité")}</a>
-				</p>
 				<div class="sm:col-span-2">
-					<button type="submit" class="rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">
-						{toutComplet ? t("M'inscrire sur la liste d'attente") : t("Je m'inscris")}
+					<button type="submit" class="w-full rounded-bouton bg-cta px-6 py-3.5 font-medium text-white shadow-[0_8px_18px_-8px_rgba(191,82,57,0.7)] hover:bg-cta-fonce">
+						{toutComplet ? t("M'inscrire sur la liste d'attente") : t("Confirmer la réservation")}
 					</button>
 				</div>
+				<p class="text-sm text-attenue sm:col-span-2">
+					{t("Vos coordonnées servent uniquement à gérer votre réservation et à vous prévenir en cas de changement.")}{" "}
+					<a href={lien("/politique-de-confidentialite")} class="underline">{t("Lire la politique de confidentialité")}</a>
+				</p>
 			</form>
 		)
 	}

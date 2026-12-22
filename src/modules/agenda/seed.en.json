@@ -8,11 +8,12 @@
 	},
 	"content": {
 		"evenements": {
-			"portes-ouvertes": {
-				"slug": "open-house",
+			"atelier-initiation": {
+				"slug": "beginners-workshop",
 				"data": {
-					"title": "[Spring neighbourhood party]",
-					"resume": "[Example: music, games for children and a shared meal in the centre’s courtyard.]",
+					"title": "Intergenerational creative workshop",
+					"resume": "Art and a first taste of digital tools for young and old, in a friendly atmosphere.",
+					"lieu": "Main hall",
 					"description": [
 						{
 							"_type": "block",
@@ -23,7 +24,7 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Full description: programme, times, who it is for, what to bring…]",
+									"text": "Come and share a creative moment and a first taste of digital tools, young and old together, in the centre's main hall. Materials provided and snack offered at 4:15pm.",
 									"marks": []
 								}
 							]
@@ -31,12 +32,12 @@
 					]
 				}
 			},
-			"atelier-initiation": {
-				"slug": "beginners-workshop",
+			"fete-du-centre": {
+				"slug": "centre-party",
 				"data": {
-					"title": "[Parent-child creative workshop]",
-					"resume": "[Example of a monthly workshop, with online pre-registration and 8 places per date.]",
-					"lieu": "[Centre’s main hall]",
+					"title": "Centre party & community meal",
+					"resume": "A festive day with music, activities for children and a big shared buffet in the courtyard.",
+					"lieu": "Centre courtyard",
 					"description": [
 						{
 							"_type": "block",
@@ -47,7 +48,103 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Full description of the workshop.]",
+									"text": "A festive day with music, children's activities and a shared buffet. Everyone can bring a dish to share.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			"bourse-aux-vetements": {
+				"slug": "clothes-swap",
+				"data": {
+					"title": "Clothes swap & outing",
+					"resume": "Winter clothes swap in the morning, followed by a nature outing for families in the afternoon.",
+					"lieu": "Centre courtyard",
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Winter clothes swap in the morning with the Secours Populaire, followed by a big discovery outing for families in the afternoon.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			"soiree-projection": {
+				"slug": "screening-evening",
+				"data": {
+					"title": "Screening & citizens' debate",
+					"resume": "A short film made by young people from the youth sector, followed by an open discussion with residents.",
+					"lieu": "Youth space",
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Screening of the short film made by the youth sector, followed by a debate open to all residents.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			"contes-ecoles": {
+				"slug": "school-storytelling",
+				"data": {
+					"title": "Storytelling morning & school snack",
+					"resume": "Stories read by the neighbourhood library, then a snack with nearby schools.",
+					"lieu": "Youth & reading space",
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Librarians from Malpassé come to read stories to children from local schools. A snack follows.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			"portes-ouvertes": {
+				"slug": "open-house",
+				"data": {
+					"title": "End-of-term family snack",
+					"resume": "Storytelling show, hot chocolate and a friendly moment to close the term.",
+					"lieu": "Main hall",
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "A storytelling show, hot chocolate and a friendly moment to close the term as a family.",
 									"marks": []
 								}
 							]
@@ -58,9 +155,9 @@
 			"salon-habitat": {
 				"slug": "home-show",
 				"data": {
-					"title": "[Meeting of neighbourhood partners]",
-					"resume": "[Example of a past event: it no longer appears under “Upcoming”.]",
-					"lieu": "[Centre courtyard]",
+					"title": "Meeting of neighbourhood partners",
+					"resume": "Example of a past event: it no longer appears under “Upcoming”.",
+					"lieu": "Centre courtyard",
 					"description": [
 						{
 							"_type": "block",
@@ -71,7 +168,7 @@
 								{
 									"_type": "span",
 									"_key": "s0",
-									"text": "[Description of the past event.]",
+									"text": "Annual meeting of the neighbourhood's partner associations and institutions.",
 									"marks": []
 								}
 							]

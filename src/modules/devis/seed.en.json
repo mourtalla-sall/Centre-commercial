@@ -1,9 +1,7 @@
 {
 	"menus": {
 		"primary": {
-			"items": {
-				"/devis": "Quote"
-			}
+			"items": {}
 		}
 	}
 }

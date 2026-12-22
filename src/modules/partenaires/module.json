@@ -6,6 +6,10 @@
 		"core"
 	],
 	"components": [
-		"Partenaires.astro"
+		"Partenaires.astro",
+		"EvenementsPartenaires.astro"
+	],
+	"pages": [
+		"partenaires"
 	]
 }

@@ -1,0 +1,13 @@
+{
+	"id": "secteurs",
+	"label": "Secteurs",
+	"description": "Secteurs d'activité du centre (enfance, jeunesse…) : présentation, responsable, couleur, icône. Les activités régulières (Services) et les événements (Agenda) s'y rattachent par leur catégorie.",
+	"dependsOn": [
+		"core",
+		"sections"
+	],
+	"components": [
+		"Secteurs.astro",
+		"SecteursCartes.astro"
+	]
+}

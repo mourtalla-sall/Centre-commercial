@@ -94,7 +94,20 @@
 							"Lieu",
 							"Coche",
 							"Récompense",
-							"Étoile"
+							"Étoile",
+							"Livre ouvert (lecture)",
+							"Proximité (repère)",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
 						]
 					},
 					"defaultValue": "Aucune",
@@ -185,6 +198,54 @@
 					"icone": "Maison",
 					"parcours": "principal",
 					"ordre": 5
+				}
+			},
+			{
+				"id": "valeur-1",
+				"slug": "valeur-1",
+				"status": "published",
+				"data": {
+					"title": "Solidarité",
+					"description": "Créer du lien entre générations et soutenir chacun dans les moments clés du quotidien.",
+					"icone": "Solidarité",
+					"parcours": "valeurs",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "valeur-2",
+				"slug": "valeur-2",
+				"status": "published",
+				"data": {
+					"title": "Dignité humaine",
+					"description": "Accueillir chaque personne sans jugement, dans le respect de son histoire et de sa culture.",
+					"icone": "Dignité",
+					"parcours": "valeurs",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "valeur-3",
+				"slug": "valeur-3",
+				"status": "published",
+				"data": {
+					"title": "Démocratie",
+					"description": "Encourager les habitants à prendre part aux décisions et à co-construire la vie du quartier.",
+					"icone": "Démocratie",
+					"parcours": "valeurs",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "valeur-4",
+				"slug": "valeur-4",
+				"status": "published",
+				"data": {
+					"title": "Proximité",
+					"description": "Rester un repère accessible au quotidien, ouvert sur la rue et les besoins concrets des familles.",
+					"icone": "Proximité (repère)",
+					"parcours": "valeurs",
+					"ordre": 4
 				}
 			}
 		]

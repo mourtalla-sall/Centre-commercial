@@ -91,7 +91,20 @@
 							"Lieu",
 							"Coche",
 							"Récompense",
-							"Étoile"
+							"Étoile",
+							"Livre ouvert (lecture)",
+							"Proximité (repère)",
+							"Robot (jeunesse)",
+							"Documents (démarches)",
+							"Ballon (sport)",
+							"Institution",
+							"Mairie, collectivité",
+							"Maison simple (quartier)",
+							"Enfant",
+							"Famille",
+							"Solidarité",
+							"Démocratie",
+							"Dignité"
 						]
 					},
 					"defaultValue": "Aucune",

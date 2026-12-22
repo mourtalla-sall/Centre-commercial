@@ -9,40 +9,45 @@
 @import "tailwindcss";
 
 @theme {
-	/* Couleurs — Centre Social Malpassé (cahier des charges v1.1 : navy #1e3a8a / anthracite #1f2937) */
-	--color-fond: #faf8f4;
-	--color-texte: #1f2937;
-	--color-attenue: #4b5563;
-	--color-surface: #f1efe9;
-	--color-bordure: #e5e1d8;
-	--color-primaire: #1e3a8a;
-	--color-primaire-fonce: #172d6b;
+	/* Couleurs — Centre Social Malpassé, relevées sur les maquettes (dossier maquette/) */
+	--color-fond: #faf8f5;
+	--color-texte: #334155;
+	--color-attenue: #475569;
+	--color-surface: #f3efe8;
+	--color-bordure: #e9e3d8;
+	--color-primaire: #133b5c; /* bleu marine : titres, liens, éléments actifs */
+	--color-primaire-fonce: #0c2a43;
 	--color-primaire-texte: #ffffff;
-	--color-secondaire: #f4c04e; /* soulignés des titres, décorations */
+	--color-cta: #bf5239; /* terracotta des boutons (assombri par rapport à la maquette #d86b51 pour un contraste AA) */
+	--color-cta-fonce: #a3432d;
+	--color-cta-texte: #ffffff;
+	--color-secondaire: #f3bc43; /* soulignés jaunes des titres, décorations */
 	--color-secondaire-texte: #1f2937;
 	--color-carte: #ffffff; /* cartes et encadrés */
-	--color-carte-texte: #1f2937;
-	--color-carte-attenue: #4b5563;
-	--color-accent: #1f2937;
+	--color-carte-texte: #334155;
+	--color-carte-attenue: #475569;
+	--color-accent: #133b5c;
 	--color-accent-texte: #f8fafc;
+	--color-sauge: #d8e6da; /* pied de page */
+	--color-sauge-fonce: #b7d1bc;
 
-	/* Pastels des secteurs (onglets, pastilles, encadrés horaires) */
-	--color-pastel-vert: #e3efe8;
-	--color-pastel-bleu: #e1e9f7;
-	--color-pastel-rose: #f9e3dc;
-	--color-pastel-jaune: #fcefd2;
-	--color-pastel-violet: #ece6f6;
+	/* Pastels des secteurs (cartes, pastilles, encadrés horaires) */
+	--color-pastel-vert: #dcece3;
+	--color-pastel-bleu: #d8e5f3;
+	--color-pastel-rose: #f9dfd5;
+	--color-pastel-jaune: #fce7bd;
+	--color-pastel-violet: #e8e0f5;
 
-	/* Typographie : titres en gras, texte courant un peu plus grand (lisibilité seniors) */
-	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--font-titre: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	/* Typographie : Outfit (fichiers servis par le site, aucun appel à Google Fonts) */
+	--font-sans: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--font-titre: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
 	/* Formes */
-	--radius-carte: 1.25rem;
-	--radius-bouton: 0.75rem;
+	--radius-carte: 1.5rem;
+	--radius-bouton: 0.8rem;
 
 	/* Mise en page */
-	--container-site: 72rem;
+	--container-site: 74rem;
 }
 
 @layer base {
@@ -128,6 +133,11 @@
 	.prose-forge a { @apply text-primaire underline underline-offset-2; }
 	.prose-forge ul { @apply list-disc pl-6; }
 	.prose-forge ol { @apply list-decimal pl-6; }
+	/* Textes légaux dans une carte (page « Informations légales ») : intertitres discrets */
+	.prose-legale { @apply text-attenue; }
+	.prose-legale h2, .prose-legale h3 { @apply mt-7 text-[1.1rem] text-primaire; }
+	.prose-legale > :first-child { @apply mt-0; }
+	.prose-legale strong { @apply text-texte; }
 	.prose-forge blockquote { @apply border-l-4 border-primaire pl-4 italic text-attenue; }
 }
 
@@ -147,18 +157,45 @@
 		font-size: 0.9rem;
 	}
 
-	/* Apparence du formulaire (plugin Forms) : à adapter au design du client */
+	/* Apparence du formulaire (plugin Forms) — maquette « Contact » */
 	.forge-form .ec-form {
 		--ec-form-gap: 1.25rem;
-		--ec-form-field-border: 1px solid var(--color-bordure);
-		--ec-form-field-radius: 0.5rem;
-		--ec-form-field-padding: 0.75rem 1rem;
-		--ec-form-field-bg: var(--color-fond);
+		/* Bordure des champs assez foncée (contraste 3:1, RGAA 3.3) */
+		--ec-form-field-border: 1px solid #8c96a3;
+		--ec-form-field-radius: 0.75rem;
+		--ec-form-field-padding: 0.7rem 1rem;
+		--ec-form-field-bg: #fdfcfa;
 		--ec-form-help-color: var(--color-attenue);
-		--ec-form-submit-bg: var(--color-primaire);
-		--ec-form-submit-color: var(--color-primaire-texte);
+		--ec-form-submit-bg: var(--color-cta);
+		--ec-form-submit-color: #fff;
 		--ec-form-submit-radius: var(--radius-bouton);
-		--ec-form-submit-padding: 0.75rem 1.75rem;
+		--ec-form-submit-padding: 0.85rem 1.75rem;
+	}
+	.forge-form .ec-form-label {
+		font-weight: 500;
+		color: var(--color-primaire);
+	}
+	.forge-form .ec-form-input::placeholder { color: #6b7280; }
+	.forge-form textarea.ec-form-input { min-height: 7rem; }
+	.forge-form .ec-form-checkbox-label { font-size: 0.9rem; color: var(--color-attenue); align-items: flex-start; gap: 0.6rem; }
+	.forge-form .ec-form-submit {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		box-shadow: 0 8px 18px -8px rgb(191 82 57 / 0.7);
+	}
+	.forge-form .ec-form-submit:hover { background: var(--color-cta-fonce); }
+	/* Petit avion en papier (Phosphor « paper-plane-tilt ») après le texte du bouton */
+	.forge-form .ec-form-submit::after {
+		content: "";
+		width: 1.15em;
+		height: 1.15em;
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M227.32%2C28.68a16%2C16%2C0%2C0%2C0-15.66-4.08l-.15%2C0L19.57%2C82.84a16%2C16%2C0%2C0%2C0-2.49%2C29.8L102%2C154l41.3%2C84.87A15.86%2C15.86%2C0%2C0%2C0%2C157.74%2C248q.69%2C0%2C1.38-.06a15.88%2C15.88%2C0%2C0%2C0%2C14-11.51l58.2-191.94c0-.05%2C0-.1%2C0-.15A16%2C16%2C0%2C0%2C0%2C227.32%2C28.68ZM157.83%2C231.85l-.05.14%2C0-.07-40.06-82.3%2C48-48a8%2C8%2C0%2C0%2C0-11.31-11.31l-48%2C48L24.08%2C98.25l-.07%2C0%2C.14%2C0L216%2C40Z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+	}
+	/* Sur mobile, les champs « moitié » passent en pleine largeur */
+	@media (max-width: 40rem) {
+		.forge-form .ec-form-field--half { width: 100%; }
 	}
 
 /* Événement passé : image grisée, texte gardé lisible (contraste suffisant) */

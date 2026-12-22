@@ -1,41 +1,52 @@
 ---
 /**
- * En-tête de page (titre principal en <h1>).
+ * En-tête de page (titre principal en <h1>), maquettes « Accueil », « Le centre », « Partenaires »…
  * Contenu : admin › En-têtes de page › fiche `page`.
  *   <Hero page="accueil" />
+ *   <Hero page="services" />           ← sans photo : bandeau titre + texte (pages Activités, Agenda…)
+ *   <Hero page="services"><Pastilles … /></Hero>   ← contenu en plus sous le texte (boutons, filtres…)
  * Fond dégradé clair ; avec image : texte à gauche, photo arrondie à droite (en dessous sur mobile).
  */
 import { Image } from "emdash/ui";
 import { toParagraphs } from "../lib/text";
 import { getHero } from "../modules/sections/data";
 import Button from "./ui/Button.astro";
+import Etincelle from "./ui/Etincelle.astro";
 import { moduleActif } from "../lib/modules";
 
 // Module « sections » éteint (forge.config.json › actifs, ou MODULE_SECTIONS=false dans .env) : rien n'est affiché
 if (!moduleActif("sections")) return;
 
-interface Props { page: string; id?: string }
-const { page, id } = Astro.props;
+interface Props { page: string; id?: string; etincelle?: boolean }
+const { page, id, etincelle = true } = Astro.props;
 const h = await getHero(page);
+const aSlot = Astro.slots.has("default");
 ---
 
 {
 	h && (
-		<section id={id} class="hero-degrade border-b border-bordure">
-			<div class:list={["conteneur grid items-center gap-10 py-14 md:py-20", h.image && "lg:grid-cols-[1.05fr_1fr] lg:gap-14"]}>
-				<div class:list={[!h.image && "max-w-3xl"]}>
-					{h.surtitre && <p class="mb-4 inline-block rounded-full bg-pastel-bleu px-4 py-1.5 text-sm font-bold text-primaire">{h.surtitre}</p>}
-					<h1 class="text-4xl md:text-5xl lg:text-[3.4rem]">{h.titre}</h1>
-					{toParagraphs(h.sous_titre).map((p) => <p class="mt-6 max-w-xl text-lg text-attenue md:text-xl">{p}</p>)}
+		<section id={id} class="hero-degrade">
+			<div class:list={["conteneur grid items-center gap-8", h.image ? "py-8 md:py-14 lg:grid-cols-[1fr_1.02fr] lg:gap-16 lg:py-6" : "py-10 md:py-12"]}>
+				<div class:list={["relative", h.image && "lg:py-16"]}>
+					{h.surtitre && <p class="mb-4 inline-block rounded-full bg-pastel-bleu px-4 py-1.5 text-sm font-semibold text-primaire">{h.surtitre}</p>}
+					<h1 class:list={["relative max-w-[34rem] text-[2.1rem] leading-[1.08] tracking-[-0.03em] sm:text-5xl", h.image ? "lg:text-[3.6rem]" : "max-w-none lg:text-[3.4rem]"]}>
+						{h.titre}
+						{h.image && etincelle && <Etincelle class="absolute -top-7 ml-1 hidden size-12 md:inline" />}
+					</h1>
+					{toParagraphs(h.sous_titre).map((p) => <p class:list={["mt-4 text-lg text-attenue md:mt-5 md:text-xl", h.image ? "max-w-[32rem]" : "max-w-3xl"]}>{p}</p>)}
 					{(h.bouton_label || h.bouton2_label) && (
-						<div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-							<Button href={h.bouton_url} label={h.bouton_label} class="shadow-md" />
-							<Button href={h.bouton2_url} label={h.bouton2_label} variante="clair" class="border border-bordure shadow-sm" />
+						<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 md:mt-9">
+							<Button href={h.bouton_url} label={h.bouton_label} class="w-full sm:w-auto" />
+							<Button href={h.bouton2_url} label={h.bouton2_label} variante="clair" class="w-full sm:w-auto" />
 						</div>
 					)}
+					{aSlot && <div class="mt-7 md:mt-9"><slot /></div>}
 				</div>
 				{h.image && (
-					<Image image={h.image} class="aspect-[16/10] w-full rounded-[1.75rem] object-cover shadow-xl" loading="eager" fetchpriority="high" />
+					<div class="relative">
+						{etincelle && <Etincelle class="absolute -top-5 -right-1 hidden size-12 rotate-12 lg:block" couleur="var(--color-primaire)" />}
+						<Image image={h.image} class="aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-[0_24px_50px_-24px_rgb(19_59_92/0.45)] lg:aspect-[8/7] lg:rounded-[2rem]" loading="eager" fetchpriority="high" />
+					</div>
 				)}
 			</div>
 		</section>

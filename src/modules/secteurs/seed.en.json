@@ -1,0 +1,56 @@
+{
+	"content": {
+		"secteurs": {
+			"secteur-enfants": {
+				"data": {
+					"title": "Children's sector",
+					"nom_court": "Childhood",
+					"pastille": "Children (6-11 years)",
+					"description": "A place to play, learn and grow for children aged 6 to 11 after school, on Wednesdays and during the holidays: homework support, art and sports workshops, and nature outings.",
+					"responsable_role": "Children's coordinator",
+					"bouton_label": "Register my child"
+				}
+			},
+			"secteur-jeunesse": {
+				"data": {
+					"title": "Youth sector",
+					"nom_court": "Youth",
+					"pastille": "Youth (12-17 years)",
+					"description": "A space for 12 to 17 year-olds: drop-in time, group projects, sport, culture and guidance support, with a team that listens.",
+					"responsable_role": "Children & youth manager",
+					"bouton_label": "Register my teenager"
+				}
+			},
+			"secteur-famille": {
+				"data": {
+					"title": "Family sector",
+					"nom_court": "Family",
+					"pastille": "Family",
+					"description": "Parents' cafés, family outings, parent-child workshops and parenting support: time to meet and help each other.",
+					"responsable_role": "Family officer",
+					"bouton_label": "Take part"
+				}
+			},
+			"secteur-services": {
+				"data": {
+					"title": "Services sector",
+					"nom_court": "Services",
+					"pastille": "Services",
+					"description": "Help with paperwork, access to rights, French lessons and digital support: our front desk guides and supports you.",
+					"responsable_role": "Front desk & digital support",
+					"bouton_label": "Book an appointment"
+				}
+			},
+			"secteur-vie-de-quartier": {
+				"data": {
+					"title": "Neighbourhood life",
+					"nom_court": "Neighbourhood life",
+					"pastille": "Neighbourhood life",
+					"description": "Festivals, community meals, seniors' outings and residents' projects: the centre brings the neighbourhood to life with the people who live there.",
+					"responsable_role": "Centre director",
+					"bouton_label": "Suggest a project"
+				}
+			}
+		}
+	}
+}

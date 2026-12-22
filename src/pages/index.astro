@@ -1,21 +1,21 @@
 ---
 /**
- * Page d'accueil — Centre Social Malpassé (cahier des charges v1.1, § 04 « Accueil ») :
- *  présentation courte, aperçu des 5 secteurs en onglets, événements à venir,
- *  deux blocs distincts « Horaires d'ouverture » / « Permanences d'inscription »,
- *  mention « fermé exceptionnellement » (admin › Informations), bouton d'action principal.
+ * Page d'accueil — maquette « Accueil - Desktop / Mobile » (dossier maquette/) :
+ *  en-tête avec photo, « Comment pouvons-nous vous aider ? » (les 5 secteurs),
+ *  « La vie du centre » (prochains événements).
  * Le contenu de chaque composant est modifiable par le client dans l'admin.
  */
 import { descriptionHero } from "../lib/seo";
 import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
+import SecteursCartes from "../components/SecteursCartes.astro";
+import Agenda from "../components/Agenda.astro";
+// Autres blocs du template, non prévus sur la maquette de l'accueil (voir plus bas)
 import Services from "../components/Services.astro";
 import TexteImage from "../components/TexteImage.astro";
-import Agenda from "../components/Agenda.astro";
 import HorairesCentre from "../components/HorairesCentre.astro";
 import AppelAction from "../components/AppelAction.astro";
-// Autres blocs du template, non prévus au cahier des charges pour l'accueil (voir plus bas)
 import Etapes from "../components/Etapes.astro";
 import Chiffres from "../components/Chiffres.astro";
 import Galerie from "../components/Galerie.astro";
@@ -30,28 +30,18 @@ import CompteARebours from "../components/CompteARebours.astro";
 
 <Layout description={await descriptionHero("accueil")}>
 	<Hero page="accueil" />
-	<TexteImage texte="accueil-presentation" section="accueil-presentation" />
-	{/* Les 5 secteurs = les « Catégories » des activités (admin › Services) : un onglet par secteur */}
-	<Services
-		section="accueil-secteurs"
-		titre={t("Nos secteurs d'activité")}
-		intro={t("Choisissez un secteur pour découvrir ses activités.")}
-		accueil
-		prix={false}
-		duree={false}
-		lienTout="/services"
-		texteTout={t("Voir tous les secteurs")}
-		fond="alterne"
-	/>
-	<Agenda section="accueil-agenda" titre={t("Les prochains événements")} intro={t("Sorties, ateliers et fêtes : pré-inscrivez-vous en ligne.")} />
-	<HorairesCentre section="accueil-horaires" titre={t("Quand venir au centre ?")} fond="alterne" />
-	<AppelAction texte="appel-inscription" section="accueil-appel" />
+	<SecteursCartes section="accueil-secteurs" titre={t("Comment pouvons-nous vous aider ?")} />
+	<Agenda section="accueil-agenda" titre={t("La vie du centre")} texteTout={t("Voir toutes les actualités")} texteCourt={t("Tout voir")} />
 
 	{
 		/*
-		 * Blocs du template gardés en réserve (non demandés au cahier des charges pour l'accueil).
+		 * Blocs du template gardés en réserve (absents de la maquette de l'accueil).
 		 * Pour en afficher un, le sortir de ce commentaire.
 		 *
+		 * <TexteImage texte="accueil-presentation" section="accueil-presentation" />
+		 * <Services section="accueil-services" titre={t("Nos activités")} accueil prix={false} duree={false} lienTout="/services" />
+		 * <HorairesCentre section="accueil-horaires" titre={t("Quand venir au centre ?")} fond="alterne" />
+		 * <AppelAction texte="appel-inscription" section="accueil-appel" />
 		 * <CompteARebours section="accueil-offre" />
 		 * <Etapes section="accueil-etapes" titre={t("Votre projet, étape par étape")} />
 		 * <Chiffres section="accueil-chiffres" titre="" />

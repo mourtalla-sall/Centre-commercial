@@ -7,16 +7,18 @@
 				{
 					"id": "nom",
 					"type": "text",
-					"label": "Full name",
+					"label": "Last name",
 					"name": "nom",
+					"placeholder": "Your last name",
 					"required": true,
 					"width": "half"
 				},
 				{
-					"id": "telephone",
-					"type": "tel",
-					"label": "Phone",
-					"name": "telephone",
+					"id": "prenom",
+					"type": "text",
+					"label": "First name",
+					"name": "prenom",
+					"placeholder": "Your first name",
 					"required": false,
 					"width": "half"
 				},
@@ -25,14 +27,56 @@
 					"type": "email",
 					"label": "Email",
 					"name": "email",
+					"placeholder": "exemple@mail.fr",
 					"required": true,
-					"width": "full"
+					"width": "half"
+				},
+				{
+					"id": "telephone",
+					"type": "tel",
+					"label": "Phone",
+					"name": "telephone",
+					"placeholder": "06 00 00 00 00",
+					"required": false,
+					"width": "half"
+				},
+				{
+					"id": "objet",
+					"type": "select",
+					"label": "Subject of your request",
+					"name": "objet",
+					"required": true,
+					"width": "full",
+					"defaultValue": "renseignements",
+					"options": [
+						{
+							"label": "General information",
+							"value": "renseignements"
+						},
+						{
+							"label": "Signing up for an activity",
+							"value": "inscription"
+						},
+						{
+							"label": "Support with paperwork",
+							"value": "accompagnement"
+						},
+						{
+							"label": "Partnership proposal",
+							"value": "partenariat"
+						},
+						{
+							"label": "Other request",
+							"value": "autre"
+						}
+					]
 				},
 				{
 					"id": "message",
 					"type": "textarea",
-					"label": "Your message",
+					"label": "Message",
 					"name": "message",
+					"placeholder": "Tell us more about your request…",
 					"required": true,
 					"width": "full",
 					"validation": {
@@ -42,7 +86,7 @@
 				{
 					"id": "rgpd",
 					"type": "checkbox",
-					"label": "I agree that my data may be used to answer my request (see the privacy policy).",
+					"label": "I agree that my details are used only to answer my request, in accordance with the privacy policy.",
 					"name": "rgpd",
 					"required": true,
 					"width": "full"
@@ -57,6 +101,6 @@
 		"digestHour": 9,
 		"retentionDays": 1095,
 		"spamProtection": "honeypot",
-		"submitLabel": "Send"
+		"submitLabel": "Send the message"
 	}
 }

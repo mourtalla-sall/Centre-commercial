@@ -1,11 +1,57 @@
 ---
+/**
+ * Page « Informations légales & accessibilité » — maquette « Mentions légales » :
+ * bandeau avec pastilles d'ancres, puis trois cartes numérotées :
+ *   1. Mentions légales (admin › Informations de l'entreprise),
+ *   2. Politique de confidentialité (admin › Textes de page › « politique-confidentialite »),
+ *   3. Déclaration d'accessibilité (admin › Textes de page › « declaration-accessibilite »).
+ * Les pages séparées /politique-de-confidentialite et /accessibilite restent disponibles.
+ */
+import { PortableText } from "emdash/ui";
 import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import TitrePage from "../components/TitrePage.astro";
 import MentionsLegales from "../components/MentionsLegales.astro";
+import CarteLegale from "../components/ui/CarteLegale.astro";
+import { getTexte } from "../modules/core/data";
+
+const [confidentialite, accessibilite] = await Promise.all([getTexte("politique-confidentialite"), getTexte("declaration-accessibilite")]);
+const pastilles = [
+	{ ancre: "mentions", texte: t("Mentions légales"), fond: "bg-pastel-vert" },
+	...(confidentialite ? [{ ancre: "confidentialite", texte: t("Confidentialité (RGPD)"), fond: "bg-pastel-bleu" }] : []),
+	...(accessibilite ? [{ ancre: "accessibilite", texte: t("Déclaration d'accessibilité"), fond: "bg-pastel-jaune" }] : []),
+];
+let n = 0;
 ---
 
-<Layout title={t("Mentions légales")} description={t("Mentions légales du site : éditeur, hébergeur, propriété intellectuelle et responsabilité.")}>
-	<TitrePage titre={t("Mentions légales")} />
-	<MentionsLegales />
+<Layout title={t("Informations légales & accessibilité")} description={t("Mentions légales, politique de protection des données personnelles (RGPD) et déclaration d'accessibilité du site.")}>
+	<div class="hero-degrade">
+		<header class="conteneur max-w-[54rem] pt-10 pb-10 md:pt-14 md:pb-12">
+			<h1 class="text-[2.3rem] leading-[1.08] md:text-[3.1rem]">{t("Informations légales & accessibilité")}</h1>
+			<p class="mt-3 text-lg text-attenue">{t("Mentions légales obligatoires, politique de protection des données personnelles (RGPD) et déclaration d'accessibilité numérique du site.")}</p>
+			<nav class="mt-6" aria-label={t("Sur cette page")}>
+				<ul class="flex flex-wrap gap-3" role="list">
+					{pastilles.map((p) => (
+						<li><a href={`#${p.ancre}`} class:list={["inline-block rounded-full px-4 py-2 font-medium text-primaire hover:underline", p.fond]}>{p.texte}</a></li>
+					))}
+				</ul>
+			</nav>
+		</header>
+	</div>
+
+	<div class="conteneur grid max-w-[54rem] gap-8 py-10 md:py-14">
+		<CarteLegale id="mentions" numero={++n} titre={t("Mentions légales")}>
+			<MentionsLegales nu />
+		</CarteLegale>
+		{confidentialite && (
+			<CarteLegale id="confidentialite" numero={++n} titre={t("Politique de confidentialité (RGPD)")}>
+				<div class="prose-forge prose-legale"><PortableText value={confidentialite.contenu} /></div>
+			</CarteLegale>
+		)}
+		{accessibilite && (
+			<CarteLegale id="accessibilite" numero={++n} titre={t("Déclaration d'accessibilité")}>
+				<div class="prose-forge prose-legale"><PortableText value={accessibilite.contenu} /></div>
+			</CarteLegale>
+		)}
+	</div>
 </Layout>

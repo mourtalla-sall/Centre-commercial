@@ -3,7 +3,8 @@
  * Partenaires.
  * Contenu : admin › Partenaires.
  *   <Partenaires titre="Nos partenaires" />            ← bandeau de logos
- *   <Partenaires titre="…" cartes />                   ← cartes avec présentation
+ *   <Partenaires titre="…" cartes />                   ← cartes avec présentation (maquette « Espace partenaires »)
+ * Carte : logo (ou icône choisie si pas de logo), nom, type de partenaire, présentation.
  */
 import { t } from "../lib/langue";
 import { getSection } from "../lib/sections";
@@ -11,6 +12,7 @@ import { Image } from "emdash/ui";
 import { toParagraphs } from "../lib/text";
 import { getPartenaires } from "../modules/partenaires/data";
 import Section from "./ui/Section.astro";
+import IconeChoisie from "./ui/IconeChoisie.astro";
 import SectionHeader from "./ui/SectionHeader.astro";
 import { moduleActif } from "../lib/modules";
 
@@ -29,13 +31,20 @@ const r = await getSection(section);
 		<Section fond={fond} anchor={id} espacement={cartes ? "normal" : "reduit"} reglage={r}>
 			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} align={cartes ? "gauche" : "centre"} />
 			{cartes ? (
-				<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+				<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
 					{partenaires.map((p) => (
-						<li class="flex flex-col rounded-carte border border-bordure carte p-7">
-							{p.logo && <Image image={p.logo} class="h-14 w-auto self-start object-contain" />}
-							<h3 class="mt-5 text-xl">{p.title}</h3>
-							{toParagraphs(p.description).map((t) => <p class="mt-3 text-attenue">{t}</p>)}
-							{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 font-semibold text-primaire">{t("Visiter le site")}</a>}
+						<li class="flex flex-col rounded-carte border border-bordure/80 bg-carte p-6 ombre-carte">
+							<div class="flex items-center gap-4">
+								<span class="grid size-[4.5rem] shrink-0 place-items-center overflow-hidden rounded-2xl border border-bordure bg-white p-2 text-primaire">
+									{p.logo ? <Image image={p.logo} alt={t("Logo de {nom}", { nom: p.title })} class="max-h-full w-auto object-contain" /> : <IconeChoisie nom={p.icone && p.icone !== "Aucune" ? p.icone : "Poignée de main"} class="size-10" />}
+								</span>
+								<div class="min-w-0">
+									<h3 class="text-[1.1rem] leading-snug">{p.title}</h3>
+									{p.type && <p class="mt-0.5 text-[0.95rem] font-medium text-[#2e6b4f]">{p.type}</p>}
+								</div>
+							</div>
+							{toParagraphs(p.description).map((d) => <p class="mt-4 text-attenue">{d}</p>)}
+							{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-4 font-medium text-primaire underline underline-offset-4">{t("Visiter le site")}<span class="sr-only"> : {p.title}</span></a>}
 						</li>
 					))}
 				</ul>

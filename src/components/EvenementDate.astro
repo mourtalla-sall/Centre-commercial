@@ -1,12 +1,26 @@
 ---
-/** Vignette de date (jour + mois) d'un événement — module agenda. */
+/**
+ * Vignette de date « calendrier » (mois + jour), comme sur les maquettes — module agenda.
+ *   <EvenementDate debut={e.debut} />                    ← blanche (posée sur une photo)
+ *   <EvenementDate debut={e.debut} couleur="vert" />     ← pastel (listes)
+ */
 import { vignette } from "../modules/agenda/data";
-interface Props { debut: Date; class?: string }
-const { debut, class: className } = Astro.props;
+interface Props { debut: Date; class?: string; couleur?: "blanc" | "vert" | "bleu" | "rose" | "jaune" | "violet" }
+const { debut, class: className, couleur = "blanc" } = Astro.props;
 const v = vignette(debut);
+const fonds = {
+	blanc: ["bg-[#dfe6ee]", "bg-white"],
+	vert: ["bg-[#c9ddd1]", "bg-pastel-vert"],
+	bleu: ["bg-[#c3d4ea]", "bg-pastel-bleu"],
+	rose: ["bg-[#efcdc1]", "bg-pastel-rose"],
+	jaune: ["bg-[#f1d9a6]", "bg-pastel-jaune"],
+	violet: ["bg-[#d7cbec]", "bg-pastel-violet"],
+}[couleur];
 ---
 
-<span class:list={["flex w-16 shrink-0 flex-col items-center rounded-carte bg-primaire py-2 text-primaire-texte", className]} aria-hidden="true">
-	<span class="text-2xl leading-none font-bold">{v.jour}</span>
-	<span class="mt-1 text-xs font-semibold tracking-wide uppercase">{v.mois}</span>
+<span class:list={["relative flex w-[4.75rem] shrink-0 flex-col overflow-hidden rounded-2xl text-center text-primaire", fonds[1], className]} aria-hidden="true">
+	<span class="absolute -top-1 left-4 h-3 w-1.5 rounded-full bg-primaire"></span>
+	<span class="absolute -top-1 right-4 h-3 w-1.5 rounded-full bg-primaire"></span>
+	<span class:list={["pt-2.5 pb-0.5 text-[0.8rem] font-medium uppercase", fonds[0]]}>{v.mois}</span>
+	<span class="py-1 font-titre text-[1.75rem] leading-tight font-semibold">{v.jour}</span>
 </span>

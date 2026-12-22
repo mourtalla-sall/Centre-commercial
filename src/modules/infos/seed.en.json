@@ -7,12 +7,12 @@
 					"zone_intervention": "Malpassé neighbourhood, Marseille 13th district",
 					"horaires": [
 						{
-							"jours": "Monday – Friday",
-							"heures": "8:30am–12:30pm / 1:30pm–6:30pm"
+							"jours": "Monday - Friday",
+							"heures": "8:30am - 12:30pm / 1:30pm - 6:30pm"
 						},
 						{
 							"jours": "Saturday (depending on events)",
-							"heures": "9am–5pm"
+							"heures": "9am - 5pm"
 						},
 						{
 							"jours": "Sunday",
@@ -25,15 +25,17 @@
 					"permanences": [
 						{
 							"jours": "Tuesday and Thursday",
-							"heures": "9am–12pm"
+							"heures": "9am - 12pm"
 						},
 						{
 							"jours": "Wednesday",
-							"heures": "2pm–5:30pm"
+							"heures": "2pm - 5:30pm"
 						}
 					],
 					"permanences_note": "Final registrations are made at the reception desk. Membership: €2 per year, valid from 1 September to 31 August.",
-					"fermeture_exceptionnelle": ""
+					"fermeture_exceptionnelle": "",
+					"quartier": "Malpassé neighbourhood - 13013",
+					"acces": "Malpassé metro (Line 1) • Bus 37, 38"
 				}
 			}
 		}

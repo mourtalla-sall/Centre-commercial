@@ -3,18 +3,19 @@
 		"primary": {
 			"label": "Main navigation",
 			"items": {
-				"/": "Home",
 				"/a-propos": "The centre",
-				"/services": "Our sectors",
-				"/contact": "Contact"
+				"/services": "Activities",
+				"/agenda": "Events",
+				"/partenaires": "Partners",
+				"/contact": "Contact us"
 			}
 		},
 		"footer": {
 			"label": "Footer — legal links",
 			"items": {
 				"/mentions-legales": "Legal notice",
-				"/politique-de-confidentialite": "Privacy policy",
-				"/accessibilite": "Accessibility"
+				"/mentions-legales#confidentialite": "Privacy",
+				"/mentions-legales#accessibilite": "Accessibility"
 			}
 		}
 	},
@@ -100,19 +101,8 @@
 			"contact-intro": {
 				"data": {
 					"title": "Contact — Introduction",
-					"titre": "Contact us",
-					"contenu": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "A question, a project? Write to us, we reply within 48 hours."
-								}
-							]
-						}
-					]
+					"titre": "Send us a message",
+					"contenu": []
 				}
 			},
 			"politique-confidentialite": {
@@ -387,6 +377,63 @@
 							]
 						}
 					]
+				}
+			},
+			"centre-projet": {
+				"data": {
+					"titre": "Our social project",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Approved by the Family Allowance Fund (CAF) and supported by the City of Marseille, the Centre Social de Malpassé is a local facility run by an association of residents and volunteers.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Every week, our premises host workshops for children, a space for young people, drop-in help with paperwork and festive events open to the whole neighbourhood.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			"partenaires-appel": {
+				"data": {
+					"titre": "Do you represent an association or an institution?",
+					"contenu": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "Contact our management to build a joint project, co-run a workshop or take part in neighbourhood events: partenariats@centresocial-malpasse.fr • 04 91 21 45 68.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"bouton_label": "Write to the partnerships team"
 				}
 			}
 		}

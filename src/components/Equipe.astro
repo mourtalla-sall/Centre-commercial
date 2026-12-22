@@ -1,8 +1,9 @@
 ---
 /**
- * Membres de l'équipe.
+ * Membres de l'équipe (maquette « Le centre › L'équipe du centre ») :
+ * carte avec photo ou initiales, nom, fonction, présentation, disponibilité.
  * Contenu : admin › Équipe.
- *   <Equipe titre="L'équipe" />
+ *   <Equipe titre="L'équipe du centre" lien="/contact" lienTexte="Contacter l'équipe" />
  */
 import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
@@ -15,24 +16,30 @@ import { moduleActif } from "../lib/modules";
 // Module « sections » éteint (forge.config.json › actifs, ou MODULE_SECTIONS=false dans .env) : rien n'est affiché
 if (!moduleActif("sections")) return;
 
-interface Props { titre?: string; intro?: string; fond?: string; id?: string; section?: string }
-const { titre, intro, fond, id, section } = Astro.props;
+interface Props { titre?: string; intro?: string; lien?: string; lienTexte?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, lien, lienTexte, fond, id, section } = Astro.props;
 const membres = await getEquipe();
 const r = await getSection(section);
-
+const initiales = (nom: string) => nom.split(/\s+/).filter(Boolean).slice(0, 2).map((m) => m[0]).join("").toUpperCase();
+const pastilles = ["bg-pastel-vert", "bg-pastel-rose", "bg-pastel-bleu", "bg-pastel-jaune"];
 ---
 
 {
 	membres.length > 0 && (
 		<Section fond={fond} anchor={id} reglage={r}>
-			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
-			<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
-				{membres.map((m) => (
-					<li>
-						{m.photo && <Image image={m.photo} class="aspect-square w-full rounded-carte object-cover" />}
-						<h3 class="mt-5 text-xl">{m.title}</h3>
-						{m.role && <p class="text-primaire">{m.role}</p>}
-						{toParagraphs(m.bio).map((p) => <p class="mt-3 opacity-80">{p}</p>)}
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} etincelle lien={lien} lienTexte={lienTexte} />
+			<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+				{membres.map((m, i) => (
+					<li class="flex flex-col rounded-carte border border-bordure/80 bg-carte p-6 ombre-carte">
+						{m.photo ? (
+							<Image image={m.photo} alt="" class="size-14 rounded-full object-cover" />
+						) : (
+							<span class:list={["grid size-14 place-items-center rounded-full font-bold text-primaire", pastilles[i % 4]]} aria-hidden="true">{initiales(m.title)}</span>
+						)}
+						<h3 class="mt-5 text-[1.15rem]">{m.title}</h3>
+						{m.role && <p class="mt-0.5 font-medium text-[#2e6b4f]">{m.role}</p>}
+						{toParagraphs(m.bio).map((p) => <p class="mt-3 text-attenue">{p}</p>)}
+						{m.disponibilite && <p class="mt-auto pt-4 text-sm font-medium text-attenue">{m.disponibilite}</p>}
 					</li>
 				))}
 			</ul>

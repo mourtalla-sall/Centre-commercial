@@ -6,6 +6,7 @@
 		"infos",
 		"maintenance",
 		"sections",
+		"secteurs",
 		"etapes",
 		"galerie",
 		"partenaires",
@@ -33,7 +34,8 @@
 		"agenda": true,
 		"newsletter": true,
 		"bandeau": true,
-		"cookies": true
+		"cookies": true,
+		"secteurs": true
 	},
 	"maintenance": {
 		"email": ""

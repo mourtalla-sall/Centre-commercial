@@ -1,111 +1,117 @@
 ---
+/**
+ * Pied de page (maquettes) : fond sauge avec vagues, logo et nom, coordonnées, petite carte du quartier,
+ * réseaux sociaux, liens légaux et bouton « Télécharger le programme (PDF) ».
+ * Contenu : admin › Informations de l'entreprise (coordonnées, réseaux, programme PDF, libellé de la carte)
+ * et Menus › Menu du pied de page (liens légaux).
+ */
+import { Image } from "emdash/ui";
 import { lien, t } from "../lib/langue";
 import type { Site } from "../lib/site";
 import type { Infos } from "../modules/infos/data";
 import { hasModule } from "../lib/modules";
 import Icon from "./ui/Icon.astro";
+import CarteQuartier from "./ui/CarteQuartier.astro";
 interface Props {
 	site: Site;
 	infos: Infos | null;
+	logo?: Record<string, any> | string | null;
 }
-const { site, infos } = Astro.props;
-const year = new Date().getFullYear();
+const { site, infos, logo } = Astro.props;
+const nom = infos?.nomCommercial || site.title;
+const coupe = nom.match(/^(.*?)\s+(de|du|des)\s+(.*)$/i);
+const ICONES_RESEAUX: Record<string, string> = {
+	facebook: "facebook-logo",
+	instagram: "instagram-logo",
+	linkedin: "linkedin-logo",
+	tiktok: "tiktok-logo",
+	snapchat: "snapchat-logo",
+	youtube: "youtube-logo",
+	x: "x-logo",
+	pinterest: "pinterest-logo",
+	google: "google-logo",
+};
 ---
 
-<footer class="fond-accent">
-	<div class="conteneur grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-3">
-		<div>
-			<p class="font-titre text-2xl">{infos?.nomCommercial || site.title}</p>
-			{site.tagline && <p class="mt-3 opacity-75">{site.tagline}</p>}
-			{
-				infos && infos.reseaux.length > 0 && (
-					<ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-						{infos.reseaux.map((r) => (
-							<li>
-								<a href={r.url} target="_blank" rel="noopener noreferrer" class="underline-offset-4 opacity-80 hover:underline hover:opacity-100">
-									{r.label}
-								</a>
-							</li>
-						))}
-					</ul>
-				)
-			}
-		</div>
+<footer class="pied-sauge relative mt-16">
+	<!-- Vague du haut -->
+	<svg class="absolute -top-12 left-0 h-12 w-full md:-top-16 md:h-16" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+		<path d="M0 30 C 240 80, 520 70, 760 42 S 1200 0, 1440 18 L1440 80 L0 80 Z" fill="var(--color-sauge)"></path>
+	</svg>
+
+	<div class="conteneur relative grid gap-8 pt-10 pb-8 md:grid-cols-2 md:pt-14 lg:grid-cols-[1.1fr_1.1fr_0.95fr_auto] lg:items-center lg:gap-10">
+		<a href={lien("/")} class="flex items-center gap-4 font-titre text-xl leading-tight font-bold text-primaire">
+			{logo && <Image image={logo as any} alt="" class="h-14 w-auto object-contain md:h-16" />}
+			<span>{coupe ? <>{coupe[1]}<br />{coupe[2]} {coupe[3]}</> : nom}</span>
+		</a>
 
 		{
 			infos && (
-				<address class="space-y-3 not-italic opacity-90">
+				<address class="space-y-2.5 not-italic">
 					{infos.adresseComplete && (
-						<p class="flex gap-3">
-							<Icon name="pin" class="mt-0.5 size-5 shrink-0" />
-							<span>
-								{infos.adresse}
-								<br />
-								{infos.codePostal} {infos.ville}
-							</span>
-						</p>
+						<p class="flex items-start gap-3"><Icon name="map-pin" class="mt-0.5 size-5 shrink-0" /><span>{infos.adresseComplete}</span></p>
 					)}
 					{infos.telephone && (
-						<p class="flex gap-3">
-							<Icon name="phone" class="size-5 shrink-0" />
-							<a href={infos.telHref} class="hover:underline">{infos.telephone}</a>
-						</p>
+						<p class="flex items-center gap-3"><Icon name="phone" class="size-5 shrink-0" /><a href={infos.telHref} class="hover:underline">{infos.telephone}</a></p>
 					)}
 					{infos.email && (
-						<p class="flex gap-3">
-							<Icon name="mail" class="size-5 shrink-0" />
-							<a href={`mailto:${infos.email}`} class="break-all hover:underline">{infos.email}</a>
-						</p>
+						<p class="flex items-start gap-3"><Icon name="envelope-simple" class="mt-0.5 size-5 shrink-0" /><a href={`mailto:${infos.email}`} class="break-all hover:underline">{infos.email}</a></p>
 					)}
 				</address>
 			)
 		}
 
+		{infos?.itineraireUrl && <CarteQuartier href={infos.itineraireUrl} libelle={infos.quartier || infos.ville} class="h-36 w-full max-w-xs" />}
+
 		{
-			infos && (infos.horaires.length > 0 || infos.permanences.length > 0) && (
-				<div class="space-y-6">
-					{infos.fermetureExceptionnelle && (
-						<p class="flex gap-2 rounded-lg bg-white/10 px-3 py-2 font-semibold">
-							<Icon name="alert" class="mt-0.5 size-5 shrink-0" /> {infos.fermetureExceptionnelle}
-						</p>
-					)}
-					{[
-						{ titre: infos.permanences.length ? t("Horaires d'ouverture du centre") : t("Horaires"), lignes: infos.horaires, icone: "clock" as const },
-						{ titre: t("Permanences d'inscription"), lignes: infos.permanences, icone: "edit" as const },
-					]
-						.filter((b) => b.lignes.length > 0)
-						.map((b) => (
-							<div>
-								<p class="mb-3 flex items-center gap-2 font-semibold">
-									<Icon name={b.icone} class="size-5" /> {b.titre}
-								</p>
-								<dl class="space-y-1 opacity-90">
-									{b.lignes.map((h) => (
-										<div class="flex flex-wrap justify-between gap-x-4">
-											<dt>{h.jours}</dt>
-											<dd class="text-right whitespace-nowrap">{h.heures}</dd>
-										</div>
-									))}
-								</dl>
-							</div>
-						))}
-				</div>
+			infos && infos.reseaux.length > 0 && (
+				<ul class="flex gap-3 lg:justify-end">
+					{infos.reseaux.map((r) => (
+						<li>
+							<a href={r.url} target="_blank" rel="noopener noreferrer" class="grid size-10 place-items-center rounded-full bg-primaire text-white transition-transform hover:-translate-y-0.5">
+								<Icon name={ICONES_RESEAUX[r.reseau] ?? "share-network"} poids="fill" class="size-6" label={r.label} />
+							</a>
+						</li>
+					))}
+				</ul>
 			)
 		}
 	</div>
 
-	<div class="border-t border-accent-texte/15">
-		<div class="conteneur flex flex-col gap-3 py-6 text-sm opacity-75 md:flex-row md:items-center md:justify-between">
-			<p>© {year} {infos?.nomCommercial || site.title}</p>
-			<ul class="flex flex-wrap gap-x-5 gap-y-1">
-				{site.footerMenu.map((item) => <li><a href={lien(item.url)} class="hover:underline">{item.label}</a></li>)}
+	<div class="conteneur relative">
+		<div class="flex flex-col gap-5 border-t border-primaire/15 py-6 md:flex-row md:items-center md:justify-between">
+			<ul class="flex flex-wrap items-center gap-y-2 text-[0.95rem] text-primaire">
+				{
+					site.footerMenu.map((item, i) => (
+						<li class="flex items-center">
+							{i > 0 && <span class="px-3 opacity-60 sm:px-5" aria-hidden="true">|</span>}
+							<a href={lien(item.url)} class="hover:underline">{item.label}</a>
+						</li>
+					))
+				}
 				{hasModule("cookies") && (
-					<li>
+					<li class="flex items-center">
+						<span class="px-3 opacity-60 sm:px-5" aria-hidden="true">|</span>
 						<button type="button" class="hover:underline" data-consent-open>{t("Gérer les cookies")}</button>
 					</li>
 				)}
-				<li>{t("Site réalisé par")} <a href="mailto:adrien.sergent@airskill.fr" class="hover:underline">La Forge</a></li>
 			</ul>
+			{
+				infos?.programmeUrl && (
+					<a href={infos.programmeUrl} class="inline-flex items-center justify-center gap-2.5 rounded-bouton bg-cta px-6 py-3 font-medium text-cta-texte shadow-[0_6px_16px_-6px_rgb(191_82_57/0.55)] hover:bg-cta-fonce" download>
+						<Icon name="file-pdf" class="size-5" />
+						{t("Télécharger le programme (PDF)")}
+					</a>
+				)
+			}
 		</div>
+		<p class="pb-6 text-sm text-primaire/80">
+			© {new Date().getFullYear()} {nom} · {t("Site réalisé par")} <a href="mailto:adrien.sergent@airskill.fr" class="hover:underline">La Forge</a>
+		</p>
 	</div>
+
+	<!-- Vague du bas -->
+	<svg class="block h-10 w-full md:h-14" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+		<path d="M0 30 C 300 0, 560 10, 820 26 S 1240 50, 1440 22 L1440 60 L0 60 Z" fill="var(--color-sauge-fonce)"></path>
+	</svg>
 </footer>

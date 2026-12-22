@@ -1,23 +1,23 @@
 ---
 import type { ImageValue } from "emdash";
 /**
- * Icône choisie par le client : une icône de la liste (src/lib/icones.ts) ou son image personnalisée.
+ * Icône choisie par le client : une icône Phosphor de la liste (src/lib/phosphor.ts › CHOIX_ICONES)
+ * ou son image personnalisée.
  *   <IconeChoisie nom={s.icone} image={s.icone_image} class="size-7" />
+ *   <IconeChoisie nom={s.icone} poids="duotone" />
  * N'affiche rien si « Aucune » et pas d'image.
  */
 import { Image } from "emdash/ui";
-import { ICONES } from "../../lib/icones";
-interface Props { nom?: string | null; image?: ImageValue | null; class?: string }
-const { nom, image, class: className = "size-6" } = Astro.props;
-const dessin = nom ? ICONES[nom] : undefined;
+import { CHOIX_ICONES, PHOSPHOR, type Poids } from "../../lib/phosphor";
+interface Props { nom?: string | null; image?: ImageValue | null; class?: string; poids?: Poids }
+const { nom, image, class: className = "size-6", poids = "regular" } = Astro.props;
+const dessin = nom ? PHOSPHOR[CHOIX_ICONES[nom] ?? nom]?.[poids] : undefined;
 ---
 
 {
 	image ? (
 		<Image image={image} alt="" width={96} height={96} class:list={["object-contain", className]} />
 	) : (
-		dessin && (
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true" set:html={dessin} />
-		)
+		dessin && <svg viewBox="0 0 256 256" fill="currentColor" class={className} aria-hidden="true" focusable="false" set:html={dessin} />
 	)
 }
