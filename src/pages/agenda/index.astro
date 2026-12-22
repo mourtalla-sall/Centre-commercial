@@ -78,42 +78,45 @@ const calendrier = mois.slice(0, MOIS_CALENDRIER).map((cle) => {
 
 <Layout title={t("Événements & actualités")} description={t("Sorties, ateliers, fêtes de quartier et activités pour tous les âges au centre social : consultez l'agenda et pré-inscrivez-vous en ligne.")}>
 	<div class="hero-degrade">
-		<header class="conteneur pt-10 pb-8 md:pt-14 md:pb-10">
-			<div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+		<header class="conteneur pt-6 pb-6 md:pt-14 md:pb-10">
+			<div class="flex flex-col gap-4 md:flex-row md:gap-6 md:items-start md:justify-between">
 				<div class="relative max-w-2xl">
-					<h1 class="text-[2.3rem] leading-[1.08] md:text-[3.1rem]">{t("Événements & actualités")}</h1>
-					<p class="mt-3 max-w-xl text-lg text-attenue">{t("Retrouvez tous les rendez-vous du Centre Social de Malpassé en liste ou sur le calendrier, filtrez par secteur et réservez votre place.")}</p>
+					<h1 class="text-[1.85rem] leading-[1.12] md:text-[3.1rem] md:leading-[1.08]">{t("Événements & actualités")}</h1>
+					<p class="mt-3 max-w-xl text-attenue md:text-lg">
+						<span class="md:hidden">{t("Retrouvez tous les rendez-vous en liste ou sur le calendrier, filtrez par secteur et réservez votre place.")}</span>
+						<span class="hidden md:inline">{t("Retrouvez tous les rendez-vous du Centre Social de Malpassé en liste ou sur le calendrier, filtrez par secteur et réservez votre place.")}</span>
+					</p>
 				</div>
 				{aVenir.length > 0 && (
-					<div class="vue-bascule hidden shrink-0 self-start rounded-2xl border border-bordure bg-white p-1.5 shadow-sm" data-vue-bascule role="group" aria-label={t("Affichage des événements")}>
-						<button type="button" data-vue="liste" aria-pressed="true" class="rounded-xl px-5 py-2.5 font-medium text-primaire aria-pressed:bg-primaire aria-pressed:text-white">{t("Vue liste")}</button>
-						<button type="button" data-vue="calendrier" aria-pressed="false" class="rounded-xl px-5 py-2.5 font-medium text-primaire aria-pressed:bg-primaire aria-pressed:text-white">{t("Vue calendrier")}</button>
+					<div class="vue-bascule hidden w-full shrink-0 self-start rounded-2xl border border-bordure bg-white p-1.5 shadow-sm md:w-auto" data-vue-bascule role="group" aria-label={t("Affichage des événements")}>
+						<button type="button" data-vue="liste" aria-pressed="true" class="flex-1 rounded-xl px-5 py-2.5 font-medium md:flex-none text-primaire aria-pressed:bg-primaire aria-pressed:text-white">{t("Vue liste")}</button>
+						<button type="button" data-vue="calendrier" aria-pressed="false" class="flex-1 rounded-xl px-5 py-2.5 font-medium md:flex-none text-primaire aria-pressed:bg-primaire aria-pressed:text-white">{t("Vue calendrier")}</button>
 					</div>
 				)}
 			</div>
 
 			{aVenir.length > 0 && (filtres.length > 0 || mois.length > 1) && (
-				<form class="filtres-agenda mt-8 hidden flex-col gap-5 rounded-carte border border-bordure bg-white px-5 py-4 shadow-sm md:flex-row md:items-center md:justify-between md:px-6" data-filtres aria-label={t("Filtrer les événements")} onsubmit="return false">
+				<form class="filtres-agenda mt-4 hidden flex-col gap-3 rounded-carte border border-bordure bg-white px-4 py-3.5 shadow-sm md:mt-8 md:flex-row md:gap-5 md:px-6 md:py-4 md:items-center md:justify-between md:px-6" data-filtres aria-label={t("Filtrer les événements")} onsubmit="return false">
 					{filtres.length > 0 && (
-						<fieldset class="flex flex-wrap items-center gap-2">
-							<legend class="float-left mr-2 text-sm font-medium tracking-wide text-attenue uppercase">{t("Secteur :")}</legend>
+						<fieldset class="flex flex-wrap items-center gap-1.5 md:gap-2">
+							<legend class="float-left mr-2 text-sm font-medium tracking-wide text-attenue uppercase max-md:sr-only">{t("Secteur :")}</legend>
 							<label class="filtre-pastille">
 								<input type="radio" name="secteur" value="" checked class="sr-only" />
-								<span class="block rounded-full bg-surface px-4 py-1.5 font-medium text-primaire">{t("Tous")}</span>
+								<span class="block rounded-full bg-surface px-3 py-1 text-sm font-medium text-primaire md:px-4 md:py-1.5 md:text-base">{t("Tous")}</span>
 							</label>
 							{filtres.map((f) => (
 								<label class="filtre-pastille">
 									<input type="radio" name="secteur" value={f.cle} class="sr-only" />
-									<span class:list={["block rounded-full px-4 py-1.5 font-medium text-primaire", f.fond]}>{f.nom}</span>
+									<span class:list={["block rounded-full px-3 py-1 text-sm font-medium text-primaire md:px-4 md:py-1.5 md:text-base", f.fond]}>{f.nom}</span>
 								</label>
 							))}
 						</fieldset>
 					)}
 					{mois.length > 1 && (
-						<div class="flex items-center gap-3">
+						<div class="flex items-center justify-between gap-3 border-t border-bordure pt-3 md:justify-start md:border-0 md:pt-0">
 							<label for="filtre-periode" class="text-sm font-medium tracking-wide text-attenue uppercase">{t("Période :")}</label>
 							<div class="relative">
-								<select id="filtre-periode" name="periode" class="appearance-none rounded-xl border border-[#8c96a3] bg-[#fdfcfa] py-2.5 pr-10 pl-4 text-primaire">
+								<select id="filtre-periode" name="periode" class="appearance-none rounded-xl border border-[#8c96a3] bg-[#fdfcfa] py-2 pr-9 pl-3 text-sm text-primaire md:py-2.5 md:pr-10 md:pl-4 md:text-base">
 									<option value="">{t("Toutes les dates")}</option>
 									{mois.map((m) => <option value={m}>{nomMois(m)}</option>)}
 								</select>
@@ -126,12 +129,12 @@ const calendrier = mois.slice(0, MOIS_CALENDRIER).map((cle) => {
 		</header>
 	</div>
 
-	<section class="conteneur py-10 md:py-14" aria-label={t("Événements à venir")}>
+	<section class="conteneur py-6 md:py-14" aria-label={t("Événements à venir")}>
 		{
 			aVenir.length > 0 ? (
 				<>
 					<div data-vue-panneau="liste">
-						<ul class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3" role="list">
+						<ul class="grid gap-4 sm:grid-cols-2 md:gap-7 lg:grid-cols-3" role="list">
 							{aVenir.map((e) => (
 								<li data-secteur={cleSecteur(e)} data-mois={[...new Set(datesDe(e).map((o) => cleJour(o.debut).slice(0, 7)))].join(" ")}>
 									<EvenementCarte evenement={e} titreNiveau="h2" lienTexte={t("Réserver & détails")} secteurs={secteurs} />

@@ -39,33 +39,33 @@ const ICONES_RESEAUX: Record<string, string> = {
 		<path d="M0 22 C 220 70, 470 66, 760 44 S 1230 14, 1440 26 L1440 80 L0 80 Z" fill="var(--color-sauge)"></path>
 	</svg>
 
-	<div class="conteneur relative grid gap-8 pt-10 pb-8 md:grid-cols-2 md:pt-14 lg:grid-cols-[1.1fr_1.1fr_0.95fr_auto] lg:items-center lg:gap-10">
-		<a href={lien("/")} class="flex items-center gap-4 font-titre text-xl leading-tight font-bold text-primaire">
-			{logo && <Image image={logo as any} alt="" class="h-14 w-auto object-contain md:h-16" />}
-			<span>{coupe ? <>{coupe[1]}<br />{coupe[2]} {coupe[3]}</> : nom}</span>
+	<div class="conteneur relative grid gap-5 pt-4 pb-6 md:grid-cols-2 md:gap-8 md:pt-14 md:pb-8 lg:grid-cols-[1.1fr_1.1fr_0.95fr_auto] lg:items-center lg:gap-10">
+		<a href={lien("/")} class="flex items-center gap-3 font-titre text-[1.05rem] leading-tight font-bold text-primaire md:gap-4 md:text-xl">
+			{logo && <Image image={logo as any} alt="" class="h-11 w-auto object-contain md:h-16" />}
+			<span>{coupe ? <>{coupe[1]}<br /><span class="text-[0.9em]">{coupe[2]} {coupe[3]}</span></> : nom}</span>
 		</a>
 
 		{
 			infos && (
-				<address class="space-y-2.5 text-[1.02rem] text-primaire not-italic">
+				<address class="space-y-1.5 text-[0.95rem] text-primaire not-italic md:space-y-2.5 md:text-[1.02rem]">
 					{infos.adresseComplete && (
-						<p class="flex items-start gap-3"><Icon name="map-pin" class="mt-0.5 size-5 shrink-0" /><span>{infos.adresseComplete}</span></p>
+						<p class="flex items-start gap-3"><Icon name="map-pin" class="mt-0.5 size-4 shrink-0 md:size-5" /><span>{infos.adresseComplete}</span></p>
 					)}
 					{infos.telephone && (
-						<p class="flex items-center gap-3"><Icon name="phone" class="size-5 shrink-0" /><a href={infos.telHref} class="hover:underline">{infos.telephone}</a></p>
+						<p class="flex items-center gap-3"><Icon name="phone" class="size-4 shrink-0 md:size-5" /><a href={infos.telHref} class="hover:underline">{infos.telephone}</a></p>
 					)}
 					{infos.email && (
-						<p class="flex items-start gap-3"><Icon name="envelope-simple" class="mt-0.5 size-5 shrink-0" /><a href={`mailto:${infos.email}`} class="break-all hover:underline">{infos.email}</a></p>
+						<p class="flex items-start gap-3"><Icon name="envelope-simple" class="mt-0.5 size-4 shrink-0 md:size-5" /><a href={`mailto:${infos.email}`} class="break-all hover:underline">{infos.email}</a></p>
 					)}
 				</address>
 			)
 		}
 
-		{infos?.itineraireUrl && <CarteQuartier href={infos.itineraireUrl} libelle={infos.quartier || infos.ville} ville={infos.ville || undefined} class="h-36 w-full md:max-w-[17rem]" />}
+		{infos?.itineraireUrl && <CarteQuartier href={infos.itineraireUrl} libelle={infos.quartier || infos.ville} ville={infos.ville || undefined} class="h-32 w-full md:h-36 md:max-w-[17rem]" />}
 
 		{
 			infos && infos.reseaux.length > 0 && (
-				<ul class="flex gap-3 lg:justify-end">
+				<ul class="hidden gap-3 md:flex lg:justify-end">
 					{infos.reseaux.map((r) => (
 						<li>
 							<a href={r.url} target="_blank" rel="noopener noreferrer" class="grid size-10 place-items-center rounded-full bg-primaire text-white transition-transform hover:-translate-y-0.5">
@@ -79,8 +79,8 @@ const ICONES_RESEAUX: Record<string, string> = {
 	</div>
 
 	<div class="conteneur relative">
-		<div class="flex flex-col gap-5 border-t border-primaire/10 pt-8 pb-6 md:flex-row md:items-center md:justify-between">
-			<ul class="flex flex-wrap items-center gap-y-2 text-[0.95rem] text-[#3d5873]">
+		<div class="flex flex-col gap-4 border-t border-primaire/10 pt-5 pb-4 md:flex-row md:items-center md:justify-between md:gap-5 md:pt-8 md:pb-6">
+			<ul class="flex flex-wrap items-center gap-y-1 text-sm text-[#3d5873] md:gap-y-2 md:text-[0.95rem]">
 				{
 					site.footerMenu.map((item, i) => (
 						<li class="flex items-center">
@@ -89,25 +89,28 @@ const ICONES_RESEAUX: Record<string, string> = {
 						</li>
 					))
 				}
+				{/* « Gérer les cookies » : absent des maquettes. À remettre si le site dépose des cookies
+				    soumis à consentement (vidéos, carte Google intégrée…) : la loi impose de pouvoir changer d'avis.
 				{hasModule("cookies") && (
 					<li class="flex items-center">
 						<span class="px-3 opacity-60 sm:px-5" aria-hidden="true">|</span>
 						<button type="button" class="hover:underline" data-consent-open>{t("Gérer les cookies")}</button>
 					</li>
-				)}
+				)} */}
 			</ul>
 			{
 				infos?.programmeUrl && (
-					<a href={infos.programmeUrl} class="inline-flex items-center justify-center gap-2.5 rounded-bouton bg-cta px-6 py-3 font-medium text-cta-texte shadow-[0_6px_16px_-6px_rgb(191_82_57/0.55)] hover:bg-cta-fonce" download>
-						<Icon name="file-pdf" class="size-5" />
+					<a href={infos.programmeUrl} class="inline-flex items-center justify-center gap-2.5 rounded-bouton bg-cta px-6 py-3 font-medium max-md:font-normal text-cta-texte shadow-[0_6px_16px_-6px_rgb(191_82_57/0.55)] hover:bg-cta-fonce" download>
+						<Icon name="file-pdf" class="hidden size-5 md:block" />
 						{t("Télécharger le programme (PDF)")}
 					</a>
 				)
 			}
 		</div>
+		{/* Ligne © et signature La Forge : absente des maquettes, gardée en commentaire
 		<p class="pb-4 text-[0.8rem] text-[#3d5873]">
 			© {new Date().getFullYear()} {nom} · {t("Site réalisé par")} <a href="mailto:adrien.sergent@airskill.fr" class="hover:underline">La Forge</a>
-		</p>
+		</p> */}
 	</div>
 
 	<!-- Vagues du bas (deux couches, comme la maquette) -->

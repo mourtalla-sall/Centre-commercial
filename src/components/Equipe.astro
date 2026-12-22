@@ -16,8 +16,8 @@ import { moduleActif } from "../lib/modules";
 // Module « sections » éteint (forge.config.json › actifs, ou MODULE_SECTIONS=false dans .env) : rien n'est affiché
 if (!moduleActif("sections")) return;
 
-interface Props { titre?: string; intro?: string; lien?: string; lienTexte?: string; fond?: string; id?: string; section?: string }
-const { titre, intro, lien, lienTexte, fond, id, section } = Astro.props;
+interface Props { titre?: string; intro?: string; lien?: string; lienTexte?: string; lienCourt?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, lien, lienTexte, lienCourt, fond, id, section } = Astro.props;
 const membres = await getEquipe();
 const r = await getSection(section);
 const initiales = (nom: string) => nom.split(/\s+/).filter(Boolean).slice(0, 2).map((m) => m[0]).join("").toUpperCase();
@@ -27,19 +27,24 @@ const pastilles = ["bg-pastel-vert", "bg-pastel-rose", "bg-pastel-bleu", "bg-pas
 {
 	membres.length > 0 && (
 		<Section fond={fond} anchor={id} reglage={r}>
-			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} etincelle lien={lien} lienTexte={lienTexte} />
-			<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} etincelle lien={lien} lienTexte={lienTexte} lienCourt={lienCourt} />
+			<ul class="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4" role="list">
 				{membres.map((m, i) => (
-					<li class="flex flex-col rounded-carte border border-bordure/80 bg-carte p-6 ombre-carte">
-						{m.photo ? (
-							<Image image={m.photo} alt="" class="size-14 rounded-full object-cover" />
-						) : (
-							<span class:list={["grid size-14 place-items-center rounded-full font-bold text-primaire", pastilles[i % 4]]} aria-hidden="true">{initiales(m.title)}</span>
-						)}
-						<h3 class="mt-5 text-[1.15rem]">{m.title}</h3>
-						{m.role && <p class="mt-0.5 font-medium text-[#2e6b4f]">{m.role}</p>}
-						{toParagraphs(m.bio).map((p) => <p class="mt-3 text-attenue">{p}</p>)}
-						{m.disponibilite && <p class="mt-auto pt-4 text-sm font-medium text-attenue">{m.disponibilite}</p>}
+					<li class="flex flex-col rounded-carte border border-bordure/80 bg-carte p-5 ombre-carte md:p-6">
+						{/* Mobile (maquette) : avatar à gauche du nom ; ordinateur : avatar au-dessus */}
+						<div class="flex items-center gap-4 md:block">
+							{m.photo ? (
+								<Image image={m.photo} alt="" class="size-12 shrink-0 rounded-full object-cover md:size-14" />
+							) : (
+								<span class:list={["grid size-12 shrink-0 place-items-center rounded-full font-bold text-primaire md:size-14", pastilles[i % 4]]} aria-hidden="true">{initiales(m.title)}</span>
+							)}
+							<div class="min-w-0">
+								<h3 class="text-[1rem] md:mt-5 md:text-[1.15rem]">{m.title}</h3>
+								{m.role && <p class="mt-0.5 text-[0.9rem] font-medium text-[#2e6b4f] md:text-base">{m.role}</p>}
+							</div>
+						</div>
+						{toParagraphs(m.bio).map((p) => <p class="mt-3 text-[0.95rem] text-attenue md:text-base">{p}</p>)}
+						{m.disponibilite && <p class="mt-auto pt-3 text-sm font-medium text-attenue md:pt-4">{m.disponibilite}</p>}
 					</li>
 				))}
 			</ul>

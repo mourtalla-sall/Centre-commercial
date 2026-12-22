@@ -147,22 +147,26 @@
 		"chiffres": {
 			"chiffre-1": {
 				"data": {
-					"title": "Residents welcomed each year"
+					"title": "Residents welcomed each year",
+					"libelle_court": "Residents welcomed / year"
 				}
 			},
 			"chiffre-2": {
 				"data": {
-					"title": "Weekly workshops & activities"
+					"title": "Weekly workshops & activities",
+					"libelle_court": "Weekly workshops"
 				}
 			},
 			"chiffre-3": {
 				"data": {
-					"title": "Professionals here for you"
+					"title": "Professionals here for you",
+					"libelle_court": "Professionals for you"
 				}
 			},
 			"chiffre-4": {
 				"data": {
-					"title": "Active local volunteers"
+					"title": "Active local volunteers",
+					"libelle_court": "Active volunteers"
 				}
 			}
 		},

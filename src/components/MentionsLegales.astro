@@ -3,7 +3,7 @@
  * Mentions légales générées depuis admin › Informations de l'entreprise.
  * Modèle La Forge : le client complète et valide, il en reste responsable.
  *   <MentionsLegales />            ← section seule (titres h2)
- *   <MentionsLegales nu />         ← sans section, titres h3 : dans une carte (page « Informations légales »)
+ *   <MentionsLegales nu />         ← version courte de la maquette (« Éditeur du site : … »), sans section, dans une carte
  */
 import { lien, t } from "../lib/langue";
 import { getInfos } from "../modules/infos/data";
@@ -20,6 +20,21 @@ const Enveloppe = nu ? Fragment : Section;
 const enveloppe = nu ? {} : { largeur: "etroit" as const };
 ---
 
+{
+	nu ? (
+		<div class="prose-forge prose-legale space-y-2.5 [&_strong]:text-texte">
+			<p><strong>{t("Éditeur du site :")}</strong> {editeur}{l.formeJuridique && <> ({l.formeJuridique})</>}.</p>
+			<p><strong>{t("Siège social :")}</strong> {manquant(i.adresseComplete)}.</p>
+			{l.siret && <p><strong>{t("SIRET :")}</strong> {l.siret}</p>}
+			<p><strong>{t("Directeur·rice de la publication :")}</strong> {manquant(l.directeurPublication)}.</p>
+			{(i.telephone || i.email) && (
+				<p>
+					<strong>{t("Contact :")}</strong> {i.telephone}{i.telephone && i.email && " • "}{i.email && <a href={`mailto:${i.email}`}>{i.email}</a>}
+				</p>
+			)}
+			<p><strong>{t("Hébergement :")}</strong> {manquant(l.hebergeur)}</p>
+		</div>
+	) : (
 <Enveloppe {...enveloppe}>
 	<div class:list={["prose-forge", nu && "prose-legale"]}>
 		<H>{t("Éditeur du site")}</H>
@@ -45,3 +60,5 @@ const enveloppe = nu ? {} : { largeur: "etroit" as const };
 		<p>{t("Le traitement des données personnelles est détaillé dans la")} <a href={nu ? "#confidentialite" : lien("/politique-de-confidentialite")}>{t("politique de confidentialité")}</a>.</p>
 	</div>
 </Enveloppe>
+	)
+}

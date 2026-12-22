@@ -35,21 +35,21 @@ const r = await getSection(section);
 
 ---
 
-<Section fond={fond} anchor={id} reglage={r} class="!pt-4 md:!pt-6">
-	<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-8">
-		<div class="rounded-[1.75rem] border border-bordure/80 bg-white p-6 ombre-carte md:p-10">
-			<h2 class="titre-souligne text-[1.55rem]">{r.titre ?? txt?.titre ?? t("Envoyer un message")}</h2>
+<Section fond={fond} anchor={id} reglage={r} class="!pt-2 md:!pt-6">
+	<div class="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-8">
+		<div class="rounded-[1.5rem] border border-bordure/80 bg-white p-5 ombre-carte md:rounded-[1.75rem] md:p-10">
+			<h2 class="titre-souligne text-[1.2rem] md:text-[1.55rem]">{r.titre ?? txt?.titre ?? t("Envoyer un message")}</h2>
 			{txt && txt.contenu?.length > 0 && <div class="mt-4 text-attenue"><PortableText value={txt.contenu} /></div>}
-			<div class:list={["forge-form mt-7", import.meta.env.DEV && "forge-form-dev"]}><Form id={formulaireLangue(formulaire)} /></div>
+			<div class:list={["forge-form mt-5 md:mt-7", import.meta.env.DEV && "forge-form-dev"]}><Form id={formulaireLangue(formulaire)} /></div>
 		</div>
 
 		{
 			(coordonnees || horaires || afficherCarte || carteGoogle) && (
-				<aside class="grid gap-5" aria-label={t("Coordonnées et horaires")}>
+				<aside class="grid gap-4 md:gap-5" aria-label={t("Coordonnées et horaires")}>
 					{coordonnees && (
 						<div class="rounded-carte border border-bordure/80 bg-white p-6 ombre-carte md:px-7">
-							<h2 class="text-[1.2rem]">{t("Coordonnées directes")}</h2>
-							<ul class="mt-4 space-y-3" role="list">
+							<h2 class="text-[1.05rem] md:text-[1.2rem]">{t("Coordonnées directes")}</h2>
+							<ul class="mt-3 space-y-2 text-[0.95rem] md:mt-4 md:space-y-3 md:text-base" role="list">
 								{infos.adresseComplete && (
 									<li class="flex gap-3">
 										<Icon name="map-pin" class="mt-0.5 size-5 shrink-0 text-cta" />
@@ -73,13 +73,13 @@ const r = await getSection(section);
 						</div>
 					)}
 					{horaires && infos.horaires.length > 0 && (
-						<div class="rounded-carte border border-[#c9dccd] bg-[#e4eee6] p-6 md:px-7">
-							<h2 class="text-[1.2rem]">{t("Horaires d'ouverture du centre")}</h2>
-							<dl class="mt-4 space-y-2">
+						<div class="rounded-carte border border-[#c9dccd] bg-[#e4eee6] p-5 md:p-6 md:px-7">
+							<h2 class="text-[1.05rem] md:text-[1.2rem]">{t("Horaires d'ouverture du centre")}</h2>
+							<dl class="mt-3 space-y-1.5 text-[0.85rem] md:mt-4 md:space-y-2 md:text-base">
 								{infos.horaires.map((x) => (
-									<div class="flex flex-wrap justify-between gap-x-6 gap-y-0.5">
+									<div class="flex justify-between gap-x-3 md:flex-wrap md:gap-x-6 md:gap-y-0.5">
 										<dt>{x.jours}</dt>
-										<dd class="font-semibold text-primaire">{x.heures}</dd>
+										<dd class="text-right font-semibold text-primaire">{x.heures}</dd>
 									</div>
 								))}
 							</dl>
@@ -87,13 +87,13 @@ const r = await getSection(section);
 						</div>
 					)}
 					{horaires && infos.permanences.length > 0 && (
-						<div class="rounded-carte border border-[#f1d9a6] bg-[#fcefd2] p-6 md:px-7">
-							<h2 class="text-[1.2rem]">{t("Permanences d'inscription (Secrétariat)")}</h2>
-							<dl class="mt-4 space-y-2">
+						<div class="rounded-carte border border-[#f1d9a6] bg-[#fcefd2] p-5 md:p-6 md:px-7">
+							<h2 class="text-[1.05rem] md:text-[1.2rem]">{t("Permanences d'inscription (Secrétariat)")}</h2>
+							<dl class="mt-3 space-y-1.5 text-[0.85rem] md:mt-4 md:space-y-2 md:text-base">
 								{infos.permanences.map((x) => (
-									<div class="flex flex-wrap justify-between gap-x-6 gap-y-0.5">
+									<div class="flex justify-between gap-x-3 md:flex-wrap md:gap-x-6 md:gap-y-0.5">
 										<dt>{x.jours}</dt>
-										<dd class="font-semibold text-primaire">{x.heures}</dd>
+										<dd class="text-right font-semibold text-primaire">{x.heures}</dd>
 									</div>
 								))}
 							</dl>
@@ -102,7 +102,7 @@ const r = await getSection(section);
 					)}
 					{afficherCarte && (
 						<div class="rounded-carte border border-bordure/80 bg-white p-4 ombre-carte md:p-5">
-							<CarteQuartier href={infos.itineraireUrl} ville={infos.ville || undefined} libelle={infos.acces || infos.quartier || infos.ville} icone={infos.acces ? "" : undefined} class="h-44 md:h-48" />
+							<CarteQuartier href={infos.itineraireUrl} ville={infos.ville || undefined} libelle={infos.acces || infos.quartier || infos.ville} icone={infos.acces ? "" : undefined} class="h-36 md:h-48" />
 							<a href={infos.itineraireUrl} target="_blank" rel="noopener noreferrer" class="mt-4 flex items-center justify-center gap-2 rounded-bouton bg-primaire px-5 py-3.5 font-medium text-white hover:bg-primaire-fonce">
 								{t("Ouvrir l'itinéraire Google Maps")} <Icon name="navigation-arrow" class="size-5 -scale-x-100" /><span class="sr-only">({t("nouvelle fenêtre")})</span>
 							</a>

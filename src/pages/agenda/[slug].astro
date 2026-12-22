@@ -104,21 +104,22 @@ const jsonLd = datesLd.map((o) => ({
 	robots={seo.robots}
 	content={{ collection: "evenements", id: (entry.data as any).id, slug: entry.id }}
 >
-	<article class="conteneur pt-8 pb-6 md:pt-12">
+	<article class="conteneur pt-6 pb-4 md:pt-12 md:pb-6">
+		{/* Fil d'Ariane « ← Agenda » : absent des maquettes, gardé en commentaire
 		<nav class="mb-5 text-sm text-attenue" aria-label={t("Fil d'Ariane")}>
 			<a href={lien(AGENDA_URL)} class="inline-flex items-center gap-1.5 hover:text-primaire hover:underline"><Icon name="arrow-left" class="fleche-retour size-4" />{t("Agenda")}</a>
-		</nav>
-		<div class="grid gap-8 rounded-[1.75rem] border border-bordure/80 bg-white p-6 ombre-carte md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-10">
+		</nav> */}
+		<div class="grid gap-6 rounded-[1.5rem] border border-bordure/80 bg-white p-5 ombre-carte md:gap-8 md:rounded-[1.75rem] md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-10">
 			<div class="min-w-0">
-				<p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-attenue">
+				<p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9rem] text-attenue md:text-base">
 					{e.secteur && <span class:list={["rounded-full px-3 py-1 text-sm font-medium text-primaire", secteur ? COULEURS[secteur.couleur].fond : "bg-surface"]}>{t("Secteur {nom}", { nom: secteur?.categorie ?? e.secteur })}</span>}
 					<time datetime={e.debut.toISOString()}>{e.recurrence && e.prochaines.length > 0 && <span class="sr-only">{t("Prochaine date :")} </span>}{dateCourte(e)}</time>
 				</p>
-				<h1 class:list={["titre-souligne mt-5 text-[2rem] leading-tight md:text-[2.4rem]", e.annule && "line-through"]}>{e.titre}</h1>
+				<h1 class:list={["titre-souligne mt-3 text-[1.5rem] leading-tight md:mt-5 md:text-[2.4rem]", e.annule && "line-through"]}>{e.titre}</h1>
 				{e.recurrence && <p class="mt-4 font-medium text-[#2e6b4f]">{e.recurrence}</p>}
 				{etat && <p class="mt-5 rounded-xl bg-surface px-5 py-3 font-semibold" role="status">{etat}</p>}
 
-				<div class="mt-6 text-[1.05rem] text-attenue">
+				<div class="mt-4 text-[0.95rem] text-attenue md:mt-6 md:text-[1.05rem]">
 					{
 						e.description.length > 0 ? (
 							Contenu ? (
@@ -134,33 +135,34 @@ const jsonLd = datesLd.map((o) => ({
 					}
 				</div>
 
-				<dl class="mt-8 grid gap-4 sm:grid-cols-3">
+				<dl class="mt-5 grid gap-2.5 sm:grid-cols-3 sm:gap-4 md:mt-8">
 					{(lieu || adresse) && (
-						<div class="rounded-2xl border border-bordure bg-[#fdfcfa] px-4 py-3.5">
-							<dt class="text-sm text-attenue">{t("Lieu")}</dt>
-							<dd class="mt-1 font-medium text-primaire">{lieu || adresse}</dd>
-							{lieu && adresse && <dd class="text-sm text-attenue">{adresse}</dd>}
+						<div class="flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl border border-bordure bg-[#fdfcfa] px-4 py-3 sm:block sm:py-3.5">
+							<dt class="text-[0.85rem] text-attenue sm:text-sm">{t("Lieu")}</dt>
+							<dd class="text-right font-medium text-primaire sm:mt-1 sm:text-left">{lieu || adresse}</dd>
+							{lieu && adresse && <dd class="w-full text-right text-sm text-attenue sm:text-left">{adresse}</dd>}
 							{itineraire && !e.passe && <dd class="mt-1"><a href={itineraire} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-primaire underline underline-offset-4">{t("Itinéraire")}<span class="sr-only"> ({t("nouvelle fenêtre")})</span></a></dd>}
 						</div>
 					)}
 					{e.prix && (
-						<div class="rounded-2xl border border-bordure bg-[#fdfcfa] px-4 py-3.5">
-							<dt class="text-sm text-attenue">{t("Tarif")}</dt>
-							<dd class="mt-1 font-medium text-primaire">{e.prix}</dd>
+						<div class="flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl border border-bordure bg-[#fdfcfa] px-4 py-3 sm:block sm:py-3.5">
+							<dt class="text-[0.85rem] text-attenue sm:text-sm">{t("Tarif")}</dt>
+							<dd class="text-right font-medium text-primaire sm:mt-1 sm:text-left">{e.prix}</dd>
 						</div>
 					)}
 					{placesBox && (
-						<div class="rounded-2xl border border-bordure bg-[#fdfcfa] px-4 py-3.5">
-							<dt class="text-sm text-attenue">{t("Places restantes")}</dt>
-							<dd class:list={["mt-1 font-medium", placesBox.complet ? "text-cta-fonce" : "text-[#2e6b4f]"]}>{placesBox.texte}</dd>
+						<div class="flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl border border-bordure bg-[#fdfcfa] px-4 py-3 sm:block sm:py-3.5">
+							<dt class="text-[0.85rem] text-attenue sm:text-sm">{t("Places restantes")}</dt>
+							<dd class:list={["text-right font-medium sm:mt-1 sm:text-left", placesBox.complet ? "text-cta-fonce" : "text-[#2e6b4f]"]}>{placesBox.texte}</dd>
 						</div>
 					)}
 				</dl>
 
-				<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-3 empty:hidden [&:not(:empty)]:mt-8">
+					{/* « Ajouter à mon calendrier » (.ics) : absent des maquettes, gardé en commentaire
 					{!e.passe && !e.annule && (
 						<a href={`${e.url}.ics?date=${e.prochaines[0]?.cle ?? ""}`} class="inline-flex items-center gap-2 font-medium text-primaire underline underline-offset-4" download><Icon name="calendar-plus" class="size-5" />{t("Ajouter à mon calendrier")}</a>
-					)}
+					)} */}
 					{inscriptionOuverte && (
 						<a href={e.inscription} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-bouton bg-cta px-6 py-3 font-medium text-white hover:bg-cta-fonce">
 							{t("S'inscrire")} <Icon name="external" class="size-4" /><span class="sr-only">({t("nouvelle fenêtre")})</span>
@@ -169,9 +171,10 @@ const jsonLd = datesLd.map((o) => ({
 				</div>
 				{/* Photo de l'événement : absente de la maquette, utilisée pour le partage et Google (image ci-dessus dans <Layout>).
 				{e.image && <Image width={1200} height={675} formats={["webp"]} image={e.image} class="mt-8 aspect-[16/9] w-full rounded-carte object-cover" />} */}
+				{/* Boutons de partage : absents des maquettes, gardés en commentaire
 				<div class="mt-8 border-t border-bordure pt-6">
 					<Partage titre={e.titre} />
-				</div>
+				</div> */}
 			</div>
 
 			{e.inscriptionSite && !e.passe ? (
@@ -191,10 +194,10 @@ const jsonLd = datesLd.map((o) => ({
 
 	{
 		autres.length > 0 && (
-			<section class="conteneur pb-16 md:pb-24" aria-labelledby="autres-evenements">
-				<div class="rounded-[1.75rem] border border-bordure/80 bg-white p-6 ombre-carte md:p-8">
-					<h2 id="autres-evenements" class="mb-6 text-[1.3rem]">{t("Autres événements qui pourraient vous plaire")}</h2>
-					<ul class="grid gap-5 lg:grid-cols-2" role="list">
+			<section class="conteneur pb-12 md:pb-24" aria-labelledby="autres-evenements">
+				<div class="rounded-[1.5rem] border border-bordure/80 bg-white p-5 ombre-carte md:rounded-[1.75rem] md:p-8">
+					<h2 id="autres-evenements" class="mb-4 text-[1.1rem] md:mb-6 md:text-[1.3rem]">{t("Autres événements qui pourraient vous plaire")}</h2>
+					<ul class="grid gap-3 md:gap-5 lg:grid-cols-2" role="list">
 						{autres.map((a) => {
 							const s = secteurDe(secteurs, a.secteur);
 							return (

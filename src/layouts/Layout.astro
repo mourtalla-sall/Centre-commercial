@@ -18,7 +18,7 @@ import { enStyle } from "../lib/couleurs";
 const bandeau = Object.values(import.meta.glob("../components/BandeauUrgence.astro", { eager: true }))[0] as any;
 const Annonce = bandeau?.default ?? null;
 const apparence = import.meta.glob<{ getThemeVariables: () => Promise<Record<string, string> | null> }>("../modules/apparence/data.ts", { eager: true });
-import BoutonAppel from "../components/BoutonAppel.astro";
+// import BoutonAppel from "../components/BoutonAppel.astro";
 import BandeauCookies from "../components/BandeauCookies.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -101,7 +101,8 @@ const cheminFr = cheminFrCourant().replace(/\/$/, "") || "/";
 			<slot />
 		</main>
 		<Footer site={site} infos={infos} logo={logo} />
-		<BoutonAppel infos={infos} />
+		{/* Bouton rond « Appeler » (mobile) : absent des maquettes, gardé en commentaire */}
+		{/* <BoutonAppel infos={infos} /> */}
 		<BandeauCookies />
 		<EmDashBodyEnd page={pageCtx} />
 	</body>

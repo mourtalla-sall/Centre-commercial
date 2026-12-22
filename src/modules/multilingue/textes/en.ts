@@ -344,4 +344,10 @@ export default {
 	"Espace partenaires": "Partners",
 	"Nos partenaires engagés": "Our committed partners",
 	"Prochains événements co-organisés": "Upcoming co-organised events",
+	"Éditeur du site :": "Website publisher:",
+	"Contact :": "Contact:",
+	"Hébergement :": "Hosting:",
+	"Contacter": "Contact",
+	"Retrouvez tous les rendez-vous en liste ou sur le calendrier, filtrez par secteur et réservez votre place.": "Browse every event as a list or on the calendar, filter by sector and book your place.",
+	"Accessibilité": "Accessibility",
 } satisfies Record<string, string>;

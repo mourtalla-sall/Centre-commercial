@@ -38,6 +38,12 @@
 					"translatable": false
 				},
 				{
+					"slug": "image_mobile",
+					"label": "Image sur mobile (facultatif, sinon l'image de fond)",
+					"type": "image",
+					"translatable": false
+				},
+				{
 					"slug": "bouton_label",
 					"label": "Bouton principal — texte",
 					"type": "string"
@@ -288,6 +294,11 @@
 					"required": true
 				},
 				{
+					"slug": "libelle_court",
+					"label": "Libellé court sur mobile (facultatif)",
+					"type": "string"
+				},
+				{
 					"slug": "valeur",
 					"label": "Valeur (ex. 400)",
 					"type": "string",
@@ -479,7 +490,14 @@
 					"bouton_label": "Découvrir le centre",
 					"bouton_url": "/a-propos",
 					"bouton2_label": "",
-					"bouton2_url": ""
+					"bouton2_url": "",
+					"image_mobile": {
+						"$media": {
+							"file": "media/sections/hero-accueil-mobile.jpg",
+							"alt": "La cour du centre social animée, avec des habitants qui se promènent",
+							"filename": "hero-accueil-mobile.jpg"
+						}
+					}
 				}
 			},
 			{
@@ -778,7 +796,8 @@
 					"title": "Habitants accueillis chaque année",
 					"valeur": "1 200",
 					"suffixe": "+",
-					"ordre": 1
+					"ordre": 1,
+					"libelle_court": "Habitants accueillis / an"
 				}
 			},
 			{
@@ -789,7 +808,8 @@
 					"title": "Ateliers & activités hebdomadaires",
 					"valeur": "28",
 					"suffixe": "",
-					"ordre": 2
+					"ordre": 2,
+					"libelle_court": "Ateliers hebdomadaires"
 				}
 			},
 			{
@@ -800,7 +820,8 @@
 					"title": "Professionnels à votre écoute",
 					"valeur": "14",
 					"suffixe": "",
-					"ordre": 3
+					"ordre": 3,
+					"libelle_court": "Professionnels à l'écoute"
 				}
 			},
 			{
@@ -811,7 +832,8 @@
 					"title": "Bénévoles actifs du quartier",
 					"valeur": "45",
 					"suffixe": "",
-					"ordre": 4
+					"ordre": 4,
+					"libelle_court": "Bénévoles actifs"
 				}
 			}
 		],

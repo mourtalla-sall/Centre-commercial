@@ -32,7 +32,9 @@ const nom2 = coupe ? `${coupe[2]} ${coupe[3]}` : "";
 const cta = { href: lien("/contact"), label: t("Nous rencontrer") };
 ---
 
-<header class="sticky top-0 z-40 border-b border-bordure bg-fond/95 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-bordure">
+	<!-- Fond flouté sur un calque à part : un backdrop-filter sur <header> enfermerait le menu mobile (position fixed) dans l’en-tête -->
+	<div aria-hidden="true" class="absolute inset-0 -z-10 bg-fond/95 backdrop-blur"></div>
 	<div class="conteneur flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4 lg:h-24">
 		<a href={lien("/")} class="flex min-w-0 items-center gap-2 sm:gap-3 font-titre leading-[1.1] font-bold text-primaire">
 			{logo && <Image image={logo as any} alt="" class="h-8 w-auto shrink-0 object-contain min-[380px]:h-9 sm:h-11 lg:h-[4.25rem]" loading="eager" />}

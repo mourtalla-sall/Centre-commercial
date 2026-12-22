@@ -15,11 +15,11 @@ const quand = jourEtHeures(e);
 const ligne = detail ? `${detail} • ${quand.replace(/^\S+\s/, "")}` : [quand, e.lieu && surtitre ? e.lieu : e.resume].filter(Boolean).join(" • ");
 ---
 
-<article class:list={["relative flex items-center gap-5 rounded-carte border border-bordure/80 bg-carte p-5 ombre-carte md:p-6", className]}>
+<article class:list={["relative flex items-center gap-4 rounded-carte border border-bordure/80 bg-carte p-4 ombre-carte md:gap-5 md:p-6", className]}>
 	<EvenementDate debut={e.debut} couleur={couleur} />
 	<div class="min-w-0">
-		{surtitre && <p class="text-sm font-medium text-[#2e6b4f]">{surtitre}</p>}
-		<Titre class="text-[1.1rem] leading-snug"><a href={e.url} class="after:absolute after:inset-0 hover:underline">{e.titre}</a></Titre>
-		<p class="mt-1 text-attenue">{ligne}</p>
+		{surtitre && <p class="text-[0.8rem] font-medium text-[#2e6b4f] md:text-sm">{surtitre}</p>}
+		<Titre class="text-[0.98rem] leading-snug md:text-[1.1rem]"><a href={e.url} class="after:absolute after:inset-0 hover:underline">{e.titre}</a></Titre>
+		<p class="mt-1 line-clamp-2 text-[0.85rem] text-attenue md:line-clamp-none md:text-base">{ligne}</p>
 	</div>
 </article>

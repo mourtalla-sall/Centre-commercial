@@ -22,8 +22,8 @@ const liste = evenements.filter((e) => e.partenaire).slice(0, nombre);
 {
 	liste.length > 0 && (
 		<Section fond={fond} anchor={id} reglage={r} class="!pt-0">
-			{(r.titre ?? titre) && <h2 class="mb-6 text-[1.4rem] md:text-[1.55rem]">{r.titre ?? titre}</h2>}
-			<ul class="grid gap-5 lg:grid-cols-2" role="list">
+			{(r.titre ?? titre) && <h2 class="mb-4 text-[1.15rem] md:mb-6 md:text-[1.55rem]">{r.titre ?? titre}</h2>}
+			<ul class="grid gap-3 md:gap-5 lg:grid-cols-2" role="list">
 				{liste.map((e, i) => (
 					<li><EvenementLigne evenement={e} couleur={i % 2 ? "bleu" : "vert"} surtitre={t("Avec {nom}", { nom: e.partenaire })} /></li>
 				))}

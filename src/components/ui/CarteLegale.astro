@@ -7,7 +7,7 @@ interface Props { id: string; numero?: number; titre: string }
 const { id, numero, titre } = Astro.props;
 ---
 
-<section id={id} class="scroll-mt-28 rounded-[1.75rem] border border-bordure/80 bg-white p-6 ombre-carte md:p-8" aria-labelledby={`${id}-titre`}>
-	<h2 id={`${id}-titre`} class="titre-souligne text-[1.45rem]">{numero && `${numero}. `}{titre}</h2>
-	<div class="mt-5"><slot /></div>
+<section id={id} class="scroll-mt-28 rounded-[1.5rem] border border-bordure/80 bg-white p-5 ombre-carte md:rounded-[1.75rem] md:p-8" aria-labelledby={`${id}-titre`}>
+	<h2 id={`${id}-titre`} class="titre-souligne text-[1.15rem] md:text-[1.45rem]">{numero && `${numero}. `}{titre}</h2>
+	<div class="mt-4 text-[0.9rem] md:mt-5 md:text-base"><slot /></div>
 </section>

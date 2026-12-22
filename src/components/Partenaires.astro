@@ -31,19 +31,19 @@ const r = await getSection(section);
 		<Section fond={fond} anchor={id} espacement={cartes ? "normal" : "reduit"} reglage={r}>
 			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} align={cartes ? "gauche" : "centre"} />
 			{cartes ? (
-				<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
+				<ul class="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3" role="list">
 					{partenaires.map((p) => (
-						<li class="flex flex-col rounded-carte border border-bordure/80 bg-carte p-6 ombre-carte">
+						<li class="flex flex-col rounded-carte border border-bordure/80 bg-carte p-5 ombre-carte md:p-6">
 							<div class="flex items-center gap-4">
-								<span class="grid size-[4.5rem] shrink-0 place-items-center overflow-hidden rounded-2xl border border-bordure bg-white p-2 text-primaire">
-									{p.logo ? <Image image={p.logo} alt={t("Logo de {nom}", { nom: p.title })} class="max-h-full w-auto object-contain" /> : <IconeChoisie nom={p.icone && p.icone !== "Aucune" ? p.icone : "Poignée de main"} class="size-10" />}
+								<span class="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-bordure bg-white p-2 text-primaire md:size-[4.5rem]">
+									{p.logo ? <Image image={p.logo} alt={t("Logo de {nom}", { nom: p.title })} class="max-h-full w-auto object-contain" /> : <IconeChoisie nom={p.icone && p.icone !== "Aucune" ? p.icone : "Poignée de main"} class="size-8 md:size-10" />}
 								</span>
 								<div class="min-w-0">
-									<h3 class="text-[1.1rem] leading-snug">{p.title}</h3>
-									{p.type && <p class="mt-0.5 text-[0.95rem] font-medium text-[#2e6b4f]">{p.type}</p>}
+									<h3 class="text-[0.98rem] leading-snug md:text-[1.1rem]">{p.title}</h3>
+									{p.type && <p class="mt-0.5 text-[0.85rem] font-medium text-[#2e6b4f] md:text-[0.95rem]">{p.type}</p>}
 								</div>
 							</div>
-							{toParagraphs(p.description).map((d) => <p class="mt-4 text-attenue">{d}</p>)}
+							{toParagraphs(p.description).map((d) => <p class="mt-3 text-[0.95rem] text-attenue md:mt-4 md:text-base">{d}</p>)}
 							{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-4 font-medium text-primaire underline underline-offset-4">{t("Visiter le site")}<span class="sr-only"> : {p.title}</span></a>}
 						</li>
 					))}

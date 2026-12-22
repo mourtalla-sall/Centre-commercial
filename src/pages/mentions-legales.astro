@@ -17,29 +17,29 @@ import { getTexte } from "../modules/core/data";
 
 const [confidentialite, accessibilite] = await Promise.all([getTexte("politique-confidentialite"), getTexte("declaration-accessibilite")]);
 const pastilles = [
-	{ ancre: "mentions", texte: t("Mentions légales"), fond: "bg-pastel-vert" },
-	...(confidentialite ? [{ ancre: "confidentialite", texte: t("Confidentialité (RGPD)"), fond: "bg-pastel-bleu" }] : []),
-	...(accessibilite ? [{ ancre: "accessibilite", texte: t("Déclaration d'accessibilité"), fond: "bg-pastel-jaune" }] : []),
+	{ ancre: "mentions", texte: t("Mentions légales"), court: t("Mentions légales"), fond: "bg-pastel-vert" },
+	...(confidentialite ? [{ ancre: "confidentialite", texte: t("Confidentialité (RGPD)"), court: t("Confidentialité (RGPD)"), fond: "bg-pastel-bleu" }] : []),
+	...(accessibilite ? [{ ancre: "accessibilite", texte: t("Déclaration d'accessibilité"), court: t("Accessibilité"), fond: "bg-pastel-jaune" }] : []),
 ];
 let n = 0;
 ---
 
 <Layout title={t("Informations légales & accessibilité")} description={t("Mentions légales, politique de protection des données personnelles (RGPD) et déclaration d'accessibilité du site.")}>
 	<div class="hero-degrade">
-		<header class="conteneur max-w-[54rem] pt-10 pb-10 md:pt-14 md:pb-12">
-			<h1 class="text-[2.3rem] leading-[1.08] md:text-[3.1rem]">{t("Informations légales & accessibilité")}</h1>
-			<p class="mt-3 text-lg text-attenue">{t("Mentions légales obligatoires, politique de protection des données personnelles (RGPD) et déclaration d'accessibilité numérique du site.")}</p>
-			<nav class="mt-6" aria-label={t("Sur cette page")}>
-				<ul class="flex flex-wrap gap-3" role="list">
+		<header class="conteneur max-w-[54rem] pt-6 pb-8 md:pt-14 md:pb-12">
+			<h1 class="text-[1.85rem] leading-[1.12] md:text-[3.1rem] md:leading-[1.08]">{t("Informations légales & accessibilité")}</h1>
+			<p class="mt-3 text-attenue md:text-lg">{t("Mentions légales obligatoires, politique de protection des données personnelles (RGPD) et déclaration d'accessibilité numérique du site.")}</p>
+			<nav class="mt-4 md:mt-6" aria-label={t("Sur cette page")}>
+				<ul class="flex flex-wrap gap-2 md:gap-3" role="list">
 					{pastilles.map((p) => (
-						<li><a href={`#${p.ancre}`} class:list={["inline-block rounded-full px-4 py-2 font-medium text-primaire hover:underline", p.fond]}>{p.texte}</a></li>
+						<li><a href={`#${p.ancre}`} class:list={["inline-block rounded-full px-3 py-1 text-sm font-medium text-primaire hover:underline md:px-4 md:py-2 md:text-base", p.fond]}><span class="md:hidden">{p.court}</span><span class="hidden md:inline">{p.texte}</span></a></li>
 					))}
 				</ul>
 			</nav>
 		</header>
 	</div>
 
-	<div class="conteneur grid max-w-[54rem] gap-8 py-10 md:py-14">
+	<div class="conteneur grid max-w-[54rem] gap-4 py-6 md:gap-8 md:py-14">
 		<CarteLegale id="mentions" numero={++n} titre={t("Mentions légales")}>
 			<MentionsLegales nu />
 		</CarteLegale>

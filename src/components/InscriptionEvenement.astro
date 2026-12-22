@@ -35,12 +35,12 @@ const toutComplet = dates.length > 0 && dates.every((d) => d.complet);
 /** Nombre de dates affichées avant « Voir les autres dates » */
 const VISIBLES = 3;
 const premiereLibre = Math.max(0, dates.findIndex((d) => !d.complet));
-const champ = "w-full rounded-xl border border-[#8c96a3] bg-white px-4 py-2.5 text-texte placeholder:text-[#6b7280]";
+const champ = "w-full min-w-0 rounded-xl border border-[#8c96a3] bg-white px-3 py-2 text-texte placeholder:text-[#6b7280] md:px-4 md:py-2.5";
 const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-bordure bg-white px-4 py-3 has-[:checked]:border-primaire has-[:checked]:bg-[#f2f6fb]";
 ---
 
-<section id="inscription" class="scroll-mt-28 rounded-carte border border-bordure bg-[#f6f0e7] p-6 md:p-7" aria-labelledby="titre-inscription">
-	<h2 id="titre-inscription" class="text-[1.3rem]">{t("Réserver votre place")}</h2>
+<section id="inscription" class="scroll-mt-28 rounded-carte border border-bordure bg-[#f6f0e7] p-4 sm:p-6 md:p-7" aria-labelledby="titre-inscription">
+	<h2 id="titre-inscription" class="text-[1.1rem] md:text-[1.3rem]">{t("Réserver votre place")}</h2>
 
 	{message && (
 		<p class:list={["mt-4 rounded-xl p-4 font-medium", message.ok ? "bg-pastel-vert text-primaire" : "bg-red-50 text-red-900"]} role={message.ok ? "status" : "alert"}>
@@ -52,9 +52,9 @@ const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounde
 		!ouvertes ? (
 			<p class="mt-4 text-attenue">{t("Les inscriptions sont fermées pour cet événement.")}</p>
 		) : (
-			<form method="post" action={`/agenda/${e.slugPage}/inscription?langue=${langue()}`} class="mt-5 grid gap-4 sm:grid-cols-2">
+			<form method="post" action={`/agenda/${e.slugPage}/inscription?langue=${langue()}`} class="mt-4 grid grid-cols-2 gap-3 md:mt-5 md:gap-4">
 				{dates.length > 1 ? (
-					<fieldset class="sm:col-span-2">
+					<fieldset class="col-span-2">
 						<legend class="mb-2 text-[0.95rem] font-medium text-primaire">{t("Date")}</legend>
 						<div class="grid gap-2">
 							{dates.map((d, i) => {
@@ -95,20 +95,20 @@ const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounde
 				)}
 
 				<label class="grid gap-1.5">
-					<span class="text-[0.95rem] font-medium text-primaire">{t("Nom")}</span>
+					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("Nom")}</span>
 					<input name="nom" required minlength="2" maxlength="80" autocomplete="family-name" placeholder={t("Votre nom")} class={champ} />
 				</label>
 				<label class="grid gap-1.5">
-					<span class="text-[0.95rem] font-medium text-primaire">{t("Prénom")}</span>
+					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("Prénom")}</span>
 					<input name="prenom" maxlength="60" autocomplete="given-name" placeholder={t("Votre prénom")} class={champ} />
 				</label>
-				<label class="grid gap-1.5 sm:col-span-2">
-					<span class="text-[0.95rem] font-medium text-primaire">{t("E-mail ou téléphone")}</span>
+				<label class="grid gap-1.5 col-span-2">
+					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("E-mail ou téléphone")}</span>
 					<input name="contact" required maxlength="200" autocomplete="email" placeholder={t("exemple@mail.fr")} aria-describedby="aide-contact" class={champ} />
 					<span id="aide-contact" class="text-sm text-attenue">{t("Avec un e-mail, vous recevez la confirmation et un lien pour annuler.")}</span>
 				</label>
-				<label class="grid gap-1.5 sm:col-span-2">
-					<span class="text-[0.95rem] font-medium text-primaire">{t("Nombre de participants")}</span>
+				<label class="grid gap-1.5 col-span-2">
+					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("Nombre de participants")}</span>
 					<select name="personnes" class={champ}>
 						{Array.from({ length: maxPersonnes }, (_, i) => <option value={i + 1}>{i === 0 ? t("1 participant") : t("{n} participants", { n: i + 1 })}</option>)}
 					</select>
@@ -116,12 +116,12 @@ const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounde
 				{/* Champ piège pour les robots, invisible pour les visiteurs */}
 				<label class="absolute -left-[9999px]" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
 
-				<div class="sm:col-span-2">
+				<div class="col-span-2">
 					<button type="submit" class="w-full rounded-bouton bg-cta px-6 py-3.5 font-medium text-white shadow-[0_8px_18px_-8px_rgba(191,82,57,0.7)] hover:bg-cta-fonce">
 						{toutComplet ? t("M'inscrire sur la liste d'attente") : t("Confirmer la réservation")}
 					</button>
 				</div>
-				<p class="text-sm text-attenue sm:col-span-2">
+				<p class="text-sm text-attenue col-span-2">
 					{t("Vos coordonnées servent uniquement à gérer votre réservation et à vous prévenir en cas de changement.")}{" "}
 					<a href={lien("/politique-de-confidentialite")} class="underline">{t("Lire la politique de confidentialité")}</a>
 				</p>

@@ -47,6 +47,19 @@ Menu principal (admin › Menus) : Le centre, Activités, Agenda, Partenaires, N
 
 Le surbooking reste impossible (inscriptions sous verrou).
 
+**Fidélité aux maquettes (mobile compris)** : chaque page mobile suit sa maquette « - Mobile ». Les éléments du template absents des maquettes sont **gardés en commentaire** dans le code (rien n'est supprimé) :
+- bouton d'appel flottant (`Layout.astro`) ;
+- lien « Gérer les cookies » et ligne « © … Site réalisé par La Forge » du pied de page (`Footer.astro`) ;
+- fil d'Ariane, bouton « Ajouter à mon calendrier » (.ics) et boutons de partage de la fiche événement (`agenda/[slug].astro`).
+
+Sur mobile, le pied de page masque les réseaux sociaux et l'icône PDF (absents des maquettes Contact et Le centre).
+
+> ⚠️ **Cookies** : si le site dépose un jour des cookies soumis à consentement (statistiques, vidéos intégrées…), remettre le lien « Gérer les cookies » dans `Footer.astro` : la CNIL exige qu'on puisse retirer son consentement à tout moment.
+
+Champs ajoutés pour le mobile (admin › Sections) :
+- **Héros › Image sur mobile** (`image_mobile`, facultatif) : la maquette mobile de l'accueil montre une autre photo que l'ordinateur. Vide : l'image principale est reprise. L'image actuelle est découpée dans la maquette (basse définition), à remplacer ;
+- **Chiffres › Libellé court sur mobile** (`libelle_court`, facultatif) : ex. « Bénévoles actifs » au lieu du libellé complet.
+
 **Reste à faire :**
 - **Arabe** : le sélecteur de langue des maquettes propose l'arabe. Il n'est **pas encore en place** : seuls le français et l'anglais existent. À ajouter avec affichage de droite à gauche (`pnpm forge langue ar`, puis `dir="rtl"` dans `Layout.astro`).
 - **Réservations** (cahier des charges) : validation manuelle par le secrétariat, commentaire, consentement RGPD, activités payantes, rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement.

@@ -20,17 +20,19 @@ const couleurs = ["vert", "rose", "bleu", "jaune"] as const;
 {
 	tx && (
 		<Section fond={fond} anchor={id} reglage={r}>
-			<div class="grid gap-8 rounded-[1.75rem] border border-bordure bg-carte p-6 ombre-carte md:p-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14">
+			<div class="grid gap-6 rounded-[1.75rem] border border-bordure bg-carte p-5 ombre-carte md:gap-8 md:p-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14">
 				<div>
-					{(r.titre ?? tx.titre) && <h2 class="titre-souligne text-[1.75rem] md:text-[2.3rem]">{r.titre ?? tx.titre}</h2>}
-					<div class="prose-forge mt-6 !text-base text-attenue md:!text-[1.05rem]"><PortableText value={tx.contenu} /></div>
+					{(r.titre ?? tx.titre) && <h2 class="titre-souligne text-[1.4rem] md:text-[2.3rem]">{r.titre ?? tx.titre}</h2>}
+					<div class="prose-forge mt-4 !text-[0.95rem] text-attenue md:mt-6 md:!text-[1.05rem]"><PortableText value={tx.contenu} /></div>
 				</div>
 				{chiffres.length > 0 && (
 					<dl class="grid grid-cols-2 gap-3 md:gap-4">
 						{chiffres.map((c, i) => (
-							<div class:list={["flex flex-col-reverse justify-center gap-1 rounded-2xl px-3 py-6 text-center md:py-8", COULEURS[couleurs[i % 4]].fond]}>
-								<dt class="font-medium text-primaire">{c.title}</dt>
-								<dd class="font-titre text-[2rem] leading-none font-bold text-primaire md:text-[2.3rem]">{nombreTexte(c.valeur)}{c.suffixe}</dd>
+							<div class:list={["flex flex-col-reverse justify-center gap-1 rounded-2xl px-2 py-4 text-center md:px-3 md:py-8", COULEURS[couleurs[i % 4]].fond]}>
+								<dt class="text-[0.85rem] leading-snug font-medium text-primaire md:text-base">
+									{c.libelle_court ? <><span class="md:hidden">{c.libelle_court}</span><span class="hidden md:inline">{c.title}</span></> : c.title}
+								</dt>
+								<dd class="font-titre text-[1.6rem] leading-none font-bold text-primaire md:text-[2.3rem]">{nombreTexte(c.valeur)}{c.suffixe}</dd>
 							</div>
 						))}
 					</dl>
