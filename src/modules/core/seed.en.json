@@ -13,7 +13,8 @@
 			"label": "Footer — legal links",
 			"items": {
 				"/mentions-legales": "Legal notice",
-				"/politique-de-confidentialite": "Privacy policy"
+				"/politique-de-confidentialite": "Privacy policy",
+				"/accessibilite": "Accessibility"
 			}
 		}
 	},
@@ -279,6 +280,113 @@
 					],
 					"bouton_label": "See events and register",
 					"bouton2_label": "Contact us"
+				}
+			},
+			"declaration-accessibilite": {
+				"data": {
+					"title": "Accessibility statement",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The Centre Social Malpassé is committed to making its website accessible to everyone, in accordance with article 47 of French law no. 2005-102 of 11 February 2005."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Compliance status"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The website has not yet undergone a full compliance audit against the French accessibility standard (RGAA). Without an audit, it is declared non-compliant. [To be updated after an audit.]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What has been done"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Colour contrast meeting WCAG level AA, full keyboard navigation, a link to skip straight to the content, structured headings, text alternatives for images, clearly labelled forms, larger text for easier reading, and support for the device’s “reduce motion” setting."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The website has been checked with the automated tools axe and Lighthouse (accessibility score of 100/100). These tools do not replace a full audit."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Report a problem"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If you cannot access some content or a service, contact us: we will help you get the information in another way (by phone, by email or at the centre’s reception). Our contact details are at the bottom of every page and on the Contact page."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Remedies"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If you have reported an accessibility issue and have not received a satisfactory answer, you can write to the Défenseur des droits (www.defenseurdesdroits.fr)."
+								}
+							]
+						}
+					]
 				}
 			}
 		}

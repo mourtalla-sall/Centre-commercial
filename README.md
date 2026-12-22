@@ -32,7 +32,7 @@ Le dossier `maquette/` n'est **pas versionné** : chaque développeur le garde e
 | Agenda / actualités | À adapter : vue calendrier et filtres par secteur et par date |
 | Contact & accès | À adapter : maquette contact, objet « Partenariat » |
 | Espace partenaires | À faire |
-| Mentions légales, confidentialité, accessibilité | À compléter (déclaration d'accessibilité) |
+| Mentions légales, confidentialité, accessibilité | ✅ Pages en place, dont `/accessibilite` (déclaration, texte dans admin › Textes de page) ; textes à valider par le centre |
 
 L'accueil contient, dans l'ordre :
 1. l'en-tête de page ;
@@ -49,6 +49,20 @@ Les autres blocs du template sont gardés en commentaire en bas du fichier.
 - **Réservations** : le surbooking est corrigé (inscriptions sous verrou, testé avec 20 inscriptions simultanées). Le cahier des charges demande aussi une validation manuelle par le secrétariat (statuts en attente, validée, refusée, liste d'attente). Il demande aussi un commentaire et le consentement RGPD dans le formulaire, des activités payantes avec tarif, et le rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement : il faut l'adapter.
 - **Menu** : ne garder que les pages du cahier des charges. Il reste « Devis » et « Blog », qui viennent de modules ; éteindre `devis` si le module n'est pas vendu.
 - **En-tête** : le bouton du cahier des charges, « [bouton CTA / numéro de téléphone cliquable] », est à trancher. Aujourd'hui, c'est le numéro qui s'affiche.
+
+### SEO et accessibilité
+
+État vérifié le 22/12/2026 sur toutes les pages (FR et EN) :
+- **Lighthouse** : 100/100 en SEO, accessibilité et bonnes pratiques (accueil, le centre, secteurs, agenda, contact, blog, accessibilité, version anglaise) ;
+- **axe-core** (WCAG 2.1 AA + bonnes pratiques), en mobile et en ordinateur : aucune violation ;
+- **clavier** : lien « Aller au contenu », menu mobile (Entrée ouvre, Échap ferme et rend le focus), onglets avec les flèches.
+
+À retenir :
+- **Titre de l'accueil** = nom du site + slogan (admin › Informations › Slogan). Le garder court, environ 60 caractères au total, avec « Marseille 13e » (mot-clé du CDC).
+- **Descriptions Google** : celle d'une page avec en-tête, c'est le sous-titre de son en-tête (admin › En-têtes de page) ; les autres sont dans le code de la page (`description=…`).
+- **Liens « En savoir plus » / « Lire l'article »** : le titre est ajouté en texte masqué (`sr-only`), pour Google et les lecteurs d'écran. Garder ce principe pour tout nouveau lien générique.
+- **Déclaration d'accessibilité** : elle déclare le site « non conforme » tant qu'aucun audit RGAA complet n'a été fait (règle légale). À mettre à jour après un audit.
+- **Encore à faire** : remplacer les articles de blog de démo (menuiserie), éteindre le module `devis` s'il n'est pas vendu (sa page est dans le sitemap), et créer ou relier la fiche **Google Business Profile** (CDC § 06).
 
 ### Les secteurs
 

@@ -13,18 +13,18 @@
 			},
 			"a-propos": {
 				"data": {
-					"title": "About",
-					"surtitre": "About",
-					"titre": "A team passionate about wood",
-					"sous_titre": "Three craftspeople, one workshop, the same high standards."
+					"title": "The centre",
+					"surtitre": "The centre",
+					"titre": "A place to live and meet in the heart of Malpassé",
+					"sous_titre": "The Centre Social Malpassé welcomes, listens to and supports residents of all ages in the neighbourhood, in Marseille 13th, through community and educational projects."
 				}
 			},
 			"services": {
 				"data": {
-					"title": "Services",
-					"surtitre": "Services",
-					"titre": "What we offer",
-					"sous_titre": "Design, making and installation, for private clients and businesses."
+					"title": "Our sectors",
+					"surtitre": "Our sectors",
+					"titre": "Activities for all ages",
+					"sous_titre": "Childhood, youth, family, services and neighbourhood life: discover the activities of the Centre Social Malpassé in Marseille 13th."
 				}
 			}
 		},

@@ -1,7 +1,7 @@
 {
 	"settings": {
 		"title": "Centre Social Malpassé",
-		"tagline": "Un lieu de vie et d'accompagnement pour tous les habitants de Malpassé",
+		"tagline": "Activités et entraide à Marseille 13e",
 		"seo": {
 			"titleSeparator": "—"
 		},
@@ -184,6 +184,11 @@
 					"type": "custom",
 					"label": "Politique de confidentialité",
 					"url": "/politique-de-confidentialite"
+				},
+				{
+					"type": "custom",
+					"label": "Accessibilité",
+					"url": "/accessibilite"
 				}
 			]
 		}
@@ -491,6 +496,117 @@
 					"bouton_url": "/agenda",
 					"bouton2_label": "Nous contacter",
 					"bouton2_url": "/contact"
+				}
+			},
+			{
+				"id": "declaration-accessibilite",
+				"slug": "declaration-accessibilite",
+				"status": "published",
+				"data": {
+					"title": "Déclaration d'accessibilité",
+					"titre": "",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le Centre Social Malpassé s'engage à rendre son site internet accessible à toutes et à tous, conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "État de conformité"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le site n'a pas encore fait l'objet d'un audit de conformité complet au Référentiel général d'amélioration de l'accessibilité (RGAA). En l'absence d'audit, il est déclaré non conforme. [À mettre à jour après un audit : « partiellement conforme » ou « totalement conforme », avec le taux obtenu.]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ce qui a été mis en place"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Contrastes de couleurs conformes au niveau AA des règles WCAG, navigation complète au clavier, lien d'accès direct au contenu, titres hiérarchisés, textes alternatifs sur les images, formulaires avec des intitulés clairs, texte agrandi pour faciliter la lecture, et respect du réglage « réduire les animations » de l'appareil."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le site a été vérifié avec les outils automatiques axe et Lighthouse (score d'accessibilité de 100/100). Ces outils ne remplacent pas un audit complet."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Signaler un problème"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Si vous n'arrivez pas à accéder à un contenu ou à un service, contactez-nous : nous vous aiderons à obtenir l'information sous une autre forme (par téléphone, par e-mail ou à l'accueil du centre). Nos coordonnées figurent en bas de chaque page et sur la page Contact."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Voies de recours"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Si vous nous avez signalé un défaut d'accessibilité et que vous n'avez pas obtenu de réponse satisfaisante, vous pouvez écrire au Défenseur des droits (www.defenseurdesdroits.fr) ou contacter son délégué dans votre région."
+								}
+							]
+						}
+					]
 				}
 			}
 		]

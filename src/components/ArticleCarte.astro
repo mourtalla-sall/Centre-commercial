@@ -30,6 +30,6 @@ const { article: a, titreNiveau: Titre = "h3" } = Astro.props;
 			<a href={a.url} class="hover:text-primaire">{a.titre}</a>
 		</Titre>
 		{a.extrait && <p class="mt-3 text-attenue">{a.extrait}</p>}
-		<a href={a.url} class="mt-auto pt-5 font-semibold text-primaire" aria-label={t("Lire l'article : {titre}", { titre: a.titre })}>{t("Lire l'article")}<Icon name="arrow" class="fleche ml-1 inline size-[1.1em] align-[-0.2em]" /></a>
+		<a href={a.url} class="mt-auto pt-5 font-semibold text-primaire" >{t("Lire l'article")}<span class="sr-only"> : {a.titre}</span><Icon name="arrow" class="fleche ml-1 inline size-[1.1em] align-[-0.2em]" /></a>
 	</div>
 </article>

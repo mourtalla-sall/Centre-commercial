@@ -463,10 +463,17 @@
 				"slug": "a-propos",
 				"status": "published",
 				"data": {
-					"title": "À propos",
-					"surtitre": "À propos",
-					"titre": "Une équipe de passionnés du bois",
-					"sous_titre": "Trois artisans, un atelier, une même exigence."
+					"title": "Le centre",
+					"surtitre": "Le centre",
+					"titre": "Un lieu de vie au cœur de Malpassé",
+					"sous_titre": "Le Centre Social Malpassé accueille, écoute et accompagne les habitants de tous âges du quartier, à Marseille 13e, autour de projets solidaires et éducatifs.",
+					"image": {
+						"$media": {
+							"file": "media/core/presentation-centre.jpg",
+							"alt": "Habitants et partenaires réunis autour d'une table dans le quartier",
+							"filename": "presentation-centre.jpg"
+						}
+					}
 				}
 			},
 			{
@@ -474,10 +481,10 @@
 				"slug": "services",
 				"status": "published",
 				"data": {
-					"title": "Services",
-					"surtitre": "Services",
-					"titre": "Nos prestations",
-					"sous_titre": "Conception, fabrication et pose, pour les particuliers et les professionnels."
+					"title": "Nos secteurs",
+					"surtitre": "Nos secteurs",
+					"titre": "Des activités pour tous les âges",
+					"sous_titre": "Enfance, jeunesse, famille, services et vie de quartier : découvrez les activités du Centre Social Malpassé à Marseille 13e."
 				}
 			}
 		],

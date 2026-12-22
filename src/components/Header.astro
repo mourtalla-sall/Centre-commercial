@@ -103,9 +103,16 @@ const isCurrent = (url: string) => {
 <script>
 	const btn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
 	const menu = document.querySelector<HTMLElement>("[data-menu]");
-	btn?.addEventListener("click", () => {
-		const open = btn.getAttribute("aria-expanded") === "true";
-		btn.setAttribute("aria-expanded", String(!open));
-		menu?.classList.toggle("hidden", open);
+	const basculer = (ouvrir: boolean) => {
+		btn?.setAttribute("aria-expanded", String(ouvrir));
+		menu?.classList.toggle("hidden", !ouvrir);
+	};
+	btn?.addEventListener("click", () => basculer(btn.getAttribute("aria-expanded") !== "true"));
+	// Échap ferme le menu ouvert et remet le focus sur le bouton (navigation au clavier)
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") {
+			basculer(false);
+			btn.focus();
+		}
 	});
 </script>

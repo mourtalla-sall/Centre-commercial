@@ -14,7 +14,7 @@ const [{ articles, suite: suivant, cacheHint }, categories] = await Promise.all(
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Layout title={t("Blog")} description={t("Conseils, réalisations et actualités.")} robots={suite ? "noindex, follow" : undefined}>
+<Layout title={t("Blog")} description={t("Actualités du centre social : vie du quartier, projets, temps forts et informations pratiques pour les habitants.")} robots={suite ? "noindex, follow" : undefined}>
 	<TitrePage titre={t("Blog")} intro={t("Conseils, réalisations et actualités.")} />
 	<section class="conteneur py-10 md:py-14">
 		{

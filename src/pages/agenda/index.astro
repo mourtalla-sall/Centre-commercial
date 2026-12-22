@@ -19,7 +19,7 @@ const [{ evenements: aVenir, cacheHint }, { evenements: passes }] = await Promis
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Layout title={t("Agenda")} description={t("Nos prochains rendez-vous : ateliers, salons, portes ouvertes.")}>
+<Layout title={t("Agenda")} description={t("Sorties, ateliers, fêtes de quartier et activités pour tous les âges au centre social : consultez l'agenda et pré-inscrivez-vous en ligne.")}>
 	<TitrePage titre={t("Agenda")} intro={t("Nos prochains rendez-vous.")} />
 	<section class="conteneur py-10 md:py-14">
 		{

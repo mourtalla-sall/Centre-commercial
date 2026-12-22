@@ -264,4 +264,11 @@ export default {
 	"Permanences d'inscription du secrétariat": "Registration desk hours",
 	"Adresse et plan d'accès": "Address and directions",
 	"Permanences d'inscription": "Registration hours",
+	"Déclaration d'accessibilité": "Accessibility statement",
+	"Accessibilité du site : état de conformité, mesures mises en place, comment signaler un problème et voies de recours.": "Website accessibility: compliance status, measures in place, how to report a problem and remedies.",
+	"Le centre": "The centre",
+	"Nos secteurs": "Our sectors",
+	"Contact rapide": "Quick contact",
+	"Sorties, ateliers, fêtes de quartier et activités pour tous les âges au centre social : consultez l'agenda et pré-inscrivez-vous en ligne.": "Outings, workshops, neighbourhood celebrations and activities for all ages at the community centre: see the calendar and pre-register online.",
+	"Actualités du centre social : vie du quartier, projets, temps forts et informations pratiques pour les habitants.": "Community centre news: neighbourhood life, projects, highlights and practical information for residents.",
 } satisfies Record<string, string>;
