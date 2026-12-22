@@ -1,0 +1,2 @@
+# Fichiers binaires : jamais de conversion des fins de ligne (un PDF converti est cassé)
+*.pdf binary
