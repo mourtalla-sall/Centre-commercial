@@ -18,15 +18,29 @@ if (!moduleActif("secteurs")) return;
 interface Props { titre?: string; intro?: string; page?: string; fond?: string; id?: string; section?: string }
 const { titre, intro, page = "/services", fond, id, section } = Astro.props;
 const [secteurs, r] = await Promise.all([getSecteurs(), getSection(section)]);
+
+/**
+ * Largeur de chaque carte : aucune case vide en bas de la grille.
+ * - mobile : 2 colonnes, la dernière carte seule prend toute la ligne ;
+ * - tablette : grille de 6 (3 cartes par ligne), les cartes de la dernière ligne s'élargissent ;
+ * - ordinateur : 5 colonnes, une carte chacune.
+ */
+const n = secteurs.length;
+const reste = n % 3;
+const largeur = (i: number) => [
+	i === n - 1 && n % 2 === 1 ? "col-span-2" : "col-span-1",
+	reste !== 0 && i >= n - reste ? (reste === 1 ? "md:col-span-6" : "md:col-span-3") : "md:col-span-2",
+	"lg:col-span-1",
+];
 ---
 
 {
 	secteurs.length > 0 && (
 		<Section fond={fond} anchor={id} reglage={r}>
 			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
-			<ul class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 lg:grid-cols-5" role="list">
+			<ul class="grid grid-cols-2 gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-5" role="list">
 				{secteurs.map((s, i) => (
-					<li class:list={[i === secteurs.length - 1 && secteurs.length % 2 === 1 && "col-span-2 md:col-span-1"]}>
+					<li class:list={largeur(i)}>
 						<a
 							href={lien(`${page}#${s.ancre}`)}
 							class:list={["flex h-full min-h-40 flex-col items-center justify-center gap-4 rounded-carte p-5 text-center text-primaire shadow-[0_6px_14px_-8px_rgb(19_59_92/0.35)] transition-transform hover:-translate-y-1 md:min-h-52 lg:min-h-64", COULEURS[s.couleur].fond]}
