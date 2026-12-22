@@ -198,6 +198,12 @@
 		.forge-form .ec-form-field--half { width: 100%; }
 	}
 
+/* Pied de page (maquettes) : fond vert sauge, texte bleu marine */
+.pied-sauge {
+	background-color: var(--color-sauge);
+	color: var(--color-primaire);
+}
+
 /* Événement passé : image grisée, texte gardé lisible (contraste suffisant) */
 .evenement-passe img {
 	filter: grayscale(0.6);
