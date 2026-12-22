@@ -164,7 +164,7 @@
 	.forge-form .ec-form {
 		--ec-form-gap: 1.25rem;
 		/* Bordure des champs assez foncée (contraste 3:1, RGAA 3.3) */
-		--ec-form-field-border: 1px solid #8c96a3;
+		--ec-form-field-border: 1px solid #78828f; /* contraste ≥ 3:1 sur blanc et sur crème (RGAA 3.3) */
 		--ec-form-field-radius: 0.75rem;
 		--ec-form-field-padding: 0.7rem 1rem;
 		--ec-form-field-bg: #fdfcfa;

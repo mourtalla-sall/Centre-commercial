@@ -350,4 +350,5 @@ export default {
 	"Contacter": "Contact",
 	"Retrouvez tous les rendez-vous en liste ou sur le calendrier, filtrez par secteur et réservez votre place.": "Browse every event as a list or on the calendar, filter by sector and book your place.",
 	"Accessibilité": "Accessibility",
+	"Les champs marqués d'un astérisque (*) sont obligatoires.": "Fields marked with an asterisk (*) are required.",
 } satisfies Record<string, string>;

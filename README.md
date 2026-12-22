@@ -49,12 +49,14 @@ Le surbooking reste impossible (inscriptions sous verrou).
 
 **Fidélité aux maquettes (mobile compris)** : chaque page mobile suit sa maquette « - Mobile ». Les éléments du template absents des maquettes sont **gardés en commentaire** dans le code (rien n'est supprimé) :
 - bouton d'appel flottant (`Layout.astro`) ;
-- lien « Gérer les cookies » et ligne « © … Site réalisé par La Forge » du pied de page (`Footer.astro`) ;
+- ligne « © … Site réalisé par La Forge » du pied de page (`Footer.astro`) ;
 - fil d'Ariane, bouton « Ajouter à mon calendrier » (.ics) et boutons de partage de la fiche événement (`agenda/[slug].astro`).
 
 Sur mobile, le pied de page masque les réseaux sociaux et l'icône PDF (absents des maquettes Contact et Le centre).
 
-> ⚠️ **Cookies** : si le site dépose un jour des cookies soumis à consentement (statistiques, vidéos intégrées…), remettre le lien « Gérer les cookies » dans `Footer.astro` : la CNIL exige qu'on puisse retirer son consentement à tout moment.
+> ⚠️ **Cookies** : le lien « Gérer les cookies » du pied de page n'est pas dans les maquettes mais il est **gardé** : le site dépose des cookies soumis à consentement (carte Google, mesure d'audience) et la CNIL exige qu'on puisse retirer son consentement à tout moment.
+
+**Accessibilité (RGAA)** : champs obligatoires signalés par un astérisque avec la phrase d'explication, bordure des champs à 3:1 minimum, saisie automatique des coordonnées, « (nouvelle fenêtre) » annoncé sur les liens externes.
 
 Champs ajoutés pour le mobile (admin › Sections) :
 - **Héros › Image sur mobile** (`image_mobile`, facultatif) : la maquette mobile de l'accueil montre une autre photo que l'ordinateur. Vide : l'image principale est reprise. L'image actuelle est découpée dans la maquette (basse définition), à remplacer ;

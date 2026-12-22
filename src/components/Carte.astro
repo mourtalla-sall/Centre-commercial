@@ -29,7 +29,7 @@ const { embedUrl, itineraireUrl, adresse, class: className } = Astro.props;
 				<p class="max-w-sm text-sm text-attenue">{t("Afficher la carte charge un contenu de Google, qui peut déposer des cookies.")}</p>
 				<div class="flex flex-wrap justify-center gap-3">
 					<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce" data-carte-accept>{t("Afficher la carte")}</button>
-					<a href={itineraireUrl} target="_blank" rel="noopener noreferrer" class="rounded-bouton border border-bordure carte px-5 py-2.5 font-semibold">{t("Ouvrir dans Google Maps")}</a>
+					<a href={itineraireUrl} target="_blank" rel="noopener noreferrer" class="rounded-bouton border border-bordure carte px-5 py-2.5 font-semibold">{t("Ouvrir dans Google Maps")}<span class="sr-only"> ({t("nouvelle fenêtre")})</span></a>
 				</div>
 			</div>
 		</div>

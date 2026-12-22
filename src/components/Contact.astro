@@ -40,7 +40,8 @@ const r = await getSection(section);
 		<div class="rounded-[1.5rem] border border-bordure/80 bg-white p-5 ombre-carte md:rounded-[1.75rem] md:p-10">
 			<h2 class="titre-souligne text-[1.2rem] md:text-[1.55rem]">{r.titre ?? txt?.titre ?? t("Envoyer un message")}</h2>
 			{txt && txt.contenu?.length > 0 && <div class="mt-4 text-attenue"><PortableText value={txt.contenu} /></div>}
-			<div class:list={["forge-form mt-5 md:mt-7", import.meta.env.DEV && "forge-form-dev"]}><Form id={formulaireLangue(formulaire)} /></div>
+			<p class="mt-4 text-[0.85rem] text-attenue">{t("Les champs marqués d'un astérisque (*) sont obligatoires.")}</p>
+			<div class:list={["forge-form mt-4 md:mt-5", import.meta.env.DEV && "forge-form-dev"]}><Form id={formulaireLangue(formulaire)} /></div>
 		</div>
 
 		{
@@ -114,3 +115,9 @@ const r = await getSection(section);
 		}
 	</div>
 </Section>
+
+<script>
+	// Saisie automatique des coordonnées (RGAA 11.13) : le formulaire vient de l'extension Forms, qui ne la règle pas
+	const auto: Record<string, string> = { nom: "family-name", prenom: "given-name", email: "email", telephone: "tel" };
+	for (const [nom, valeur] of Object.entries(auto)) document.querySelector(`.forge-form [name="${nom}"]`)?.setAttribute("autocomplete", valeur);
+</script>

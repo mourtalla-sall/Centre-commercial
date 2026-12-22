@@ -35,11 +35,14 @@ const ICONES_RESEAUX: Record<string, string> = {
 
 <footer class="pied-sauge relative mt-16">
 	<!-- Vague du haut -->
-	<svg class="absolute -top-12 left-0 h-12 w-full md:-top-16 md:h-16" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-		<path d="M0 22 C 220 70, 470 66, 760 44 S 1230 14, 1440 26 L1440 80 L0 80 Z" fill="var(--color-sauge)"></path>
+	<!-- Tracé relevé sur la maquette « Accueil - Desktop » : vague plate, deux creux légers -->
+	<svg class="absolute -top-12 left-0 h-12 w-full md:-top-16 md:h-16" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+		<path d="M0 20 C 19 25, 75 47, 113 50 C 150 54, 188 46, 225 41 C 263 37, 300 27, 338 23 C 375 19, 413 19, 450 19 C 488 19, 525 23, 563 25 C 600 27, 638 32, 675 33 C 713 35, 750 36, 788 34 C 825 32, 863 25, 900 21 C 938 18, 975 14, 1013 13 C 1050 12, 1088 15, 1125 17 C 1163 19, 1200 22, 1238 23 C 1275 24, 1316 23, 1350 21 C 1384 19, 1425 12, 1440 10 L1440 64 L0 64 Z" fill="var(--color-sauge)"></path>
 	</svg>
+	<!-- Forme décorative vert clair en bas à droite (maquette, ordinateur) -->
+	<div class="pointer-events-none absolute right-0 bottom-0 hidden h-[62%] w-[20%] rounded-tl-[3.5rem] bg-[#ccdece] lg:block" aria-hidden="true"></div>
 
-	<div class="conteneur relative grid gap-5 pt-4 pb-6 md:grid-cols-2 md:gap-8 md:pt-14 md:pb-8 lg:grid-cols-[1.1fr_1.1fr_0.95fr_auto] lg:items-center lg:gap-10">
+	<div class="conteneur relative grid gap-5 pt-4 pb-6 md:grid-cols-2 md:gap-8 md:pt-2 md:pb-8 lg:grid-cols-[1.1fr_1.1fr_0.95fr_auto] lg:items-center lg:gap-10">
 		<a href={lien("/")} class="flex items-center gap-3 font-titre text-[1.05rem] leading-tight font-bold text-primaire md:gap-4 md:text-xl">
 			{logo && <Image image={logo as any} alt="" class="h-11 w-auto object-contain md:h-16" />}
 			<span>{coupe ? <>{coupe[1]}<br /><span class="text-[0.9em]">{coupe[2]} {coupe[3]}</span></> : nom}</span>
@@ -69,7 +72,7 @@ const ICONES_RESEAUX: Record<string, string> = {
 					{infos.reseaux.map((r) => (
 						<li>
 							<a href={r.url} target="_blank" rel="noopener noreferrer" class="grid size-10 place-items-center rounded-full bg-primaire text-white transition-transform hover:-translate-y-0.5">
-								<Icon name={ICONES_RESEAUX[r.reseau] ?? "share-network"} poids="fill" class="size-6" label={r.label} />
+								<Icon name={ICONES_RESEAUX[r.reseau] ?? "share-network"} poids="fill" class="size-6" label={r.label} /><span class="sr-only"> ({t("nouvelle fenêtre")})</span>
 							</a>
 						</li>
 					))}
@@ -89,14 +92,14 @@ const ICONES_RESEAUX: Record<string, string> = {
 						</li>
 					))
 				}
-				{/* « Gérer les cookies » : absent des maquettes. À remettre si le site dépose des cookies
-				    soumis à consentement (vidéos, carte Google intégrée…) : la loi impose de pouvoir changer d'avis.
+				{/* « Gérer les cookies » : absent des maquettes, mais obligatoire (CNIL) tant que le site dépose
+				    des cookies soumis à consentement (carte Google, mesure d'audience) : rouvre le bandeau. */}
 				{hasModule("cookies") && (
 					<li class="flex items-center">
 						<span class="px-3 opacity-60 sm:px-5" aria-hidden="true">|</span>
 						<button type="button" class="hover:underline" data-consent-open>{t("Gérer les cookies")}</button>
 					</li>
-				)} */}
+				)}
 			</ul>
 			{
 				infos?.programmeUrl && (
@@ -114,7 +117,7 @@ const ICONES_RESEAUX: Record<string, string> = {
 	</div>
 
 	<!-- Vagues du bas (deux couches, comme la maquette) -->
-	<svg class="block h-12 w-full md:h-16" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+	<svg class="relative block h-12 w-full md:h-16" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
 		<path d="M0 22 C 260 38, 560 44, 860 30 S 1260 8, 1440 16 L1440 70 L0 70 Z" fill="#c9dccd"></path>
 		<path d="M0 44 C 300 34, 620 30, 900 42 S 1280 60, 1440 46 L1440 70 L0 70 Z" fill="#b1cfb7"></path>
 	</svg>

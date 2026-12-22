@@ -44,7 +44,7 @@ const r = await getSection(section);
 								</div>
 							</div>
 							{toParagraphs(p.description).map((d) => <p class="mt-3 text-[0.95rem] text-attenue md:mt-4 md:text-base">{d}</p>)}
-							{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-4 font-medium text-primaire underline underline-offset-4">{t("Visiter le site")}<span class="sr-only"> : {p.title}</span></a>}
+							{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-4 font-medium text-primaire underline underline-offset-4">{t("Visiter le site")}<span class="sr-only"> : {p.title}</span><span class="sr-only"> ({t("nouvelle fenêtre")})</span></a>}
 						</li>
 					))}
 				</ul>
@@ -52,7 +52,7 @@ const r = await getSection(section);
 				<ul class="flex flex-wrap items-center justify-center gap-x-12 gap-y-8" role="list">
 					{partenaires.map((p) => {
 						const logo = p.logo ? <Image image={p.logo} alt={p.title} class="h-12 w-auto object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" /> : <span class="text-lg font-semibold">{p.title}</span>;
-						return <li>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" title={p.title}>{logo}</a> : logo}</li>;
+						return <li>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" title={p.title}>{logo}<span class="sr-only"> ({t("nouvelle fenêtre")})</span></a> : logo}</li>;
 					})}
 				</ul>
 			)}

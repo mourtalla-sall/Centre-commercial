@@ -35,7 +35,7 @@ const toutComplet = dates.length > 0 && dates.every((d) => d.complet);
 /** Nombre de dates affichées avant « Voir les autres dates » */
 const VISIBLES = 3;
 const premiereLibre = Math.max(0, dates.findIndex((d) => !d.complet));
-const champ = "w-full min-w-0 rounded-xl border border-[#8c96a3] bg-white px-3 py-2 text-texte placeholder:text-[#6b7280] md:px-4 md:py-2.5";
+const champ = "w-full min-w-0 rounded-xl border border-[#78828f] bg-white px-3 py-2 text-texte placeholder:text-[#6b7280] md:px-4 md:py-2.5";
 const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-bordure bg-white px-4 py-3 has-[:checked]:border-primaire has-[:checked]:bg-[#f2f6fb]";
 ---
 
@@ -94,8 +94,9 @@ const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounde
 					</p>
 				)}
 
+				<p class="col-span-2 text-[0.8rem] text-attenue md:text-[0.85rem]">{t("Les champs marqués d'un astérisque (*) sont obligatoires.")}</p>
 				<label class="grid gap-1.5">
-					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("Nom")}</span>
+					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("Nom")}<span aria-hidden="true" class="text-[#b42318]"> *</span></span>
 					<input name="nom" required minlength="2" maxlength="80" autocomplete="family-name" placeholder={t("Votre nom")} class={champ} />
 				</label>
 				<label class="grid gap-1.5">
@@ -103,7 +104,7 @@ const ligneDate = "flex cursor-pointer items-center justify-between gap-3 rounde
 					<input name="prenom" maxlength="60" autocomplete="given-name" placeholder={t("Votre prénom")} class={champ} />
 				</label>
 				<label class="grid gap-1.5 col-span-2">
-					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("E-mail ou téléphone")}</span>
+					<span class="text-[0.85rem] font-medium text-primaire md:text-[0.95rem]">{t("E-mail ou téléphone")}<span aria-hidden="true" class="text-[#b42318]"> *</span></span>
 					<input name="contact" required maxlength="200" autocomplete="email" placeholder={t("exemple@mail.fr")} aria-describedby="aide-contact" class={champ} />
 					<span id="aide-contact" class="text-sm text-attenue">{t("Avec un e-mail, vous recevez la confirmation et un lien pour annuler.")}</span>
 				</label>

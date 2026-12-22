@@ -22,7 +22,7 @@ const liens = [
 	{
 		liens.map((l) => (
 			<a href={l.href} target="_blank" rel="noopener noreferrer" class="rounded-bouton border border-bordure px-4 py-2 text-sm font-semibold hover:bg-surface">
-				{l.nom}
+				{l.nom}<span class="sr-only"> ({traduire("nouvelle fenêtre")})</span>
 			</a>
 		))
 	}
