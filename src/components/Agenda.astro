@@ -32,7 +32,7 @@ const [{ evenements }, r, secteurs] = await Promise.all([
 	evenements.length > 0 && (
 		<Section fond={fond} anchor={id} reglage={r}>
 			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} etincelle lien={lienTout || null} lienTexte={texteTout} lienCourt={texteCourt} />
-			<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" role="list">
+			<ul class="grid gap-6 md:grid-cols-3 md:gap-5 lg:gap-8" role="list">
 				{evenements.map((e) => (
 					<li>
 						<EvenementCarte evenement={e} secteurs={secteurs} pastille={pastille} />

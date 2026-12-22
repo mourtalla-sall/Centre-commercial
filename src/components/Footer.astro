@@ -40,9 +40,9 @@ const ICONES_RESEAUX: Record<string, string> = {
 		<path d="M0 20 C 19 25, 75 47, 113 50 C 150 54, 188 46, 225 41 C 263 37, 300 27, 338 23 C 375 19, 413 19, 450 19 C 488 19, 525 23, 563 25 C 600 27, 638 32, 675 33 C 713 35, 750 36, 788 34 C 825 32, 863 25, 900 21 C 938 18, 975 14, 1013 13 C 1050 12, 1088 15, 1125 17 C 1163 19, 1200 22, 1238 23 C 1275 24, 1316 23, 1350 21 C 1384 19, 1425 12, 1440 10 L1440 64 L0 64 Z" fill="var(--color-sauge)"></path>
 	</svg>
 	<!-- Forme décorative vert clair en bas à droite (maquette, ordinateur) -->
-	<div class="pointer-events-none absolute right-0 bottom-0 hidden h-[62%] w-[20%] rounded-tl-[3.5rem] bg-[#ccdece] lg:block" aria-hidden="true"></div>
+	<div class="pointer-events-none absolute right-0 bottom-0 hidden h-[62%] w-[20%] rounded-tl-[3.5rem] bg-[#ccdece] xl:block" aria-hidden="true"></div>
 
-	<div class="conteneur relative grid gap-5 pt-4 pb-6 md:grid-cols-2 md:gap-8 md:pt-2 md:pb-8 lg:grid-cols-[1.1fr_1.1fr_0.95fr_auto] lg:items-center lg:gap-10">
+	<div class="conteneur relative grid gap-5 pt-4 pb-6 md:grid-cols-2 md:gap-8 md:pt-2 md:pb-8 xl:grid-cols-[1.1fr_1.1fr_0.95fr_auto] xl:items-center xl:gap-10">
 		<a href={lien("/")} class="flex items-center gap-3 font-titre text-[1.05rem] leading-tight font-bold text-primaire md:gap-4 md:text-xl">
 			{logo && <Image image={logo as any} alt="" class="h-11 w-auto object-contain md:h-16" />}
 			<span>{coupe ? <>{coupe[1]}<br /><span class="text-[0.9em]">{coupe[2]} {coupe[3]}</span></> : nom}</span>
@@ -68,7 +68,7 @@ const ICONES_RESEAUX: Record<string, string> = {
 
 		{
 			infos && infos.reseaux.length > 0 && (
-				<ul class="hidden gap-3 md:flex lg:justify-end">
+				<ul class="hidden gap-3 md:flex xl:justify-end">
 					{infos.reseaux.map((r) => (
 						<li>
 							<a href={r.url} target="_blank" rel="noopener noreferrer" class="grid size-10 place-items-center rounded-full bg-primaire text-white transition-transform hover:-translate-y-0.5">
@@ -82,7 +82,7 @@ const ICONES_RESEAUX: Record<string, string> = {
 	</div>
 
 	<div class="conteneur relative">
-		<div class="flex flex-col gap-4 border-t border-primaire/10 pt-5 pb-4 md:flex-row md:items-center md:justify-between md:gap-5 md:pt-8 md:pb-6">
+		<div class="flex flex-col gap-4 border-t border-primaire/10 pt-5 pb-4 md:gap-5 md:pt-8 md:pb-6 lg:flex-row lg:items-center lg:justify-between">
 			<ul class="flex flex-wrap items-center gap-y-1 text-sm text-[#3d5873] md:gap-y-2 md:text-[0.95rem]">
 				{
 					site.footerMenu.map((item, i) => (
@@ -103,7 +103,7 @@ const ICONES_RESEAUX: Record<string, string> = {
 			</ul>
 			{
 				infos?.programmeUrl && (
-					<a href={infos.programmeUrl} class="inline-flex items-center justify-center gap-2.5 rounded-bouton bg-cta px-6 py-3 font-medium max-md:font-normal text-cta-texte shadow-[0_6px_16px_-6px_rgb(191_82_57/0.55)] hover:bg-cta-fonce" download>
+					<a href={infos.programmeUrl} class="inline-flex md:self-start lg:self-auto items-center justify-center gap-2.5 rounded-bouton bg-cta px-6 py-3 font-medium max-md:font-normal text-cta-texte shadow-[0_6px_16px_-6px_rgb(191_82_57/0.55)] hover:bg-cta-fonce" download>
 						<Icon name="file-pdf" class="hidden size-5 md:block" />
 						{t("Télécharger le programme (PDF)")}
 					</a>

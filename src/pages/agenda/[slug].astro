@@ -115,7 +115,7 @@ const jsonLd = datesLd.map((o) => ({
 					{e.secteur && <span class:list={["rounded-full px-3 py-1 text-sm font-medium text-primaire", secteur ? COULEURS[secteur.couleur].fond : "bg-surface"]}>{t("Secteur {nom}", { nom: secteur?.categorie ?? e.secteur })}</span>}
 					<time datetime={e.debut.toISOString()}>{e.recurrence && e.prochaines.length > 0 && <span class="sr-only">{t("Prochaine date :")} </span>}{dateCourte(e)}</time>
 				</p>
-				<h1 class:list={["titre-souligne mt-3 text-[1.5rem] leading-tight md:mt-5 md:text-[2.4rem]", e.annule && "line-through"]}>{e.titre}</h1>
+				<h1 class:list={["titre-souligne mt-3 text-[1.5rem] leading-tight md:mt-5 md:text-[2.2rem]", e.annule && "line-through"]}>{e.titre}</h1>
 				{e.recurrence && <p class="mt-4 font-medium text-[#2e6b4f]">{e.recurrence}</p>}
 				{etat && <p class="mt-5 rounded-xl bg-surface px-5 py-3 font-semibold" role="status">{etat}</p>}
 

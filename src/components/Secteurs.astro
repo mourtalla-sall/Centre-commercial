@@ -86,7 +86,7 @@ const couleursPastille = ["vert", "jaune", "bleu"] as const;
 								<h3 class="mb-4 text-[1.2rem] md:mb-6 md:text-[1.55rem]">{t("Activités régulières")}</h3>
 								<ul class="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3" role="list">
 									{activites.map((a, j) => (
-										<li class="rounded-carte border border-bordure/80 bg-carte p-5 ombre-carte md:p-6">
+										<li class:list={["rounded-carte border border-bordure/80 bg-carte p-5 ombre-carte md:p-6", j === activites.length - 1 && activites.length % 2 === 1 && "md:col-span-2 lg:col-span-1"]}>
 											{a.horaire && <p class:list={["inline-block rounded-full px-3 py-1 text-[0.8rem] font-medium text-primaire md:text-sm", COULEURS[couleursPastille[j % 3]].fond]}>{a.horaire}</p>}
 											<h4 class="mt-3 text-[1.05rem] md:mt-4 md:text-[1.2rem]">{a.title}</h4>
 											{toParagraphs(a.description).map((p) => <p class="mt-2 text-[0.95rem] text-attenue md:mt-3 md:text-base">{p}</p>)}

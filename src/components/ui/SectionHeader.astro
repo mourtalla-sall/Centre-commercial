@@ -31,7 +31,7 @@ const { surtitre, titre, intro, align = "gauche", as: Tag = "h2", etincelle, sou
 			<div class="min-w-0 max-w-3xl">
 				{surtitre && <p class="mb-3 text-sm font-semibold tracking-wider text-primaire uppercase">{surtitre}</p>}
 				{titre && (
-					<Tag class:list={["text-[1.4rem] md:text-[2.4rem]", souligne && !etincelle && "titre-souligne"]}>
+					<Tag class:list={["text-[1.4rem] md:text-[2.2rem]", souligne && !etincelle && "titre-souligne"]}>
 						{titre}
 						{etincelle && <Etincelle class="ml-1.5 inline size-6 align-top md:ml-2 md:size-8" couleur="#9cc95b" />}
 					</Tag>

@@ -29,7 +29,7 @@ import CompteARebours from "../components/CompteARebours.astro";
 ---
 
 <Layout description={await descriptionHero("accueil")}>
-	<Hero page="accueil" />
+	<Hero page="accueil" format="haut" />
 	<SecteursCartes section="accueil-secteurs" titre={t("Comment pouvons-nous vous aider ?")} />
 	<Agenda section="accueil-agenda" titre={t("La vie du centre")} texteTout={t("Voir toutes les actualités")} texteCourt={t("Tout voir")} />
 
