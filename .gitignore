@@ -8,3 +8,6 @@ uploads/
 .env
 .forge/
 .emdash/
+
+# Maquettes et cahier des charges : gardés en local, jamais sur GitHub
+maquette/
