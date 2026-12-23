@@ -1,0 +1,729 @@
+# Centre Social Malpassé — site vitrine (template La Forge, Astro + EmDash)
+
+Site vitrine du **Centre Social Malpassé** (quartier de Malpassé, Marseille 13e), réalisé par La Forge à partir du template site vitrine. Ce fichier commence par ce qui est propre au projet ; la documentation complète du template suit, à partir de « Documentation du template ».
+
+## Le projet en bref
+
+| | |
+|---|---|
+| Client | Centre Social Malpassé (association, équipement de proximité) |
+| Interlocutrice projet | Responsable numérique du centre (coordonnées dans le cahier des charges) |
+| Cahier des charges | v1.1 du 10/12/2026, `maquette/Cahier_des_Charges_Centre_Social_Malpasse-v1.1.pdf` |
+| Maquettes | v2 : `maquette/* - Desktop.png` et `* - Mobile.png` (accueil, le centre, secteurs, agenda (« Blog »), partenaires, contact, mentions légales, menu mobile) |
+| Dépôt | `mourtalla-sall/Centre-commercial`, branche de travail **`dev`** (remote `origin`) |
+
+Le dossier `maquette/` n'est **pas versionné** : chaque développeur le garde en local. Demander les fichiers à l'équipe.
+
+### Choix techniques retenus
+
+- **Base** : on reste sur ce template **Astro + EmDash**, et non sur le Next.js + Payload écrit dans le cahier des charges. Le client gère son contenu dans `/_emdash/admin`.
+- **Design** : depuis le 22/12/2026, le site suit les **maquettes v2** (dossier `maquette/`), et non plus les couleurs du cahier des charges. Couleurs relevées sur les maquettes, dans `src/styles/global.css` :
+  - bleu marine `#133b5c` (titres, liens) ;
+  - terracotta `#bf5239` (boutons). C'est le `#d86b51` des maquettes un peu foncé, pour que le texte blanc reste lisible (contraste AA) ;
+  - jaune `#f3bc43` (trait sous les titres, étincelles) ;
+  - vert sauge (pied de page) et pastels vert, bleu, rose, jaune et violet (secteurs, encadrés).
+- **Police** : Outfit (`@fontsource-variable/outfit`), servie par le site, sans appel à Google Fonts.
+- **Icônes** : [Phosphor](https://phosphoricons.com) (voir « Icônes » plus bas).
+- **On ne supprime rien du template.** Les blocs non prévus pour une page restent dans le code, en commentaire. Les modules non vendus s'éteignent avec leur interrupteur (voir « Allumer et éteindre un module »).
+
+### Où en est le site
+
+| Page (maquettes v2) | Fichier | État |
+|---|---|---|
+| Accueil | `src/pages/index.astro` | ✅ En-tête, « Comment pouvons-nous vous aider ? » (5 secteurs), « La vie du centre » |
+| Le centre | `src/pages/a-propos.astro` | ✅ En-tête, projet social + chiffres, valeurs, équipe |
+| Activités (secteurs) | `src/pages/services.astro` | ✅ Pastilles des secteurs, puis pour chaque secteur : présentation, responsable, activités régulières, événements à venir |
+| Agenda | `src/pages/agenda/index.astro` | ✅ Vue liste / vue calendrier, filtres Secteur et Période |
+| Fiche événement | `src/pages/agenda/[slug].astro` | ✅ Lieu, tarif, places restantes, « Réserver votre place », autres événements |
+| Partenaires | `src/pages/partenaires.astro` (EN : `/en/partners`) | ✅ Partenaires, événements co-organisés, encadré « Vous représentez une association ? » |
+| Contact | `src/pages/contact.astro` | ✅ Formulaire (nom, prénom, objet…), coordonnées, horaires, permanences, carte du quartier |
+| Informations légales & accessibilité | `src/pages/mentions-legales.astro` | ✅ Trois cartes : mentions, confidentialité (`#confidentialite`), accessibilité (`#accessibilite`). Les pages `/politique-de-confidentialite` et `/accessibilite` restent en ligne |
+
+Menu principal (admin › Menus) : Le centre, Activités, Agenda, Partenaires, Nous contacter. Le bouton « Nous rencontrer » de l'en-tête mène à `/contact`.
+
+**Réservation d'un événement** : la maquette demande Nom, Prénom, « E-mail ou téléphone » et le nombre de participants. On peut donc réserver **avec un simple numéro de téléphone** :
+- avec un e-mail : confirmation par e-mail, avec un lien pour annuler ;
+- sans e-mail : pas d'e-mail, le message à l'écran dit que le centre rappellera la personne. Le secrétariat voit le téléphone dans la liste des inscrits.
+
+Le surbooking reste impossible (inscriptions sous verrou).
+
+**Fidélité aux maquettes (mobile compris)** : chaque page mobile suit sa maquette « - Mobile ». Les éléments du template absents des maquettes sont **gardés en commentaire** dans le code (rien n'est supprimé) :
+- bouton d'appel flottant (`Layout.astro`) ;
+- ligne « © … Site réalisé par La Forge » du pied de page (`Footer.astro`) ;
+- fil d'Ariane, bouton « Ajouter à mon calendrier » (.ics) et boutons de partage de la fiche événement (`agenda/[slug].astro`).
+
+Sur mobile, le pied de page masque les réseaux sociaux et l'icône PDF (absents des maquettes Contact et Le centre).
+
+> ⚠️ **Cookies** : le lien « Gérer les cookies » du pied de page n'est pas dans les maquettes mais il est **gardé** : le site dépose des cookies soumis à consentement (carte Google, mesure d'audience) et la CNIL exige qu'on puisse retirer son consentement à tout moment.
+
+**Accessibilité (RGAA)** : champs obligatoires signalés par un astérisque avec la phrase d'explication, bordure des champs à 3:1 minimum, saisie automatique des coordonnées, « (nouvelle fenêtre) » annoncé sur les liens externes.
+
+Champs ajoutés pour le mobile (admin › Sections) :
+- **Héros › Image sur mobile** (`image_mobile`, facultatif) : la maquette mobile de l'accueil montre une autre photo que l'ordinateur. Vide : l'image principale est reprise. L'image actuelle est découpée dans la maquette (basse définition), à remplacer ;
+- **Chiffres › Libellé court sur mobile** (`libelle_court`, facultatif) : ex. « Bénévoles actifs » au lieu du libellé complet.
+
+**Reste à faire :**
+- **Arabe** : le sélecteur de langue des maquettes propose l'arabe. Il n'est **pas encore en place** : seuls le français et l'anglais existent. À ajouter avec affichage de droite à gauche (`pnpm forge langue ar`, puis `dir="rtl"` dans `Layout.astro`).
+- **Réservations** (cahier des charges) : validation manuelle par le secrétariat, commentaire, consentement RGPD, activités payantes, rappel de l'adhésion. Le module agenda confirme aujourd'hui automatiquement.
+- **Logos des partenaires** : les maquettes montrent les vrais logos (CAF, Ville de Marseille, Secours populaire). Ils ne sont pas repris : chaque partenaire a une icône en attendant que le centre envoie les logos et l'accord de les utiliser (admin › Partenaires › Logo).
+- **Photo du secteur Jeunesse** : provisoire (image de démo), à remplacer.
+- **Modules devis et blog** : retirés du menu. Les éteindre s'ils ne sont pas vendus (leurs pages restent dans le sitemap tant qu'ils sont allumés).
+
+### SEO et accessibilité
+
+État vérifié le 22/12/2026 sur toutes les pages (FR et EN) :
+- **Lighthouse** : 100/100 en SEO, accessibilité et bonnes pratiques (accueil, le centre, secteurs, agenda, contact, blog, accessibilité, version anglaise) ;
+- **axe-core** (WCAG 2.1 AA + bonnes pratiques), en mobile et en ordinateur : aucune violation ;
+- **clavier** : lien « Aller au contenu », menu mobile (Entrée ouvre, Échap ferme et rend le focus), onglets avec les flèches.
+
+À retenir :
+- **Titre de l'accueil** = nom du site + slogan (admin › Informations › Slogan). Le garder court, environ 60 caractères au total, avec « Marseille 13e » (mot-clé du CDC).
+- **Descriptions Google** : celle d'une page avec en-tête, c'est le sous-titre de son en-tête (admin › En-têtes de page) ; les autres sont dans le code de la page (`description=…`).
+- **Liens « En savoir plus » / « Lire l'article »** : le titre est ajouté en texte masqué (`sr-only`), pour Google et les lecteurs d'écran. Garder ce principe pour tout nouveau lien générique.
+- **Déclaration d'accessibilité** : elle déclare le site « non conforme » tant qu'aucun audit RGAA complet n'a été fait (règle légale). À mettre à jour après un audit.
+- **Encore à faire** : remplacer les articles de blog de démo (menuiserie), éteindre le module `devis` s'il n'est pas vendu (sa page est dans le sitemap), et créer ou relier la fiche **Google Business Profile** (CDC § 06).
+
+### Les secteurs
+
+Les secteurs ont leur propre module, **`secteurs`** (admin › **Secteurs**). Chaque fiche contient : le nom, la pastille, la couleur, l'icône, la description, la photo, le responsable (nom, rôle, e-mail, téléphone) et le bouton.
+
+Le lien entre les contenus se fait par la **Catégorie** du secteur (ex. « Enfants ») :
+- une activité régulière (admin › Services) appartient au secteur dont la catégorie porte le même mot ;
+- un événement (admin › Agenda › Secteur) aussi : sa pastille, sa couleur et les filtres de l'agenda en dépendent.
+
+Pour ajouter une activité ou un événement, écrire la catégorie exactement comme dans la fiche du secteur.
+
+Un événement co-organisé a le champ « Partenaire » rempli (admin › Agenda) : il s'affiche alors sur la page Partenaires (« Avec … »).
+
+### Horaires, permanences et fermeture exceptionnelle
+
+Ces champs se trouvent dans l'admin › **Informations de l'entreprise** :
+
+| Champ | Où ça s'affiche |
+|---|---|
+| Horaires d'ouverture du centre (+ note) | Encadré vert de la page Contact, données Google |
+| Permanences d'inscription du secrétariat (+ note) | Encadré jaune de la page Contact |
+| Fermé exceptionnellement | Bandeau rouge du composant `HorairesCentre` (gardé en commentaire sur l'accueil, la maquette v2 ne le montre pas). **Vider le champ** quand le centre rouvre |
+
+Composants : `src/components/Contact.astro` (page Contact) et `src/components/HorairesCentre.astro`. Autres champs ajoutés pour la maquette : Quartier (étiquette de la carte du pied de page), Accès (métro, bus), Programme (PDF). Champs : `src/modules/infos/seed.json` et `data.ts`.
+
+### Contenu de démo : à remplacer
+
+Le contenu de démo (`src/modules/*/seed.json` et `seed.en.json`) a été adapté au centre social. **Plusieurs valeurs sont provisoires :**
+- le **téléphone** (04 91 21 45 67), l'**adresse** (12 rue Malpassé), les **horaires** et les **permanences** viennent des maquettes. Les vraies valeurs seront transmises par le centre (cahier des charges § 03) ;
+- le **logo** est découpé dans les maquettes, en attendant le logo refait par La Forge ;
+- les **photos** sont découpées dans les maquettes, en attendant les photos du centre ;
+- les **événements**, les **activités**, l'**équipe**, les **responsables de secteur**, les **chiffres** et les **partenaires** viennent des maquettes : ce sont des exemples, à remplacer ;
+- les **réseaux sociaux** pointent vers les pages d'accueil de Facebook, Instagram et YouTube, en attendant les comptes du centre ;
+- le **programme PDF** (bouton du pied de page, admin › Informations › Programme) est un fichier de démo d'une page.
+
+L'e-mail du secrétariat, `accueil.secretariat.cs@gmail.com`, est celui du cahier des charges.
+
+Après un changement dans les `seed.json`, il faut relancer `pnpm forge init` (serveur arrêté), puis `pnpm forge setup-forms` (serveur lancé) pour recréer les formulaires. Attention, `init` **efface la base locale**.
+
+---
+
+# Documentation du template
+
+## Principe du template
+
+Le template contient **tous les composants** de l'offre site vitrine. Pour chaque client, La Forge :
+1. garde les modules vendus,
+2. compose les pages en appelant les composants,
+3. redessine les composants au design du client.
+
+Le **client** modifie seulement le **contenu** (photos, textes, services, FAQ, coordonnées…), en remplissant des champs dans l'administration (`/_emdash/admin`). Il ne peut pas créer de page ni toucher à la mise en page.
+
+---
+
+## Démarrage
+
+Il faut Node.js 22.23 ou plus récent et pnpm (`npm install -g pnpm`). Les données locales (base + images) sont dans `data/`.
+
+```bash
+pnpm install
+pnpm forge init          # base neuve + contenu de démo
+pnpm dev                 # http://localhost:4321
+pnpm forge setup-forms   # dans un 2e terminal, serveur lancé : crée le formulaire « contact »
+```
+
+Administration en local, sans compte : http://localhost:4321/_emdash/api/setup/dev-bypass?content=0&redirect=/_emdash/admin (à garder en favori : à refaire après chaque `pnpm forge init`, qui efface aussi les comptes).
+
+À savoir :
+- **`pnpm forge init` efface toute la base locale** (contenu, comptes, formulaire, inscriptions) : il refuse de tourner tant que `pnpm dev` est lancé (le site garderait l'ancienne base ouverte). Arrêter `pnpm dev` (Ctrl + C) avant. `--force` pour passer outre.
+- Après un `init`, le formulaire de contact est à recréer avec `pnpm forge setup-forms` ; en local, la page Contact affiche un rappel tant qu'il manque. La commande trouve toute seule l'adresse du site lancé.
+- `seed/seed.json` et `emdash-env.d.ts` sont **fabriqués automatiquement** (par `forge init` / `build-seed` et par `pnpm dev`) : ne pas les modifier à la main, juste les committer quand ils changent.
+
+---
+
+## Comment c'est construit
+
+```
+src/
+  pages/              Les pages du site, composées par La Forge
+    index.astro           <Hero page="accueil" /> <Services accueil /> <Galerie /> …
+    a-propos.astro, services.astro, contact.astro, mentions-legales.astro, …
+  components/         UN FICHIER PAR COMPOSANT, à redessiner pour chaque client
+    Hero.astro, Services.astro, Galerie.astro, Faq.astro, Contact.astro, …
+    ui/                   Briques communes : Section, SectionHeader, Button, Icon
+  layouts/Layout.astro    <head>, en-tête, pied de page, bouton d'appel, bandeau cookies
+  styles/global.css       Couleurs, polices, arrondis (Tailwind)
+  modules/<module>/       Le « moteur » de chaque module (ne change pas d'un client à l'autre)
+    module.json           Nom, description, dépendances, liste de ses composants
+    seed.json             Les rubriques de l'admin (champs) + contenu de démo
+    data.ts               Lecture du contenu saisi par le client
+```
+
+**Principe :** un composant va chercher **tout seul** son contenu dans l'admin. Une page n'est qu'une liste de composants :
+
+```astro
+<Layout title="Services">
+  <Hero page="services" />
+  <Services />
+  <Faq titre="Questions fréquentes" rubrique="services" />
+  <AppelAction texte="appel-devis" />
+</Layout>
+```
+
+Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…) sont passés en props dans le code : c'est La Forge qui les fixe.
+**Une section sans contenu disparaît d'elle-même** : si le client supprime tous ses témoignages, la section n'est plus affichée.
+
+---
+
+## Les composants
+
+| Composant | Usage | Contenu (admin) |
+|---|---|---|
+| `<Hero page="accueil" />` | En-tête de page avec `<h1>`. Avec image : image en fond ; sans image : en-tête simple | En-têtes de page › fiche `accueil` |
+| `<TitrePage titre="Contact" />` | Titre simple, fixé dans le code | — |
+| `<Texte texte="a-propos-histoire" />` | Texte mis en forme | Textes de page |
+| `<TexteImage texte="accueil-atelier" imageAGauche />` | Texte + image | Textes de page |
+| `<AppelAction texte="appel-devis" />` | Bandeau avec boutons | Textes de page |
+| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs, saisis en nombres : « À partir de » + 1500, durée 4 à 6 semaines). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) ; `lienTout="/services" texteTout="Voir tous les secteurs"` pour le lien du bas | Services |
+| `<Chiffres />` | Chiffres clés | Chiffres clés |
+| `<Temoignages titre="…" />` | Avis clients avec étoiles | Témoignages |
+| `<Faq titre="…" rubrique="services" />` | Questions dépliables + données pour Google | Questions fréquentes |
+| `<Equipe titre="…" />` | Membres de l'équipe | Équipe |
+| `<Galerie titre="…" album="chantiers" limite={6} />` | Photos avec agrandissement | Galerie photos |
+| `<Partenaires titre="…" cartes />` | Logos (ou cartes avec présentation) | Partenaires |
+| `<Contact />` | Formulaire + coordonnées + itinéraire + carte | Textes de page (`contact-intro`), Informations, Formulaires |
+| `<Carte … />` | Google Maps chargée après consentement | Informations (adresse) |
+| `<Horaires titre="…" />` | Tableau des horaires | Informations |
+| `<HorairesCentre titre="…" />` | Deux blocs distincts : horaires d'ouverture et permanences d'inscription, + bandeau « Fermé exceptionnellement » s'il est rempli | Informations |
+| `<MentionsLegales />` | Mentions légales générées automatiquement | Informations |
+| `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
+| `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
+| `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
+| `<Devis section="…" formulaire="devis" />` | Formulaire de demande de devis en 3 étapes (projet + photos/plans, budget et délai, coordonnées) | Formulaires › Demande de devis |
+| `<Newsletter section="…" fond="accent" />` | Bloc d'inscription à la newsletter : icône ou image, titre, description, formulaire (e-mail, case d'accord) | Newsletter, Abonnés newsletter |
+| `<CompteARebours section="…" />` | Offre à durée limitée : titre, texte, grand compte à rebours, bouton ; disparaît à la date de fin | Offre à durée limitée |
+| `<Etapes titre="…" parcours="principal" numeros />` | Suite d'étapes numérotées reliées par une ligne (« Comment se passe votre séance »), avec icône ou numéro | Étapes |
+| `<Agenda titre="…" nombre={3} />` | Les prochains événements (ex. sur l'accueil) ; disparaît s'il n'y en a aucun | Agenda |
+| `<Reseaux titre="…" limite={8} filtres />` | Carrousel des publications (vidéos, photos) avec filtres par réseau | Réseaux sociaux |
+| `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Informations (logo), Menus, Réglages (nom du site) |
+
+Props communes à la plupart : `fond="defaut" | "alterne" | "accent" | "secondaire"`, `id="ancre"` (pour un lien `#ancre`) et `section="…"` (voir ci-dessous).
+
+### Sections réglables par le client (`section="…"`)
+
+Quand on pose un composant sur une page avec un identifiant de section, le client peut le régler dans l'admin, rubrique **Sections des pages** :
+
+```astro
+<Services section="accueil-services" titre="Ce que nous faisons" />
+```
+
+- **Afficher** : décocher masque la section sur le site (sans rien supprimer) ;
+- **Surtitre, titre, intro** : remplacent ceux écrits dans le code (vide = on garde ceux du code) ;
+- **Fond** : « Couleur prévue par le design » ou « Couleur libre » + sélecteur de couleur. Avec une couleur libre, le texte passe automatiquement en clair ou en foncé, et les cartes restent lisibles.
+
+`pnpm forge build-seed` (et donc `pnpm forge init`) crée **tout seul** une fiche pour chaque `section="…"` trouvé dans `src/pages`, nommée « Page — titre ». Règles :
+- un identifiant **unique** par section, de la forme `page-nom` (`accueil-avis`, `a-propos-equipe`) ;
+- sans `section="…"`, le composant n'est pas réglable par le client (utile pour un bloc qu'on veut figer) ;
+- sur un site **déjà en ligne**, la base existe déjà : si on ajoute une section, créer sa fiche à la main dans l'admin (Sections des pages › Nouveau, avec le même identifiant en slug).
+
+Pour qu'un nouveau composant soit réglable : ajouter la prop `section`, puis `const r = await getSection(section)` (`src/lib/sections.ts`), passer `reglage={r}` à `<Section>` et utiliser `r.titre ?? titre`, `r.intro ?? intro`, `r.surtitre` (voir `Services.astro`).
+
+---
+
+## Le module blog
+
+| Adresse | Contenu |
+|---|---|
+| `/blog` | Liste des articles (9 par page, du plus récent au plus ancien), filtres par catégorie |
+| `/blog/<article>` | Un article : image à la une, contenu, étiquettes, boutons de partage |
+| `/blog/categorie/<slug>` | Articles d'une catégorie (indexée par Google) |
+| `/blog/etiquette/<slug>` | Articles d'une étiquette (**exclue de Google par défaut** : `INDEXER_ETIQUETTES` dans le fichier de la page) |
+| `/blog/rss.xml` | Flux RSS |
+
+Dans l'admin : **Articles du blog** (titre, extrait, image à la une, contenu, catégories, étiquettes, SEO, date de publication programmable), **Catégories du blog**, **Étiquettes du blog**.
+
+Dans le contenu d'un article, le client tape `/` pour insérer :
+- une **image** ;
+- une **vidéo YouTube ou Vimeo** (bloc *Iframe*, coller le lien) : elle ne se charge qu'après accord du visiteur (composant `VideoExterne.astro`) ;
+- des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
+
+Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
+
+## Le module devis
+
+Page **`/devis`** (entrée « Devis » dans le menu) : un formulaire en **3 étapes** — 1. le projet (type, description, jusqu'à 2 photos, plans ou croquis en image ou PDF, 10 Mo chacun) ; 2. budget, délai, ville du chantier, particulier ou professionnel ; 3. coordonnées et accord RGPD. Puis la suite d'étapes « Et ensuite ? » (module étapes).
+
+- Fait avec le **plugin Forms**, comme le contact : le formulaire est créé par `pnpm forge setup-forms` à partir de `src/modules/devis/forms/devis.json`.
+- Dans **admin › Formulaires › Demande de devis**, le client voit les demandes et les fichiers joints, les exporte, et modifie les questions et les choix proposés (types de projet, tranches de budget…).
+- **À régler pour chaque client** dans ce même écran : les **destinataires** des demandes (e-mail de l'entreprise) — comme pour le formulaire de contact.
+- Le visiteur reçoit un **e-mail de confirmation** (« Nous avons bien reçu votre demande »), modifiable au même endroit.
+- Les types de projet de la démo sont ceux d'un menuisier : **à adapter** au métier du client dans `devis.json` avant le `setup-forms`, ou ensuite dans l'admin.
+- Le bouton « Demander un devis » de l'accueil pointe vers `/contact` dans la démo : le faire pointer vers `/devis` dans admin › Textes si le module est gardé.
+- Les styles des formulaires (contact, devis) sont dans `src/styles/global.css` (`.forge-form`).
+
+## Le module newsletter
+
+Le site s'occupe de **l'inscription** ; le client **écrit et envoie ses newsletters dans son outil** (Brevo, Resend…).
+
+1. Le visiteur met son e-mail dans le bloc `<Newsletter />` et coche la case d'accord (obligatoire) → il est **tout de suite inscrit** (admin › Abonnés newsletter), sans e-mail de confirmation, et **envoyé automatiquement dans l'outil du client** s'il est configuré.
+2. E-mail de bienvenue (désactivable dans l'admin) avec un lien de désinscription (`/newsletter/desinscription`), qui marque « Désinscrit » ici et dans l'outil. Dans les newsletters elles-mêmes, c'est l'outil qui gère son lien de désinscription.
+
+- **Contenu du bloc** : admin › Newsletter (titre, description, icône de la liste `/icones` ou image, texte du bouton, texte de la case d'accord, e-mail de bienvenue oui/non). Le surtitre, le masquage et le fond se règlent comme toute section (`section="…"`).
+- **Export Excel** des abonnés : `/newsletter/abonnes.csv`, connecté à l'admin. Utile sans outil, ou pour changer d'outil.
+- **Outil du client** (fichier `.env`, voir `.env.example`) :
+  - `NEWSLETTER_OUTIL=brevo` + `BREVO_API_KEY` + `BREVO_LISTE` (numéro de la liste). Gratuit jusqu'à 300 e-mails/jour, interface en français : le plus simple pour un client qui écrit seul.
+  - `NEWSLETTER_OUTIL=resend` + `RESEND_API_KEY` (+ `RESEND_SEGMENT` facultatif). Gratuit jusqu'à 1 000 contacts.
+  - vide : les abonnés restent dans l'admin (export Excel).
+  - La colonne « Envoi vers l'outil » de chaque abonné dit si l'envoi a marché ; en cas d'erreur (clé fausse, outil en panne), l'ajouter à la main dans l'outil.
+- L'e-mail de bienvenue part par l'envoi d'e-mails du site (admin › Paramètres › E-mail, ou `EMAIL_SMTP_*` — par exemple le SMTP de Resend). En local, il s'affiche dans le terminal.
+- **RGPD** : case d'accord obligatoire et lien vers la politique de confidentialité (à compléter avec la newsletter et l'outil utilisé).
+- Code : `src/modules/newsletter/data.ts`, `outils.ts` (Brevo, Resend ; pour en ajouter un, écrire une fonction sur le même modèle).
+
+## Le module offre à durée limitée (compte à rebours)
+
+Un **bloc dans la page** à poser où l'on veut : `<CompteARebours section="accueil-offre" />` (sur l'accueil dans la démo). Surtitre, titre, petit texte, **grand compte à rebours** (jours / heures / minutes / secondes) et bouton, sur fond foncé, principal ou couleur libre.
+
+Géré par le client dans **admin › Offre à durée limitée** : case « Offre active », textes, **date et heure de fin**, bouton (texte + lien), couleur, et en option **« Afficher aussi un bandeau en haut de toutes les pages »** (bandeau rappel avec le même compte à rebours, fermable par le visiteur).
+
+- À la date de fin, le bloc et le bandeau **disparaissent tout seuls** (même sur une page déjà ouverte).
+- Sans date de fin : bloc d'annonce sans compte à rebours.
+- Comme toute section : masquable, titre et fond réglables dans « Sections des pages ».
+- Design : `src/components/CompteARebours.astro` (bloc), `BandeauUrgence.astro` (bandeau du haut, placé par le Layout seulement si le module est présent).
+
+## Le module étapes
+
+Rubrique **Étapes** de l'admin : une fiche par étape (titre, petite description, icône, ordre). Composant `<Etapes />` : pastilles avec l'icône (ou le numéro si « Aucune »), « Étape 1, 2… », titre et texte ; une ligne pointillée relie les étapes en grand écran ; en dessous, elles s'empilent.
+
+- `numeros={false}` enlève les « Étape 1, 2… » au-dessus des titres.
+- **Plusieurs suites d'étapes** sur un site (ex. une séance et une formation) : dans l'admin, mettre un autre mot dans « Parcours » (ex. `formation`) pour ces étapes, puis `<Etapes parcours="formation" />`. Par défaut tout est dans `principal`.
+- Design : `src/components/Etapes.astro`.
+
+## Onglets (composant réutilisable)
+
+`src/components/ui/Onglets.astro` filtre les éléments qu'on met à l'intérieur : chaque élément porte `data-onglet="Nom de l'onglet"`.
+
+```astro
+<Onglets libelle="Catégories de soins" onglets={["Pour elle", "Pour lui"]} tous="Tous">
+  <ul class="grid …">
+    <li data-onglet="Pour elle">…</li>
+    <li data-onglet="Pour lui">…</li>
+  </ul>
+</Onglets>
+```
+
+- Moins de 2 onglets = pas de barre, tout est affiché (et sans JavaScript aussi).
+- Accessible : clavier (flèches, Début, Fin), lecteurs d'écran.
+- Déjà branché sur **Services** : dès que le client remplit au moins 2 « Catégories » différentes, les onglets apparaissent. Réutilisable pour la FAQ par thème, la galerie par type de réalisation, etc. : il suffit d'un champ « catégorie » dans la rubrique concernée.
+- Style volontairement simple, à refaire au design. Un événement `onglet-change` est envoyé quand on change d'onglet (utile pour une animation).
+
+## Icônes
+
+- Les icônes viennent de [Phosphor](https://phosphoricons.com) (licence MIT, paquet `@phosphor-icons/core`), en 4 graisses : `regular`, `bold`, `fill` et `duotone`.
+- Seules les icônes utilisées sont embarquées, pour garder le site léger. Elles sont dans `src/lib/phosphor.ts`, fichier **généré** : ne pas le modifier à la main.
+- Pour ajouter une icône :
+  1. ajouter son nom Phosphor (ex. `"bicycle"`) dans la liste `UI` de `scripts/icones-phosphor.mjs` ; si le client doit pouvoir la choisir, l'ajouter dans `CHOIX` avec un nom en français ;
+  2. lancer `node scripts/icones-phosphor.mjs` ;
+  3. pour une icône de `CHOIX`, ajouter aussi le nom français dans les options des champs `icone` (`src/modules/*/seed.json`).
+- Dans un composant : `<Icon name="phone" poids="bold" class="size-5" />` (`src/components/ui/Icon.astro`). Pour une icône choisie dans l'admin : `<IconeChoisie nom={…} image={…} poids="duotone" />`.
+- La planche des icônes au choix est visible sur la page **`/icones`** du site (non référencée par Google), que l'on peut montrer au client. Le client peut aussi envoyer sa propre icône (« Icône personnalisée »).
+
+## Fiche « entreprise locale » pour Google (référencement local)
+
+Sur l'accueil et la page contact, le site envoie à Google, de façon invisible, une fiche de l'entreprise (données structurées schema.org) : nom, **type d'activité**, adresse, téléphone, e-mail, logo, zone d'intervention, horaires, réseaux sociaux, raison sociale et SIRET. Tout est lu dans **Informations de l'entreprise** : rien à coder.
+
+- **Type d'activité** (champ de « Informations de l'entreprise », à régler par La Forge) : artisan / bâtiment, beauté / bien-être / massage, restaurant, commerce, santé… Il indique à Google la catégorie exacte.
+- **Horaires** : ils sont compris s'ils sont écrits simplement — jours « Lundi – Vendredi », « Du mardi au samedi », « Lundi, mercredi et vendredi », « Week-end », « Tous les jours » ; heures « 9h–12h / 14h–18h », « 9h00 - 19h », « 10:00 à 18:30 ». « Fermé » ou « Sur rendez-vous » ne sont simplement pas transmis.
+- Pages concernées : `PAGES_FICHE_ENTREPRISE` dans `src/layouts/Layout.astro`. Code : `src/modules/infos/donnees-structurees.ts`.
+- Vérifier une fois en ligne avec le **test des résultats enrichis** de Google (search.google.com/test/rich-results) ; cela ne remplace pas la fiche **Google Business Profile** du client, qui reste à créer de son côté.
+
+## Le module agenda (événements)
+
+Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », **récurrence**, résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix (Gratuit, Prix fixe, À partir de + montant), **inscription sur le site** et nombre de places, lien d'inscription externe, complet, annulé, description.
+
+| Adresse | Contenu |
+|---|---|
+| `/agenda` | Les événements à venir (du plus proche au plus lointain), puis les 6 derniers passés (réglable dans `src/pages/agenda/index.astro`, `PASSES_AFFICHES`) |
+| `/agenda/<événement>` | La fiche : date (ou prochaine date + « Tous les mois, le 2e samedi »), lieu + itinéraire, prix, « Je m'inscris », « Ajouter à mon calendrier », description, partage |
+| `/agenda/<événement>.ics?date=AAAA-MM-JJ` | Le fichier d'ajout au calendrier (Google Agenda, Apple, Outlook) pour une date |
+| `/agenda/<événement>/inscrits.csv` | Les inscrits, pour Excel — **seulement connecté à l'admin** |
+| `/agenda/annulation?code=…` | Le lien « Annuler mon inscription » envoyé par e-mail |
+
+- **Les événements passés se rangent tout seuls** : la cliente n'a rien à supprimer.
+- **Complet / Annulé** : un badge s'affiche, les inscriptions se ferment (l'événement annulé est barré).
+- Les heures sont saisies et affichées à l'**heure de Paris** (réglage `timezone` du seed, et `FUSEAU` dans `src/modules/agenda/recurrence.ts`).
+- Chaque date envoie à Google ses **données structurées « Event »** ; l'événement figure dans le `sitemap.xml`.
+- Le menu reçoit l'entrée « Agenda » ; sur l'accueil : `<Agenda section="accueil-agenda" titre="Prochains rendez-vous" />`.
+
+### Événements récurrents
+
+Champ **« Se répète »** : chaque semaine, toutes les 2 semaines, chaque mois à la même date (le 15), ou chaque mois le même jour de la semaine (le 2e samedi ; si c'était le 5e, ce sera « le dernier »). Plus **« Se répète jusqu'au »** (vide = sur 12 mois) et **« Dates à sauter »** (une par ligne : `14/08/2027`).
+
+- Une seule fiche et une seule page ; dans l'agenda, l'événement apparaît à sa **prochaine date**, avec « Tous les mois, le 2e samedi ».
+- La durée de la première date (début → fin) est reprise pour toutes les dates. L'heure reste la même au changement d'heure été/hiver.
+- Une date exceptionnelle (autre lieu, autre prix) : créer un événement à part (bouton **Dupliquer** de l'admin) et sauter cette date dans l'événement récurrent.
+
+### Inscriptions sur le site (gratuites)
+
+Cocher **« Inscription sur le site »** et indiquer un **nombre de places par date** (vide = illimité).
+
+- Formulaire sur la page de l'événement : date (pour un événement récurrent, chaque date avec ses places restantes), nom, e-mail, téléphone (facultatif), nombre de personnes. Fonctionne sans JavaScript, avec un champ piège anti-robots.
+- **Confirmée tout de suite** s'il reste de la place ; sinon **liste d'attente** (et personne ne passe devant la liste d'attente).
+- **Pas de surbooking** : pour une même date, les inscriptions et les annulations passent **une par une** (verrou, `src/lib/verrou.ts`). 20 personnes qui s'inscrivent à la même seconde sur 8 places donnent 8 inscrits et 12 en liste d'attente. Un double clic sur « Annuler » n'annule qu'une fois. **Limite** : le verrou est en mémoire, il vaut pour **un seul serveur** (Docker sur VPS). Sur Cloudflare ou avec plusieurs conteneurs, il faut un verrou partagé (voir « Déploiement Cloudflare »).
+- **E-mails** : confirmation (ou liste d'attente) à la personne, avec le lien d'annulation et l'ajout au calendrier ; « Nouvelle inscription » à l'adresse e-mail de l'entreprise (Informations de l'entreprise). Il faut un envoi d'e-mails configuré (admin › Paramètres › E-mail, ou variables `EMAIL_SMTP_*`). En local, les e-mails s'affichent dans le terminal de `pnpm dev`.
+- **Désinscription** : le lien de l'e-mail demande une confirmation, annule, puis **donne la place aux premiers de la liste d'attente** (ils reçoivent « Une place s'est libérée »), et prévient l'entreprise.
+- **La liste des inscrits** : la cliente, **connectée à l'admin**, va sur la page de l'événement : un encadré « Inscrits » (visible par elle seule) montre chaque date, les inscrits, la liste d'attente, et des liens **Télécharger (Excel)**. Toutes les fiches sont aussi dans **admin › Inscriptions** (modifier, supprimer). Si elle libère une place à la main dans l'admin, la liste d'attente n'est pas avancée automatiquement.
+- **RGPD** : les données servent uniquement à l'inscription (phrase sous le formulaire). Conseiller au client de supprimer les inscriptions quelques mois après l'événement, et l'ajouter à la politique de confidentialité.
+- Pour un événement **payant**, utiliser plutôt « Lien d'inscription externe » (HelloAsso, Billetweb…).
+- Technique : `src/modules/agenda/inscriptions.ts` (règles, e-mails), `recurrence.ts` (calcul des dates), `src/lib/emdash-serveur.ts` (écriture en base depuis une page publique — détail interne d'EmDash, **à revérifier après une mise à jour d'EmDash**).
+
+## Le module réseaux sociaux
+
+Rubrique **Réseaux sociaux** de l'admin : une fiche par publication (légende, Vidéo ou Photo, réseau, lien, image, ordre). Composant `<Reseaux />` : carrousel avec flèches et filtres « Tous / Instagram / TikTok… » (seulement les réseaux présents).
+
+- **Vidéos TikTok, YouTube, Instagram et Facebook** : la vidéo se lit **sur le site**, dans une fenêtre, après accord pour les contenus externes (cookies). Il suffit de coller le lien tel que le réseau le donne (« Copier le lien » / « Partager ») : `tiktok.com/@compte/video/…` ou lien court `vm.tiktok.com/…`, `instagram.com/reel/…` ou `/p/…`, `youtube.com/watch?v=…`, `/shorts/…`, `youtu.be/…`, `facebook.com/…/videos/…`.
+- **Snapchat** (et les fiches de type Photo) : la carte ouvre la publication sur le réseau, dans un nouvel onglet.
+- **Image de la carte** : récupérée automatiquement pour TikTok et YouTube si la cliente n'en met pas ; à fournir pour Instagram, Facebook et Snapchat (capture ou photo d'origine).
+- Pas de récupération automatique de toutes les publications : l'API Instagram demande un compte professionnel et une application Meta, celle de TikTok une validation développeur, et Snapchat n'en a pas pour ça.
+- Le design se refait dans `src/components/Reseaux.astro` (taille des cartes, grille au lieu du carrousel, etc.).
+
+## Menu de l'admin
+
+Le menu de gauche est rangé par dossiers : Informations de l'entreprise, Apparence du site, **Pages du site** (en-têtes, textes, sections), **Présentation** (services, chiffres, avis, FAQ, équipe, étapes, galerie, partenaires, réseaux), **Blog**, **Agenda** (événements, inscriptions), **Newsletter** (bloc, abonnés), Offre à durée limitée, Media.
+
+Réglé dans chaque `seed.json`, pour chaque rubrique : `sortOrder` (position, le plus petit en haut), `group` (dossier), `icon` (icône [Phosphor](https://phosphoricons.com), ex. `calendar-blank`). Un module retiré emporte sa rubrique ; un dossier vide disparaît.
+
+Menus d'EmDash masqués (inutiles aux clients) : `hiddenNavItems` dans `astro.config.mjs` (Calendar, Comments, Redirects, Widgets, Sections, Bylines, Import). Toujours accessibles par leur adresse, ex. `/_emdash/admin/redirects`.
+
+Ces réglages sont appliqués au `forge init`. Sur un site déjà en ligne : admin › Content Types. Les pages de plugins (Forms, Submissions, Demander une maintenance) restent dans la section Plugins, en bas.
+
+## Le module maintenance (demandes du client à La Forge)
+
+Module **obligatoire** (ne se retire pas). Dans l'admin du client :
+- une entrée **« Demander une maintenance »** dans le menu (en bas, section Plugins) ;
+- un encadré **« Besoin d'aide ? »** sur le tableau de bord, avec un bouton vers ce formulaire.
+
+Le client choisit le type (bug, modification, nouvelle fonctionnalité, question), l'urgence (pas pressé, dans la semaine, urgent), la page concernée, décrit sa demande et peut laisser un téléphone. À l'envoi :
+- **La Forge reçoit un e-mail** « [Maintenance] Nom du site — type » (« [Maintenance URGENTE] » si urgent), avec le site, la personne connectée, son e-mail et la demande. Répondre à l'e-mail répond directement au client.
+- **Le client reçoit une copie.** Pour une capture d'écran, il répond à cette copie en la joignant (le formulaire de l'admin ne permet pas d'envoyer un fichier).
+
+**Adresse de La Forge** :
+- pour tous les clients : `forge.config.json` › `"maintenance": { "email": "…" }` (à remplir une fois dans le template) ;
+- pour un seul site : `FORGE_EMAIL_MAINTENANCE` dans son `.env` (prioritaire).
+
+Tant qu'aucune adresse n'est réglée, le formulaire affiche « Adresse de La Forge non configurée » et n'envoie rien. Les e-mails partent par l'envoi d'e-mails du site (admin › Paramètres › E-mail, ou `EMAIL_SMTP_*`) ; en local, ils s'affichent dans le terminal.
+
+Code : `src/modules/maintenance/plugin.ts` (plugin EmDash, écrans en « Block Kit »), déclaré dans `astro.config.mjs`.
+
+## Le module multilingue (site en plusieurs langues)
+
+Le français est la langue principale : ses adresses ne changent pas (`/a-propos`). Les autres langues ont un préfixe et des adresses traduites (`/en/about`). Un sélecteur **FR / EN** s'affiche dans le header (ordinateur et menu mobile). Les balises `hreflang` et le `sitemap.xml` listent chaque page dans chaque langue.
+
+**Langues du site** : `src/modules/multilingue/langues.json`.
+
+| Clé | Rôle |
+|---|---|
+| `ordre` | Langues du site, la première est la langue principale (`["fr", "en"]`) |
+| `langues` | Nom affiché dans le sélecteur, abréviation, format des dates (`en-GB`) |
+| `adresses` | Traduction des adresses : `"a-propos": "about"` → `/en/about` |
+
+**Ajouter une langue (ex. espagnol)** : `pnpm forge langue es`. La commande :
+- ajoute la langue dans `langues.json` (nom « Español », format des dates et des prix) ;
+- crée `textes/es.ts` avec toutes les phrases du site, en français, et l'anglais en commentaire pour aider ;
+- copie les formulaires en `forms/contact.es.json`, `forms/devis.es.json` (slug `contact-es`).
+
+Il reste à traduire : les adresses (`adresses.es` dans `langues.json`), les phrases de `textes/es.ts`, les formulaires `*.es.json`. Tant que ce n'est pas fait, le site espagnol s'affiche en français. Ensuite : `pnpm forge init` (nouveau site), `pnpm dev`, `pnpm forge setup-forms`. Sur un site déjà en ligne, ne pas lancer `init` (il efface le contenu) : redémarrer le site, puis `setup-forms`.
+
+Le client ne peut pas ajouter de langue lui-même : les langues font partie de la configuration du site. Une fois la langue ajoutée, il traduit ses fiches dans l'admin.
+
+**Textes fixes du code** (boutons, messages, e-mails) : écrits en français dans les composants avec `t("Voir tout l'agenda")`. La traduction se trouve dans `textes/en.ts`. Une phrase sans traduction reste en français. Pour un lien interne, utiliser `lien("/contact")`, qui donne `/en/contact` sur une page anglaise.
+
+**Contenu saisi dans l'admin** : chaque fiche (service, article, événement, texte…) se traduit depuis l'admin, avec le sélecteur de langue de la fiche. **Une fiche pas encore traduite s'affiche en français.** Les menus ont aussi une version par langue (les liens restent en français, ils sont convertis automatiquement). Un article ou un événement peut avoir une adresse traduite (`/en/blog/caring-for-solid-wood-furniture`). Le sélecteur de langue mène alors directement à la bonne page.
+
+**Formulaires** : une version par langue dans l'admin (« Contact » et « Contact (English) »), créées par `setup-forms` à partir de `forms/contact.json` et `forms/contact.en.json`.
+
+**Inscriptions aux événements** : elles sont communes à toutes les langues (les places restantes sont les mêmes en français et en anglais). L'e-mail de confirmation part dans la langue de la page où la personne s'est inscrite.
+
+**Champs communs à toutes les langues** : dans les `seed.json`, un champ avec `"translatable": false` (image, icône, ordre, prix, durée, dates, téléphone, liens…) ne se saisit qu'une fois : le modifier dans une langue le change dans toutes les autres. Dans l'admin, son libellé se termine par « commun à toutes les langues ». Seuls les textes sont à traduire.
+
+**Prix, durées, dates et nombres** : saisis une seule fois, ils s'écrivent automatiquement dans la langue de la page (`src/lib/format.ts`).
+
+| Saisie dans l'admin | Français | Anglais |
+|---|---|---|
+| Prix « À partir de » + 1500 | À partir de 1 500 € | From €1,500 |
+| Prix « Gratuit » / « Sur devis » | Gratuit / Sur devis | Free / On quotation |
+| Durée 4, maximum 6, semaines | 4 à 6 semaines | 4 to 6 weeks |
+| Durée 1,5 heures | 1 h 30 | 1 h 30 min |
+| Chiffre clé « 4,9 » | 4,9 | 4.9 |
+
+**Fiche supprimée ou dépubliée en français** : elle disparaît aussi des autres langues. Une fiche créée directement en anglais (sans version française) n'apparaît que sur le site anglais.
+
+**Contenu de démo traduit** : `seed.en.json` dans chaque module. On n'y met que les textes : les champs communs reprennent toujours la valeur française.
+
+```json
+{
+  "content": { "services": { "service-1": { "data": { "title": "Interior fittings" } } } },
+  "menus": { "primary": { "items": { "/a-propos": "About" } } },
+  "taxonomies": { "category": { "label": "Blog categories", "terms": { "conseils": "Tips" } } }
+}
+```
+
+Site en français seulement : `pnpm forge remove multilingue` (le reste du site fonctionne tel quel, les fichiers `seed.en.json` sont ignorés).
+
+## Le module apparence (couleurs modifiables par le client)
+
+Dans l'admin, rubrique **Apparence du site** : 5 couleurs à choisir avec un sélecteur, et une case **« Utiliser mes couleurs »** (décochée = design d'origine de `global.css`, les couleurs choisies restent enregistrées).
+
+| Couleur choisie | Variable du thème | Utilisée pour |
+|---|---|---|
+| Principale | `primaire` | Boutons, liens, éléments mis en avant |
+| Secondaire | `secondaire` | Décorations, formes, fonds d'accompagnement |
+| Foncée | `accent` | Pied de page, bandeaux |
+| Fond | `fond` | Fond du site |
+| Cartes et encadrés | `carte` (classe CSS `carte`) | Cartes de services, avis, formulaires, encadrés |
+
+Tout le reste est **calculé automatiquement** pour rester lisible : couleur du texte (foncée ou claire selon le fond, et selon la couleur des cartes), texte atténué, fond des sections alternées (`surface`), bordures, texte des boutons, survol. Si la couleur principale est trop pâle (ou trop sombre) par rapport au fond pour des liens lisibles, elle est ajustée jusqu'à un contraste de 3:1.
+
+**Règle de design pour que ça marche :** dans les composants, n'utiliser que les couleurs du thème (`bg-primaire`, `text-texte`, `bg-secondaire`, `border-bordure`…), jamais une couleur fixe (`bg-[#5a6e4f]`, `text-black`). Pour une carte ou un encadré, utiliser la classe **`carte`** (fond + texte lisible, même dans une section au fond personnalisé). Une couleur fixe ne suivra pas les choix du client.
+Le logo, lui, est une image : il ne change pas de couleur (prévoir une version adaptée si le client choisit un fond sombre).
+
+## Ce que le client peut modifier
+
+| Rubrique de l'admin | Le client peut… |
+|---|---|
+| **Informations de l'entreprise** | Changer nom, **logo, favicon**, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires d'ouverture, **permanences d'inscription**, **message « Fermé exceptionnellement »**, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
+| **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
+| **Textes de page** | Changer titres, textes, photos des blocs de présentation |
+| **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
+| **Newsletter / Abonnés newsletter** | Modifier le bloc (titre, description, icône ou image, texte du bouton, e-mail de bienvenue) ; voir les abonnés et leur statut |
+| **Offre à durée limitée** | Activer une offre avec titre, texte, compte à rebours jusqu'à une date, bouton, couleur ; option bandeau rappel en haut des pages |
+| **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
+| **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), **catégorie** (crée des onglets, ex. Pour elle / Pour lui), image, ordre |
+| **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
+| **Apparence du site** | Choisir les couleurs principale, secondaire, foncée, de fond et des cartes ; revenir au design d'origine |
+| **Sections des pages** | Masquer / réafficher une section, changer son surtitre, titre, intro, et sa couleur de fond |
+| **Réseaux sociaux** | Ajouter une vidéo ou une photo publiée sur Instagram, TikTok, Snapchat, Facebook ou YouTube (lien + image), en retirer, changer l'ordre |
+| **Formulaires** | Consulter les messages reçus |
+| **Réglages** (Paramètres) | Réservé à l'Administrateur : nom du site, slogan. Le logo et le favicon se gèrent dans « Informations de l'entreprise » |
+
+Réservé à La Forge : pages, ordre et choix des sections, design, menu, liens des boutons, champs des formulaires, SEO.
+Conseil : créez le compte du client avec le rôle **Éditeur**, pas Administrateur.
+
+---
+
+## Sécurité, tests et vérifications
+
+**Formulaires publics** (newsletter, inscriptions aux événements, annulation, désinscription), dans `src/middleware.ts` et `src/lib/securite.ts` :
+- un formulaire envoyé depuis un autre site est refusé. `Sec-Fetch-Site` doit valoir `same-origin` s'il est présent, et l'origine (`Origin`, à défaut `Referer`) doit être l'adresse du site ou **`SITE_URL`**. Une requête **sans origine est refusée**, et `X-Forwarded-Host` **n'est pas pris en compte**, puisque n'importe qui peut l'écrire. **En production, `SITE_URL` doit donc être réglé**, sinon les formulaires derrière le reverse proxy sont refusés ;
+- au plus **8 envois en 10 minutes par adresse IP et par formulaire** (au-delà : page « Trop de demandes », code 429). L'adresse IP est la **dernière** de `X-Forwarded-For`, celle ajoutée par le reverse proxy (les précédentes peuvent être inventées par le visiteur). Le site ne doit donc être joignable que par le reverse proxy : `docker-compose.yml` lie le port à `127.0.0.1` ;
+- les chemins de retour (`retour`) sont limités aux pages du site ;
+- les exports Excel (`inscrits.csv`, `abonnes.csv`) désactivent les formules (`=`, `+`, `-`, `@`), sauf les numéros de téléphone.
+
+**À régler sur le reverse proxy de chaque site** (Caddy, Traefik ou Nginx) :
+- HTTPS avec HSTS ;
+- compression gzip ou brotli (50 à 70 Ko gagnés par page) ;
+- retirer l'en-tête `Server-Timing` (ajouté par EmDash, il montre des temps internes) ;
+- transmettre l'adresse du visiteur (`X-Forwarded-For`) et le domaine (`Host`) ;
+- facultatif : une Content-Security-Policy qui autorise les services utilisés (Google Maps, YouTube, TikTok, Instagram, Facebook).
+
+Exemple Caddy :
+```
+client.fr {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server-Timing
+	}
+	reverse_proxy localhost:4321
+}
+```
+
+**Vérifications** :
+
+| Commande | Rôle |
+|---|---|
+| `pnpm test` | Tests des fonctions du template (`tests/` : sécurité, prix, durées) |
+| `pnpm check` | Vérification des types (TypeScript + Astro) : doit afficher 0 erreur |
+| `pnpm build` | Construction du site |
+
+Les trois tournent automatiquement sur GitHub à chaque push (`.github/workflows/verification.yml`, onglet **Actions** du dépôt).
+
+## Nouveau client : la marche à suivre
+
+1. Copier le template dans un nouveau dépôt, puis mettre le nom du client dans `forge.config.json`.
+2. **Éteindre les modules non vendus** dans `forge.config.json` › `"actifs"` (`"blog": false`), puis relancer le site. Voir « Allumer et éteindre un module » ci-dessous. Rien n'est supprimé : un module vendu plus tard se rallume en remettant `true`.
+3. **Composer les pages** dans `src/pages/` : ajouter, retirer ou réordonner les composants.
+4. **Redessiner** : d'abord `src/styles/global.css` (couleurs, polices, arrondis), puis chaque composant de `src/components/`, librement.
+   Règle à garder : les images EmDash s'affichent avec `<Image image={…} />` de `emdash/ui` (ce sont des objets, pas des URL).
+5. Saisir le contenu réel du client dans l'admin, ou dans les `seed.json` avant `forge init`.
+6. Déployer (voir plus bas).
+
+### Allumer et éteindre un module (interrupteurs)
+
+La méthode habituelle : chaque module optionnel a un interrupteur. On ne supprime aucun fichier, ce qui permet de récupérer les mises à jour du template sans conflit.
+
+| Où | Exemple | Quand l'utiliser |
+|---|---|---|
+| `forge.config.json` › `"actifs"` | `"blog": false` | **Le réglage du client**, enregistré dans Git avec son site |
+| `.env` du site | `MODULE_BLOG=false` | Pour changer sur un seul serveur, sans toucher au code. Prioritaire sur `forge.config.json` |
+
+- Sans réglage, un module est **allumé**. `core`, `infos` et `maintenance` sont toujours allumés.
+- `pnpm forge list` affiche l'état de chaque module (● allumé, ○ éteint).
+- Après un changement : redémarrer le site (`pnpm dev`, ou `docker compose up -d` en ligne).
+
+**Un module éteint :**
+- ses pages répondent « page introuvable » (404), en français et en anglais ;
+- ses blocs n'affichent rien (`<DerniersArticles />`, `<Agenda />`…) ;
+- ses liens disparaissent du menu, des boutons et de l'offre à durée limitée ;
+- il sort du plan du site (`sitemap.xml`) ;
+- ses rubriques sont masquées dans l'admin, au démarrage du site ;
+- le plugin Forms est coupé si ni `contact` ni `devis` ne sont allumés ;
+- **ses données restent** : le rallumer fait tout revenir.
+
+`MODULE_MULTILINGUE=false` dans le `.env` remet le site en français seulement. Pour que l'admin d'EmDash ne propose plus du tout les langues, mettre aussi `"multilingue": false` dans `forge.config.json` : c'est lu à la construction du site, avant le `.env` du serveur.
+
+Code : `src/lib/modules.ts` (règle des interrupteurs), `src/lib/modules-admin.ts` (rubriques de l'admin), `src/middleware.ts` (pages). Un nouveau composant de module commence par `if (!moduleActif("mon-module")) return;`.
+
+### Retirer un module : les commandes
+
+Pour la plupart des cas, **éteindre** un module suffit (ci-dessus). Le retirer supprime ses fichiers : seulement si l'on veut vraiment alléger le code d'un site, sachant que les mises à jour du template seront plus difficiles à récupérer. Les modules se retirent dans le dépôt **du client** : le template d'origine garde tout. Plusieurs modules d'un coup : `pnpm forge remove blog galerie newsletter`. Toujours finir par `pnpm forge init` (repart d'une base propre, à faire avant de saisir le contenu réel du client).
+
+| Module | Commande | Ce qui disparaît du site | Ce qui disparaît de l'admin |
+|---|---|---|---|
+| Multilingue | `pnpm forge remove multilingue` | Adresses `/en/…`, sélecteur FR / EN, version anglaise | Traductions (le site redevient 100 % français) |
+| Sections | `pnpm forge remove sections` | En-têtes de page, services, chiffres clés, avis, FAQ, équipe | En-têtes de page, Services, Chiffres clés, Témoignages, Questions fréquentes, Équipe |
+| Étapes | `pnpm forge remove etapes` | Blocs « étape par étape » | Étapes |
+| Galerie | `pnpm forge remove galerie` | Galerie photos | Galerie photos |
+| Partenaires | `pnpm forge remove partenaires` | Logos des partenaires | Partenaires |
+| Contact | `pnpm forge remove contact` | Formulaire de contact, carte Google Maps, itinéraire | Formulaire « Contact » |
+| Devis | `pnpm forge remove devis` | Page `/devis` et formulaire de devis | Formulaire « Demande de devis » |
+| Blog | `pnpm forge remove blog` | Pages `/blog`, « Nos derniers articles », flux RSS | Articles du blog, catégories, étiquettes |
+| Apparence | `pnpm forge remove apparence` | Couleurs choisies par le client (le design de `global.css` reste) | Apparence du site |
+| Réseaux sociaux | `pnpm forge remove reseaux` | Carrousel des publications | Réseaux sociaux |
+| Agenda | `pnpm forge remove agenda` | Pages `/agenda`, « Prochains rendez-vous », inscriptions | Agenda, Inscriptions |
+| Newsletter | `pnpm forge remove newsletter` | Bloc d'inscription, page de désinscription | Newsletter, Abonnés newsletter |
+| Offre à durée limitée | `pnpm forge remove bandeau` | Compte à rebours et bandeau en haut des pages | Offre à durée limitée |
+| Cookies | `pnpm forge remove cookies` | Bandeau cookies, lien « Gérer les cookies » | — |
+
+- **Impossible à retirer** : `core` (header, footer, textes, sections des pages), `infos` (coordonnées, horaires, mentions légales) et `maintenance` (demandes du client à La Forge). La commande refuse.
+- **Cookies** : à garder dès que le site affiche une carte Google Maps, des vidéos (YouTube, TikTok…) ou une mesure d'audience. Sans bandeau, le visiteur peut encore accepter une carte ou une vidéo avec son bouton, mais il ne peut plus revenir sur son choix, ce que le RGPD demande.
+- **Formulaires** : le plugin Forms (admin › Forms / Submissions) disparaît tout seul quand ni `contact` ni `devis` ne sont gardés.
+- Les liens du menu, les blocs posés dans les pages (`<Agenda />` sur l'accueil…) et les adresses du plan du site sont retirés automatiquement.
+- Voir les modules présents : `pnpm forge list`.
+
+**Exemple : un client qui veut seulement les inscriptions à ses événements**
+```bash
+pnpm forge remove multilingue sections etapes galerie partenaires devis blog reseaux newsletter bandeau
+pnpm forge init
+```
+Il garde : header, footer, coordonnées, mentions légales, agenda avec inscriptions, contact, cookies, couleurs.
+
+### Ajouter une nouvelle page
+
+Créer `src/pages/nom-de-la-page.astro`, puis l'ajouter au menu dans l'admin (Menus). Pour un en-tête modifiable par le client, créer une fiche dans « En-têtes de page » avec l'identifiant `nom-de-la-page`, puis utiliser `<Hero page="nom-de-la-page" />`.
+
+### Ajouter un texte modifiable
+
+Créer une fiche dans « Textes de page » (ex. identifiant `services-intro`), puis utiliser `<Texte texte="services-intro" />` ou `<TexteImage texte="services-intro" />`.
+
+---
+
+## Créer un nouveau module
+
+Pour un module agenda, réservation, devis…
+
+1. Créer `src/modules/<id>/module.json` avec `{ "id", "label", "description", "dependsOn": ["core"], "components": ["Agenda.astro"], "pages": ["agenda"] }`.
+   `pages` liste les pages propres au module (fichiers ou dossiers de `src/pages/`), supprimées par `forge remove`.
+2. Déclarer ses rubriques dans `seed.json` (`collections`, `content`). Format : https://docs.emdashcms.com
+3. Écrire la lecture des données dans `data.ts`, en s'appuyant sur `getListe()` et `getFiche()` de `src/lib/contenus.ts`.
+4. Créer le composant `src/components/Agenda.astro`.
+5. Si le module a besoin de formulaires, les déclarer dans `forms/<slug>.json`.
+   S'il a des pages à faire connaître à Google, exporter `sitemapUrls()` depuis `sitemap.ts` (voir le module blog).
+   Pour ajouter un lien au menu, déclarer dans `seed.json` un menu `primary` avec ses `items` : il est fusionné avec le menu existant.
+6. Ajouter le module dans `forge.config.json`, puis lancer `pnpm forge init`.
+
+---
+
+Pour qu'il ait un interrupteur : ajouter `"mon-module": true` dans `forge.config.json` › `actifs`, commencer chaque composant du module par `if (!moduleActif("mon-module")) return;` (import depuis `src/lib/modules`), et déclarer ses pages dans `module.json` › `pages` (elles répondront 404 quand il est éteint).
+
+## Docker (mise en ligne sur VPS)
+
+Chaque site client tourne dans un conteneur Docker. Les données du client (base SQLite + images envoyées) sont dans le dossier `data/`, monté en volume : elles survivent aux redémarrages et aux mises à jour.
+
+### Tester en local
+
+```bash
+cp .env.example .env              # puis compléter .env (au minimum EMDASH_ENCRYPTION_KEY)
+npx emdash secrets generate       # génère la valeur de EMDASH_ENCRYPTION_KEY
+docker compose up --build
+```
+
+1. Ouvrir http://localhost:4321/_emdash/admin.
+2. L'assistant de première connexion demande le nom du site, le slogan et s'il faut **installer le contenu de démo**, puis crée le compte administrateur.
+3. Dans l'admin, ouvrir **Forms** et créer le formulaire `contact` (modèle : `src/modules/contact/forms/contact.json`).
+
+### Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `Dockerfile` | Construit l'image du site (Node 24, build Astro, dépendances de production) |
+| `docker-compose.yml` | Lance le conteneur : port 4321, volume `./data`, variables du fichier `.env` |
+| `.env.example` | Modèle des variables : adresse du site, clé de chiffrement, SMTP. Copier en `.env`, **jamais sur Git** |
+| `.dockerignore` | Fichiers exclus de l'image |
+
+### Variables d'environnement
+
+| Variable | Obligatoire | Rôle |
+|---|---|---|
+| `SITE_URL` | Oui | Adresse publique du site, ex. `https://client.fr` |
+| `EMDASH_ENCRYPTION_KEY` | Oui | Chiffre les mots de passe enregistrés dans l'admin (SMTP). À sauvegarder à part : sans elle, ces réglages sont illisibles |
+| `EMAIL_SMTP_*` | Non | Envoi des e-mails ; peut aussi se régler dans l'admin › Paramètres › E-mail |
+
+### En production (à préciser avec la personne qui gère le serveur)
+
+- Un reverse proxy (Traefik, Nginx, Caddy…) doit envoyer le domaine du client vers le port 4321 du conteneur et gérer le HTTPS. La connexion à l'admin par clé d'accès (passkey) exige le HTTPS.
+- **Sauvegarder** régulièrement le dossier `data/` de chaque client, ainsi que sa clé `EMDASH_ENCRYPTION_KEY`.
+- Mise à jour d'un site : `git pull`, puis `docker compose up -d --build`. Les données de `data/` sont conservées.
+
+## Déploiement Cloudflare (alternative)
+
+Le même code peut aussi tourner sur Cloudflare (Workers + D1 + R2).
+
+⚠️ Les **inscriptions aux événements avec places limitées** ne sont pas protégées contre le surbooking sur Cloudflare : le verrou de `src/lib/verrou.ts` ne vit que dans une instance, et Cloudflare en lance plusieurs. Avant d'y ouvrir des inscriptions, prévoir un verrou partagé (Durable Object, ou transaction D1).
+
+```bash
+npx wrangler login
+# dans wrangler.jsonc, remplacer « forge-client » par le nom du client, puis :
+npx wrangler d1 create <client>
+npx wrangler r2 bucket create <client>-media
+pnpm deploy:cf
+```
+
+## Commandes
+
+| Commande | Rôle |
+|---|---|
+| `pnpm dev` | Serveur de développement |
+| `pnpm forge list` | Liste des modules et de leurs composants |
+| `pnpm forge remove <id…>` | Supprimer des modules (et les retirer des pages) |
+| `pnpm forge langue es` | Ajoute une langue (module multilingue) : réglages, phrases à traduire, formulaires |
+| `pnpm forge init` | Base neuve + contenu de démo |
+| `pnpm forge reset-db` | Effacer la base et les médias locaux |
+| `pnpm forge setup-forms` | Créer les formulaires des modules (dev, serveur lancé) |
+| `pnpm build` / `pnpm deploy:cf` | Build Node / build + déploiement Cloudflare |
+
+> Les rubriques de l'admin ne sont créées qu'à la **création** de la base : après avoir ajouté ou retiré un module en local, relancer `pnpm forge init`.
