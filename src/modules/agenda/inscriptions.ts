@@ -17,6 +17,8 @@ import { lien, t } from "../../lib/langue";
 import type { Occurrence } from "./recurrence";
 import { emdashServeur } from "../../lib/emdash-serveur";
 import { avecVerrou } from "../../lib/verrou";
+import { moduleActif } from "../../lib/modules";
+import { getSecteurs, secteurDe } from "../secteurs/data";
 
 /** Une file par date d'événement : les inscriptions et annulations d'une même date passent une par une */
 const cleVerrou = (slug: string, date: string) => `inscriptions:${slug}:${date}`;
@@ -95,6 +97,19 @@ async function envoyer(locals: Locals, message: { to: string; subject: string; t
 		console.error("[agenda] e-mail non envoyé :", err);
 		return false;
 	}
+}
+
+/**
+ * Qui est prévenu côté centre : l'e-mail de l'entreprise (admin › Informations) et le
+ * responsable du secteur de l'événement (admin › Secteurs › Responsable : e-mail), sans doublon.
+ */
+async function equipe(e: Evenement, infos: { email?: string }): Promise<string[]> {
+	const adresses = [infos.email ?? ""];
+	if (e.secteur && moduleActif("secteurs")) {
+		const secteur = secteurDe(await getSecteurs(), e.secteur);
+		adresses.push(secteur?.responsable?.email ?? "");
+	}
+	return [...new Set(adresses.map((a) => a.trim().toLowerCase()).filter(Boolean))];
 }
 
 const personnes = (n: number) => (n > 1 ? t("{n} personnes", { n }) : t("1 personne"));
@@ -192,9 +207,9 @@ export async function inscrire(locals: Locals, e: Evenement, demande: Demande, o
 		subject: statut === STATUTS.inscrit ? t("Inscription confirmée : {titre}", { titre: e.titre }) : t("Liste d'attente : {titre}", { titre: e.titre }),
 		text: statut === STATUTS.inscrit ? texteInscrit(e, o, demande, liens, nomSite) : texteAttente(e, o, demande, liens, nomSite),
 	});
-	if (infos.email) {
+	for (const destinataire of await equipe(e, infos)) {
 		await envoyer(locals, {
-			to: infos.email,
+			to: destinataire,
 			replyTo: demande.email || undefined,
 			subject: `${statut === STATUTS.inscrit ? "Nouvelle inscription" : "Nouvelle personne en liste d'attente"} : ${e.titre}`,
 			text: [
@@ -257,9 +272,9 @@ export async function annuler(locals: Locals, i: Inscription, e: Evenement | nul
 			});
 		}
 	}
-	if (infos.email) {
+	for (const destinataire of await equipe(e, infos)) {
 		await envoyer(locals, {
-			to: infos.email,
+			to: destinataire,
 			subject: `Désinscription : ${e.titre}`,
 			text: `${i.nom} (${i.personnes} pers., ${i.statut.toLowerCase()}) s'est désinscrit·e de « ${e.titre} »${o ? ` — ${dateTexte(e, o)}` : ""}.\nLa liste d'attente a été mise à jour automatiquement.`,
 		});
