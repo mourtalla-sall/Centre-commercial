@@ -8,6 +8,13 @@ import Layout from "../layouts/Layout.astro";
 import TitrePage from "../components/TitrePage.astro";
 import IconeChoisie from "../components/ui/IconeChoisie.astro";
 import { ICONES } from "../lib/icones";
+
+// Absente des maquettes V2 : réservée aux personnes connectées à l'admin (Éditeur ou plus) ;
+// pour les visiteurs, « page introuvable ».
+export const prerender = false;
+const user = (Astro.locals as any).user;
+if (!user || (user.role ?? 0) < 40) return Astro.rewrite("/404");
+Astro.response.headers.set("Cache-Control", "private, no-store");
 ---
 
 <Layout title={t("Icônes disponibles")} robots="noindex, nofollow">

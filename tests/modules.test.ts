@@ -3,13 +3,20 @@ import { cheminActif, moduleActif, moduleDeChemin, rubriquesDesModules } from ".
 
 afterEach(() => {
 	delete process.env.MODULE_BLOG;
+	delete process.env.MODULE_AGENDA;
 	delete process.env.MODULE_CORE;
 });
 
 describe("interrupteurs des modules", () => {
 	it("allumé par défaut, éteint par MODULE_<ID>=false dans .env", () => {
-		expect(moduleActif("blog")).toBe(true);
-		process.env.MODULE_BLOG = "false";
+		// (agenda : allumé dans forge.config.json ; le blog y est éteint, maquettes V2)
+		expect(moduleActif("agenda")).toBe(true);
+		process.env.MODULE_AGENDA = "false";
+		expect(moduleActif("agenda")).toBe(false);
+		process.env.MODULE_AGENDA = "true";
+		expect(moduleActif("agenda")).toBe(true);
+	});
+	it("forge.config.json › actifs peut éteindre un module, .env le rallume", () => {
 		expect(moduleActif("blog")).toBe(false);
 		process.env.MODULE_BLOG = "true";
 		expect(moduleActif("blog")).toBe(true);

@@ -66,7 +66,7 @@ const avecVisuel = bloc.image || (bloc.icone && bloc.icone !== "Aucune");
 				</label>
 				<label class="flex items-start gap-3 text-sm">
 					<input type="checkbox" name="accord" value="oui" required class="mt-0.5 size-4 accent-[var(--color-primaire)]" />
-					<span>{bloc.texteAccord} <a href={lien("/politique-de-confidentialite")} class="underline">{t("Données personnelles")}</a></span>
+					<span>{bloc.texteAccord} <a href={`${lien("/mentions-legales")}#confidentialite`} class="underline">{t("Données personnelles")}</a></span>
 				</label>
 				{/* Champ piège pour les robots, invisible pour les visiteurs */}
 				<label class="absolute -left-[9999px]" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>

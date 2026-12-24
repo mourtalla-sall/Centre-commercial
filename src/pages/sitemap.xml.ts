@@ -11,7 +11,7 @@ import { cheminActif, moduleActif } from "../lib/modules";
 
 const pages = Object.keys(import.meta.glob("./*.astro"))
 	.map((p) => p.replace(/^\.\//, "").replace(/\.astro$/, ""))
-	.filter((p) => !["404", "icones"].includes(p) && !p.startsWith("[") && !p.startsWith("_"))
+	.filter((p) => !["404", "icones", "politique-de-confidentialite", "accessibilite"].includes(p) && !p.startsWith("[") && !p.startsWith("_"))
 	.map((p) => (p === "index" ? "/" : `/${p}`));
 
 type ModuleSitemap = { sitemapUrls: () => Promise<{ loc: string; lastmod?: Date | null }[]> };
