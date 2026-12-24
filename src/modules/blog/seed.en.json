@@ -1,7 +1,9 @@
 {
 	"menus": {
 		"primary": {
-			"items": {}
+			"items": {
+				"/blog": "Blog"
+			}
 		}
 	},
 	"taxonomies": {

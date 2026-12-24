@@ -57,7 +57,7 @@ const enveloppe = nu ? {} : { largeur: "etroit" as const };
 		<H>{t("Propriété intellectuelle")}</H>
 		<p>{t("L'ensemble des contenus de ce site (textes, images, logos) est la propriété de {editeur} ou de ses partenaires, sauf mention contraire. Toute reproduction sans autorisation est interdite.", { editeur })}</p>
 		<H>{t("Données personnelles")}</H>
-		<p>{t("Le traitement des données personnelles est détaillé dans la")} <a href={nu ? "#confidentialite" : lien("/politique-de-confidentialite")}>{t("politique de confidentialité")}</a>.</p>
+		<p>{t("Le traitement des données personnelles est détaillé dans la")} <a href={nu ? "#confidentialite" : `${lien("/mentions-legales")}#confidentialite`}>{t("politique de confidentialité")}</a>.</p>
 	</div>
 </Enveloppe>
 	)

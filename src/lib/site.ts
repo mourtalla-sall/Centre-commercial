@@ -1,6 +1,6 @@
 import { getMenu, getSiteSettings } from "emdash";
-import { cheminActif } from "./modules";
-import { langue, LANGUE_DEFAUT, MULTILINGUE } from "./langue";
+import { cheminActif, moduleActif } from "./modules";
+import { langue, LANGUE_DEFAUT, MULTILINGUE, t } from "./langue";
 
 /** Menu dans la langue de la page ; à défaut, celui de la langue par défaut */
 async function menu(nom: string) {
@@ -20,6 +20,18 @@ function filtrer<T extends Lien>(items: T[]): T[] {
 	return items.filter((it) => cheminActif(it.url)).map((it) => (it.children ? { ...it, children: filtrer(it.children) } : it));
 }
 
+/**
+ * Branche teste-v3 : lien « Blog » dans le menu principal quand le module blog est allumé,
+ * même si le menu enregistré dans l'admin ne le contient pas encore (placé après « Agenda »).
+ * Dès qu'un lien /blog existe dans Menus › Menu principal, c'est celui de l'admin qui compte.
+ */
+function avecBlog<T extends { url?: string | null }>(items: T[]): T[] {
+	if (!moduleActif("blog") || items.some((it) => it.url === "/blog" || it.url?.startsWith("/blog/"))) return items;
+	const blog = { id: "blog", label: t("Blog"), url: "/blog", target: undefined, children: [] } as unknown as T;
+	const i = items.findIndex((it) => it.url === "/agenda");
+	return i === -1 ? [...items, blog] : [...items.slice(0, i + 1), blog, ...items.slice(i + 1)];
+}
+
 const DEFAULT_TITLE = "Mon site";
 
 /** Identité du site + menus, pour le layout */
@@ -31,7 +43,7 @@ export async function getSite() {
 		logo: settings?.logo?.url ? settings.logo : null,
 		favicon: settings?.favicon?.url ?? null,
 		separator: settings?.seo?.titleSeparator?.trim() || "—",
-		menu: primary?.items ?? [],
+		menu: avecBlog(primary?.items ?? []),
 		footerMenu: footer?.items ?? [],
 	};
 }

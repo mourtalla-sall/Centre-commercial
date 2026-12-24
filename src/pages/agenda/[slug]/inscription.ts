@@ -24,7 +24,8 @@ export const POST: APIRoute = async ({ params, request, locals, redirect, url })
 
 	const f = await request.formData();
 	// Champ piège invisible : rempli = robot
-	if (String(f.get("site_web") ?? "").trim()) return retour("ok");
+	// (même réponse qu'une vraie inscription : le robot ne voit pas qu'il a été repéré)
+	if (String(f.get("site_web") ?? "").trim()) return redirect(`${e.url}/confirmation?etat=ok`, 303);
 
 	const champ = (n: string) => String(f.get(n) ?? "").trim();
 	const nom = [champ("prenom"), champ("nom")].filter(Boolean).join(" ").replace(/\s+/g, " ").slice(0, 120);

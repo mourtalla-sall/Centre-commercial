@@ -1,11 +1,23 @@
 ---
+/**
+ * Ancienne page séparée « Politique de confidentialité ».
+ * Maquettes V2 : une seule page légale (/mentions-legales) avec trois sections ;
+ * cette adresse renvoie vers sa section « Confidentialité (RGPD) ».
+ * L'ancienne page est gardée en commentaire ci-dessous.
+ */
+import { lien } from "../lib/langue";
+
+return Astro.redirect(`${lien("/mentions-legales")}#confidentialite`, 301);
+
+/* Ancienne page :
 import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import TitrePage from "../components/TitrePage.astro";
 import Texte from "../components/Texte.astro";
----
-
+(fin de l'en-tête)
 <Layout title={t("Politique de confidentialité")} description={t("Comment nous collectons, utilisons et protégeons vos données personnelles, et comment exercer vos droits.")}>
 	<TitrePage titre={t("Politique de confidentialité")} />
 	<Texte texte="politique-confidentialite" />
 </Layout>
+*/
+---
