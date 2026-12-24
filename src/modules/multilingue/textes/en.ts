@@ -296,6 +296,8 @@ export default {
 	"Avec un e-mail, vous recevez la confirmation et un lien pour annuler.": "With an email address, you receive the confirmation and a link to cancel.",
 	"Nombre de participants": "Number of participants",
 	"1 participant": "1 participant",
+	"Votre inscription est confirmée !": "Your booking is confirmed!",
+	"Vous êtes sur la liste d'attente": "You are on the waiting list",
 	"{n} participants": "{n} participants",
 	"Confirmer la réservation": "Confirm the booking",
 	"Vos coordonnées servent uniquement à gérer votre réservation et à vous prévenir en cas de changement.": "Your details are only used to manage your booking and to let you know about any change.",

@@ -1,0 +1,81 @@
+---
+/**
+ * /agenda/<slug>/confirmation — page affichée après une inscription réussie (module agenda).
+ * Le formulaire « Réserver votre place » y renvoie (voir ./inscription.ts) ; les erreurs, elles,
+ * restent sur la page de l'événement pour que la personne corrige le formulaire.
+ * Paramètres : etat (ok, ok-tel, attente, attente-tel), date (clé de la date choisie), personnes.
+ */
+import { decodeSlug } from "emdash";
+import Layout from "../../../layouts/Layout.astro";
+import Icon from "../../../components/ui/Icon.astro";
+import { getEvenement, lieuComplet, quandTexte, AGENDA_URL } from "../../../modules/agenda/data";
+import { lien, t } from "../../../lib/langue";
+
+export const prerender = false;
+
+const slug = decodeSlug(Astro.params.slug);
+const { evenement: e } = slug ? await getEvenement(slug) : { evenement: null };
+if (!e) return Astro.rewrite("/404");
+
+const ETATS: Record<string, { titre: string; texte: string; attente: boolean }> = {
+	ok: { titre: t("Votre inscription est confirmée !"), texte: t("C'est noté, votre inscription est confirmée ! Vous allez recevoir un e-mail récapitulatif."), attente: false },
+	"ok-tel": { titre: t("Votre inscription est confirmée !"), texte: t("C'est noté, votre réservation est confirmée ! L'équipe du centre pourra vous appeler en cas de changement."), attente: false },
+	attente: { titre: t("Vous êtes sur la liste d'attente"), texte: t("Cette date est complète : vous êtes sur la liste d'attente. Si une place se libère, votre inscription sera confirmée automatiquement et vous serez prévenu·e par e-mail."), attente: true },
+	"attente-tel": { titre: t("Vous êtes sur la liste d'attente"), texte: t("Cette date est complète : vous êtes sur la liste d'attente. L'équipe du centre vous appellera si une place se libère."), attente: true },
+};
+const etat = ETATS[Astro.url.searchParams.get("etat") ?? ""];
+// Adresse ouverte sans inscription (lien partagé, page rechargée…) : retour à l'événement
+if (!etat) return Astro.redirect(e.url, 302);
+
+const cle = Astro.url.searchParams.get("date") ?? "";
+const occ = e.occurrences.find((o) => o.cle === cle) ?? e.prochaines[0];
+const personnes = Math.round(Number(Astro.url.searchParams.get("personnes") ?? 0));
+const { lieu, adresse } = await lieuComplet(e);
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+
+<Layout title={etat.titre} robots="noindex, nofollow">
+	<section class="conteneur max-w-3xl py-10 md:py-20">
+		<div class="rounded-[1.5rem] border border-bordure/80 bg-white p-6 text-center ombre-carte md:rounded-[1.75rem] md:p-12">
+			<span class:list={["mx-auto flex size-16 items-center justify-center rounded-full md:size-20", etat.attente ? "bg-pastel-jaune" : "bg-pastel-vert"]}>
+				<Icon name={etat.attente ? "clock" : "check-circle"} poids="duotone" class="size-9 text-primaire md:size-11" />
+			</span>
+			<h1 class="mt-5 text-[1.6rem] leading-tight md:mt-6 md:text-[2.2rem]">{etat.titre}</h1>
+			<p class="mx-auto mt-4 max-w-xl text-[0.95rem] text-attenue md:text-[1.05rem]" role="status">{etat.texte}</p>
+
+			<dl class="mx-auto mt-8 grid max-w-xl gap-2.5 rounded-2xl border border-bordure bg-[#fdfcfa] p-5 text-left md:p-6">
+				<div>
+					<dt class="text-sm text-attenue">{t("Événement")}</dt>
+					<dd class="font-semibold text-primaire">{e.titre}</dd>
+				</div>
+				{occ && (
+					<div>
+						<dt class="text-sm text-attenue">{t("Date")}</dt>
+						<dd class="font-medium text-primaire">{quandTexte({ debut: occ.debut, fin: occ.fin, journee: e.journee })}</dd>
+					</div>
+				)}
+				{(lieu || adresse) && (
+					<div>
+						<dt class="text-sm text-attenue">{t("Lieu")}</dt>
+						<dd class="font-medium text-primaire">{lieu || adresse}</dd>
+					</div>
+				)}
+				{personnes >= 1 && (
+					<div>
+						<dt class="text-sm text-attenue">{t("Nombre de participants")}</dt>
+						<dd class="font-medium text-primaire">{personnes > 1 ? t("{n} participants", { n: personnes }) : t("1 participant")}</dd>
+					</div>
+				)}
+			</dl>
+
+			<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+				<a href={lien(AGENDA_URL)} class="inline-flex items-center gap-2 rounded-bouton bg-cta px-6 py-3 font-medium text-white hover:bg-cta-fonce">
+					{t("Retour à l'agenda")} <Icon name="arrow-right" class="size-4" />
+				</a>
+				<a href={e.url} class="inline-flex items-center gap-2 rounded-bouton border border-bordure bg-white px-6 py-3 font-medium text-primaire hover:bg-surface">
+					{t("Voir l'événement")}
+				</a>
+			</div>
+		</div>
+	</section>
+</Layout>

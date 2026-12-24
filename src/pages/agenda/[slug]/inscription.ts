@@ -1,6 +1,7 @@
 /**
  * POST /agenda/<slug>/inscription — formulaire « Je m'inscris » de la page d'un événement.
- * Fonctionne sans JavaScript : on revient sur la page de l'événement avec un message.
+ * Fonctionne sans JavaScript : si l'inscription réussit, on va sur la page de confirmation
+ * (/agenda/<slug>/confirmation) ; en cas d'erreur, on revient sur la page de l'événement avec un message.
  * Champs : nom, prenom (facultatif), contact (« E-mail ou téléphone » — maquette) ou email + telephone,
  * personnes, date. Sans e-mail, pas d'e-mail de confirmation : le centre rappelle la personne.
  */
@@ -47,5 +48,10 @@ export const POST: APIRoute = async ({ params, request, locals, redirect, url })
 	}
 	// Sans e-mail : message adapté (pas d'e-mail récapitulatif, le centre rappelle)
 	if (!email && (etat === "ok" || etat === "attente")) etat += "-tel";
+	// Inscription réussie (ou liste d'attente) : page de confirmation à part ; une erreur reste sur le formulaire
+	if (["ok", "ok-tel", "attente", "attente-tel"].includes(etat)) {
+		const q = new URLSearchParams({ etat, date: cle, personnes: String(personnes) });
+		return redirect(`${e.url}/confirmation?${q}`, 303);
+	}
 	return retour(etat);
 };
