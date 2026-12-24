@@ -43,10 +43,10 @@ const largeur = (i: number) => [
 					<li class:list={largeur(i)}>
 						<a
 							href={lien(`${page}#${s.ancre}`)}
-							class:list={["flex h-full min-h-40 flex-col items-center justify-center gap-4 rounded-carte p-5 text-center text-primaire shadow-[0_6px_14px_-8px_rgb(19_59_92/0.35)] transition-transform hover:-translate-y-1 md:min-h-52 lg:min-h-64", COULEURS[s.couleur].fond]}
+							class:list={["flex h-full min-h-40 flex-col items-center justify-start gap-4 rounded-carte p-5 pt-6 text-center text-primaire shadow-[0_6px_14px_-8px_rgb(19_59_92/0.35)] transition-transform hover:-translate-y-1 md:min-h-52 md:gap-6 lg:min-h-64 lg:pt-8", COULEURS[s.couleur].fond]}
 						>
-							<IconeChoisie nom={s.icone} poids="duotone" class="size-14 md:size-20" />
-							<span class="font-titre text-lg leading-tight font-bold md:text-[1.35rem]">{s.nomCourt}</span>
+							<IconeChoisie nom={s.icone} poids="duotone" class="size-16 md:size-24" />
+							<span class="font-titre text-lg leading-tight font-bold md:text-[1.35rem] lg:text-2xl">{s.nomCourt}</span>
 						</a>
 					</li>
 				))}
