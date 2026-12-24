@@ -771,7 +771,7 @@ export const CHOIX_ICONES: Record<string, string> = {
 	"Institution": "bank",
 	"Mairie, collectivité": "buildings",
 	"Maison simple (quartier)": "house-line",
-	"Enfant": "smiley",
+	"Enfant": "baby",
 	"Famille": "users-four",
 	"Solidarité": "users-three",
 	"Démocratie": "handshake",
