@@ -60,6 +60,7 @@ export default {
 	"Complet": "Fully booked",
 	"Conception et réalisation": "Design and development",
 	"Conseils, réalisations et actualités.": "Tips, projects and news.",
+	"Actualités, conseils et vie du quartier : les nouvelles du Centre Social de Malpassé.": "News, tips and neighbourhood life: the latest from the Centre Social de Malpassé.",
 	"Contact": "Contact",
 	"Contenus externes": "External content",
 	"Copier le lien": "Copy link",

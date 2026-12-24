@@ -11,91 +11,160 @@
 			"label": "Blog categories",
 			"labelSingular": "Category",
 			"terms": {
+				"actualites": "News",
 				"conseils": "Tips",
-				"realisations": "Projects",
-				"actualites": "News"
+				"vie-de-quartier": "Neighbourhood life"
 			}
 		},
 		"tag": {
 			"label": "Blog tags",
 			"labelSingular": "Tag",
 			"terms": {
-				"bois": "Wood",
-				"cuisine": "Kitchen",
-				"renovation": "Renovation",
-				"entretien": "Care"
+				"inscriptions": "Registration",
+				"famille": "Family",
+				"enfance": "Childhood",
+				"scolarite": "Schooling"
 			}
 		}
 	},
 	"content": {
 		"articles": {
 			"article-entretien-bois": {
-				"slug": "caring-for-solid-wood-furniture",
+				"slug": "how-to-register",
 				"data": {
-					"title": "How to care for solid wood furniture",
-					"extrait": "A few simple habits to keep solid wood furniture beautiful for decades.",
+					"title": "Registering at the centre: how it works",
+					"extrait": "Membership, office hours, online booking: everything you need to know to take part in the centre's activities.",
 					"contenu": [
 						{
 							"_type": "block",
+							"_key": "b32",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Well-maintained solid wood furniture lasts for generations. Here is our workshop advice."
+									"_key": "s32",
+									"text": "Would you like to enrol your child in the leisure centre, join a workshop or come on an outing? Here is how to do it, in a few simple steps.",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b33",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Dust regularly"
+									"_key": "s33",
+									"text": "Membership: €2 a year",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b34",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A soft, dry cloth is all you need. Avoid silicone-based household products, which clog the wood."
+									"_key": "s34",
+									"text": "To take part in the centre's activities, you just need to join the association. Membership costs €2 a year and is valid from 1 September to 31 August.",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b35",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Feed the wood once or twice a year"
+									"_key": "s35",
+									"text": "Where and when to register?",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b36",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Depending on the finish, use a suitable oil or wax. If in doubt, ask us for advice."
+									"_key": "s36",
+									"text": "Registration takes place at the centre's office, 12 rue Malpassé, during office hours: Tuesday and Thursday from 9am to 12pm, and Wednesday from 2pm to 5:30pm.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b37",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s37",
+									"text": "For events in the calendar",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b38",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s38",
+									"text": "For parties, outings and one-off workshops, you can also book your place directly on the website, from the event page. No account needed: your name and an email address or phone number are enough.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b39",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s39",
+									"text": "Any questions? Call us on 04 91 21 45 67 or write to us from the contact page.",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "buttons",
-							"_key": "cta1",
+							"_key": "cta40",
 							"layout": "horizontal",
 							"buttons": [
 								{
 									"_type": "button",
-									"_key": "b1",
-									"text": "Ask for advice",
-									"url": "/contact",
+									"_key": "bt40-0",
+									"text": "See the events",
+									"url": "/agenda",
 									"style": "fill"
+								},
+								{
+									"_type": "button",
+									"_key": "bt40-1",
+									"text": "Contact us",
+									"url": "/contact",
+									"style": "outline"
 								}
 							]
 						}
@@ -103,58 +172,204 @@
 				}
 			},
 			"article-cuisine-chene": {
-				"slug": "solid-oak-kitchen-in-villeurbanne",
+				"slug": "helping-with-homework-at-home",
 				"data": {
-					"title": "A solid oak kitchen in Villeurbanne",
-					"extrait": "A look back at the design and installation of a bespoke oak kitchen, from first sketch to delivery.",
+					"title": "5 tips for helping with homework at home",
+					"extrait": "A quiet corner, breaks, encouragement: our youth workers' tips for calmer homework time.",
 					"contenu": [
 						{
 							"_type": "block",
+							"_key": "b41",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Thomas and Julie wanted a warm kitchen, designed for cooking together."
+									"_key": "s41",
+									"text": "Homework can sometimes be a tense moment at home. Our youth workers, who support children after school every week, share a few simple habits that make a big difference.",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b42",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The design"
+									"_key": "s42",
+									"text": "1. A quiet corner, always the same",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b43",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "After two meetings, we chose an L-shaped layout with a solid oak central island."
+									"_key": "s43",
+									"text": "A clear table, away from the TV and screens: the child knows that this is the place to concentrate.",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b44",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Making and installation"
+									"_key": "s44",
+									"text": "2. A set time, after the afternoon snack",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b45",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Six weeks in the workshop, then three days of installation on site."
+									"_key": "s45",
+									"text": "After a break to relax and eat, homework starts at the same time every day. A routine is reassuring and avoids negotiations.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b46",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s46",
+									"text": "3. Short breaks",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b47",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s47",
+									"text": "For a primary school child, 20 minutes of work followed by a few minutes' break is better than an hour in one go.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b48",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s48",
+									"text": "4. Encourage rather than correct",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b49",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s49",
+									"text": "Let your child work things out on their own, then praise their efforts. You don't need to know everything: asking questions already helps a lot.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b50",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s50",
+									"text": "5. Stay in touch with the school",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b51",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s51",
+									"text": "A note in the school notebook or a chat with the teacher helps spot a difficulty early.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b52",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s52",
+									"text": "Need a helping hand?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b53",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s53",
+									"text": "The Children's sector offers homework support on Monday and Thursday from 4:30pm to 6pm: homework help in small groups, educational games and guided reading with our youth workers and volunteers.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "buttons",
+							"_key": "cta54",
+							"layout": "horizontal",
+							"buttons": [
+								{
+									"_type": "button",
+									"_key": "bt54-0",
+									"text": "Discover the Children's sector",
+									"url": "/services#enfants",
+									"style": "fill"
 								}
 							]
 						}
@@ -162,58 +377,120 @@
 				}
 			},
 			"article-renovation": {
-				"slug": "renovate-or-replace-a-wooden-staircase",
+				"slug": "the-parents-cafe",
 				"data": {
-					"title": "Renovate or replace your wooden staircase?",
-					"extrait": "How to choose between renovating and fully replacing your staircase.",
+					"title": "The parents' café, a time to breathe and share",
+					"extrait": "Parents from the neighbourhood get together over a coffee to share their questions and tips, without judgement.",
 					"contenu": [
 						{
 							"_type": "block",
+							"_key": "b55",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A worn staircase does not necessarily need replacing. It all depends on the condition of its structure."
+									"_key": "s55",
+									"text": "Being a parent brings a lot of joy… and sometimes a lot of questions. The parents' café is a friendly moment, open to all parents in the neighbourhood, to talk about it simply.",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b56",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "When to renovate"
+									"_key": "s56",
+									"text": "How does it work?",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b57",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "If the stringers and treads are sound, sanding and a new finish are often enough."
+									"_key": "s57",
+									"text": "Over a coffee, we talk about everyday life: sleep, screens, school, adolescence… Everyone speaks if they wish, and often leaves with an idea or a useful contact.",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b58",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "When to replace"
+									"_key": "s58",
+									"text": "Who runs it?",
+									"marks": []
 								}
 							]
 						},
 						{
 							"_type": "block",
+							"_key": "b59",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Weakened wood, loose treads, a need to change the shape: replacement becomes the better option."
+									"_key": "s59",
+									"text": "The discussions are led by Samira Khelifi, the centre's Families coordinator. Psychologists and family mediators from Réseau Parentalité 13, a partner of the centre, regularly take part.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b60",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s60",
+									"text": "When?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b61",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s61",
+									"text": "The parents' café takes place during the Family sector's drop-in sessions, on Tuesday and Thursday mornings. Ask at reception for the next dates.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "buttons",
+							"_key": "cta62",
+							"layout": "horizontal",
+							"buttons": [
+								{
+									"_type": "button",
+									"_key": "bt62-0",
+									"text": "Discover the Family sector",
+									"url": "/services#famille",
+									"style": "fill"
 								}
 							]
 						}
